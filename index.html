@@ -1,1 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+
+<title>Roman Yosi News | Berita Musik dan Hiburan Indonesia</title>
+
+<meta name="description" content="Roman Yosi News menyajikan informasi musik, hiburan, tokoh, karya, dan berita Indonesia.">
+<meta name="robots" content="index,follow">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#20242b}
+header{background:#101820;color:white;padding:22px 5%;border-bottom:4px solid #d6ad55}
+.logo{font-size:28px;font-weight:bold;color:#e8c36b}
+.tagline{font-size:12px;color:#ddd;margin-top:6px}
+nav{background:#192630;padding:13px 5%;display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#e8c36b}
+.container{max-width:1100px;margin:25px auto;padding:0 16px}
+.hero{background:#101820;color:white;padding:35px 25px;border-radius:12px;margin-bottom:25px}
+.hero h1{font-size:30px;margin:0 0 12px}
+.hero p{color:#ddd;line-height:1.7}
+.section-title{border-left:5px solid #d6ad55;padding-left:12px;margin:28px 0 18px}
+.search{display:flex;gap:8px;margin:20px 0}
+.search input{flex:1;min-width:0;padding:13px;border:1px solid #ddd;border-radius:7px;font-size:15px}
+.search button{padding:13px 18px;background:#101820;color:white;border:0;border-radius:7px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.categories button{border:1px solid #ddd;background:white;padding:10px 15px;border-radius:20px;cursor:pointer}
+.categories button.active{background:#101820;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.article{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px #0000000b}
+.article img{width:100%;height:175px;object-fit:cover;background:#e5e5e5}
+.article-content{padding:16px}
+.category{font-size:11px;color:#a77b22;font-weight:bold;text-transform:uppercase}
+.article h3{font-size:18px;line-height:1.4;margin:9px 0}
+.article p{font-size:13px;color:#666;line-height:1.6}
+.article a{color:#9a711d;text-decoration:none;font-weight:bold;font-size:13px}
+.empty{background:white;padding:25px;border-radius:10px;text-align:center;color:#666;display:none}
+footer{background:#101820;color:#ddd;padding:30px 5%;margin-top:45px;text-align:center;line-height:1.8}
+footer strong{color:#e8c36b}
+@media(max-width:750px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.hero h1{font-size:24px}
+}
+@media(max-width:480px){
+.grid{grid-template-columns:1fr}
+.article img{height:200px}
+.logo{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ROMAN YOSI NEWS</div>
+  <div class="tagline">MUSIK • HIBURAN • TOKOH • INFORMASI</div>
+</header>
+
+<nav>
+  <a href="./">Beranda</a>
+  <a href="#berita">Berita</a>
+  <a href="#musik">Musik</a>
+  <a href="#hiburan">Hiburan</a>
+  <a href="#tentang">Tentang Kami</a>
+  <a href="#kontak">Kontak</a>
+</nav>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Selamat Datang di Roman Yosi News</h1>
+  <p>
+    Portal informasi yang menyajikan cerita musik, hiburan,
+    tokoh, karya, dan berbagai informasi menarik dari Indonesia.
+    Temukan berita dan cerita terbaru di sini.
+  </p>
+</section>
+
+<div class="search">
+  <input type="search" id="searchInput" placeholder="Cari berita atau artikel...">
+  <button onclick="searchArticles()">Cari</button>
+</div>
+
+<h2 class="section-title" id="berita">Jelajahi Berita</h2>
+
+<div class="categories">
+  <button class="active" onclick="filterArticles('Semua',this)">Semua</button>
+  <button onclick="filterArticles('Musik',this)">Musik</button>
+  <button onclick="filterArticles('Hiburan',this)">Hiburan</button>
+  <button onclick="filterArticles('Tokoh',this)">Tokoh</button>
+  <button onclick="filterArticles('Roman Yosi',this)">Roman Yosi</button>
+</div>
+
+<div class="grid" id="articleGrid">
+
+  <article class="article" data-category="Roman Yosi">
+    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=800" alt="Penyanyi tampil di atas panggung">
+    <div class="article-content">
+      <div class="category">Roman Yosi</div>
+      <h3>Mengenal Roman Yosi dan Perjalanan Bermusiknya</h3>
+      <p>Mengenal perjalanan Roman Yosi, musisi asal Kabupaten Lebak, Banten, dalam berkarya dan menyampaikan cerita melalui musik.</p>
+      <a href="https://roman-yosi.github.io/roman-yosi-music/">Baca profil Roman Yosi →</a>
+    </div>
+  </article>
+
+  <article class="article" data-category="Musik">
+    <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800" alt="Peralatan musik di studio">
+    <div class="article-content">
+      <div class="category">Musik</div>
+      <h3>Musik sebagai Ruang untuk Menyampaikan Cerita</h3>
+      <p>Musik dapat menjadi sarana untuk mengungkapkan perasaan, pengalaman, kerinduan, dan berbagai kisah kehidupan.</p>
+      <a href="#tentang">Baca selengkapnya →</a>
+    </div>
+  </article>
+
+  <article class="article" data-category="Hiburan">
+    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800" alt="Suasana acara hiburan">
+    <div class="article-content">
+      <div class="category">Hiburan</div>
+      <h3>Perkembangan Musik dan Hiburan Indonesia</h3>
+      <p>Berbagai karya dan kegiatan hiburan menjadi bagian dari kehidupan masyarakat Indonesia.</p>
+      <a href="#kontak">Baca selengkapnya →</a>
+    </div>
+  </article>
+
+  <article class="article" data-category="Tokoh">
+    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800" alt="Orang sedang berdiskusi">
+    <div class="article-content">
+      <div class="category">Tokoh</div>
+      <h3>Kisah dan Perjalanan Para Pelaku Seni</h3>
+      <p>Mengenal perjalanan, pengalaman, dan karya orang-orang yang berkarya di bidang seni dan hiburan.</p>
+      <a href="#kontak">Baca selengkapnya →</a>
+    </div>
+  </article>
+
+  <article class="article" data-category="Musik">
+    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800" alt="Konser musik">
+    <div class="article-content">
+      <div class="category">Musik</div>
+      <h3>Musik Indonesia dan Cerita di Balik Karya</h3>
+      <p>Setiap karya musik memiliki proses dan cerita yang menarik untuk dikenal oleh pendengarnya.</p>
+      <a href="#musik">Baca selengkapnya →</a>
+    </div>
+  </article>
+
+  <article class="article" data-category="Roman Yosi">
+    <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800" alt="Gitar dan alat musik">
+    <div class="article-content">
+      <div class="category">Roman Yosi</div>
+      <h3>Mengenal Karya Musik Roman Yosi</h3>
+      <p>Temukan informasi mengenai lagu dan karya musik Roman Yosi melalui kanal musik resminya.</p>
+      <a href="https://www.youtube.com/@romanyosimusic">Kunjungi kanal musik →</a>
+    </div>
+  </article>
+
+</div>
+
+<div class="empty" id="emptyMessage">
+  Artikel tidak ditemukan.
+</div>
+
+<section id="musik">
+  <h2 class="section-title">Musik Roman Yosi</h2>
+  <p>Ikuti karya dan rilisan musik Roman Yosi melalui kanal resmi berikut.</p>
+  <p><a href="https://www.youtube.com/@romanyosimusic">YouTube Roman Yosi Music</a></p>
+  <p><a href="https://open.spotify.com/artist/3j2wzsjuf9JcBgRZxP44dJ">Spotify Roman Yosi</a></p>
+</section>
+
+<section id="hiburan">
+  <h2 class="section-title">Hiburan</h2>
+  <p>Informasi hiburan, musik, dan cerita menarik dari berbagai kegiatan seni.</p>
+</section>
+
+<section id="tentang">
+  <h2 class="section-title">Tentang Roman Yosi News</h2>
+  <p>
+    Roman Yosi News merupakan website yang dikembangkan untuk
+    menyajikan artikel dan informasi seputar musik, hiburan,
+    tokoh, karya, serta berbagai cerita dari Indonesia.
+  </p>
+  <p>
+    Kami berupaya menyajikan informasi dengan bahasa yang jelas,
+    memperhatikan sumber informasi, dan melakukan koreksi apabila
+    ditemukan kesalahan.
+  </p>
+</section>
+
+<section id="kontak">
+  <h2 class="section-title">Kontak Redaksi</h2>
+  <p>Instagram: <a href="https://www.instagram.com/roman.yosi/">@roman.yosi</a></p>
+  <p>Website: <a href="https://roman-yosi.github.io/roman-yosi-music/">Roman Yosi Official</a></p>
+</section>
+
+</main>
+
+<footer>
+  <strong>ROMAN YOSI NEWS</strong>
+  <p>Berita Musik, Hiburan, Tokoh, dan Informasi Indonesia.</p>
+  <p>© <span id="year"></span> Roman Yosi News. Hak cipta dilindungi.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function filterArticles(category,button){
+  document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+
+  document.querySelectorAll(".article").forEach(article=>{
+    article.style.display =
+      category==="Semua" || article.dataset.category===category
+      ? "" : "none";
+  });
+
+  updateEmpty();
+}
+
+function searchArticles(){
+  const keyword=document.getElementById("searchInput").value.toLowerCase();
+
+  document.querySelectorAll(".article").forEach(article=>{
+    article.style.display=article.innerText.toLowerCase().includes(keyword)?"":"none";
+  });
+
+  updateEmpty();
+}
+
+function updateEmpty(){
+  const visible=[...document.querySelectorAll(".article")].some(a=>a.style.display!=="none");
+  document.getElementById("emptyMessage").style.display=visible?"none":"block";
+}
+
+document.getElementById("searchInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter") searchArticles();
+});
+</script>
+
+</body>
+</html>
 
