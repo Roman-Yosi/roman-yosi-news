@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+
+<title>Login Admin | Roman Yosi News</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#101820;
+ font-family:'Plus Jakarta Sans',sans-serif;
+ color:#fff;
+}
+.login-box{
+ width:100%;
+ max-width:410px;
+ padding:35px 28px;
+ background:#19232d;
+ border:1px solid #35414b;
+ border-radius:18px;
+ box-shadow:0 15px 45px #0005;
+}
+.logo{
+ text-align:center;
+ font-size:27px;
+ font-weight:800;
+ color:#d6b45b;
+ margin-bottom:8px;
+}
+.subtitle{
+ text-align:center;
+ color:#b7c0c8;
+ font-size:13px;
+ margin-bottom:30px;
+}
+h2{
+ text-align:center;
+ font-size:21px;
+ margin-bottom:25px;
+}
+label{
+ display:block;
+ font-size:13px;
+ margin:15px 0 8px;
+ color:#e5e7eb;
+}
+input{
+ width:100%;
+ padding:14px;
+ border-radius:9px;
+ border:1px solid #48545f;
+ background:#101820;
+ color:white;
+ font-size:14px;
+ outline:none;
+}
+input:focus{border-color:#d6b45b}
+button{
+ width:100%;
+ margin-top:23px;
+ padding:14px;
+ border:0;
+ border-radius:9px;
+ background:#d6b45b;
+ color:#101820;
+ font-size:15px;
+ font-weight:800;
+ cursor:pointer;
+}
+button:disabled{opacity:.6;cursor:wait}
+#message{
+ margin-top:17px;
+ text-align:center;
+ font-size:13px;
+ line-height:1.6;
+ color:#ffb4a9;
+}
+.back{
+ display:block;
+ text-align:center;
+ margin-top:23px;
+ color:#d6b45b;
+ text-decoration:none;
+ font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+ <div class="logo">ROMAN YOSI NEWS</div>
+ <div class="subtitle">Portal Berita Musik dan Hiburan</div>
+
+ <h2>Login Admin</h2>
+
+ <form id="loginForm">
+  <label for="email">Email Firebase</label>
+  <input
+   type="email"
+   id="email"
+   placeholder="Masukkan email"
+   autocomplete="username"
+   required
+  >
+
+  <label for="password">Kata Sandi</label>
+  <input
+   type="password"
+   id="password"
+   placeholder="Masukkan kata sandi"
+   autocomplete="current-password"
+   required
+  >
+
+  <button type="submit" id="loginButton">MASUK</button>
+ </form>
+
+ <div id="message"></div>
+
+ <a class="back" href="index.html">← Kembali ke Beranda</a>
+</div>
+
+<script type="module">
+import { initializeApp }
+ from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId: "project-64e53280-0320-4925-817",
+ storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId: "96614795621",
+ appId: "1:96614795621:web:566d7d4af13b6ca375798c",
+ measurementId: "G-NBMS83V66B"
+};
+
+const ADMIN_UID = "Rbkr4qSTleR5NrSkV6QRSYKkWu13";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const form = document.getElementById("loginForm");
+const button = document.getElementById("loginButton");
+const message = document.getElementById("message");
+
+onAuthStateChanged(auth, async (user) => {
+ if (!user) return;
+
+ if (user.uid === ADMIN_UID) {
+  window.location.replace("dashboard.html");
+ } else {
+  await signOut(auth);
+  message.textContent = "Akun ini tidak memiliki akses admin.";
+ }
+});
+
+form.addEventListener("submit", async (event) => {
+ event.preventDefault();
+
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ button.disabled = true;
+ button.textContent = "MEMERIKSA...";
+ message.textContent = "";
+
+ try {
+  const result = await signInWithEmailAndPassword(
+   auth,
+   email,
+   password
+  );
+
+  if (result.user.uid !== ADMIN_UID) {
+   await signOut(auth);
+   throw new Error("Akun ini bukan akun admin.");
+  }
+
+  message.style.color = "#a7e8b0";
+  message.textContent = "Login berhasil. Membuka dashboard...";
+
+  window.location.href = "dashboard.html";
+
+ } catch (error) {
+  message.style.color = "#ffb4a9";
+
+  if (error.code === "auth/invalid-credential") {
+   message.textContent = "Email atau kata sandi salah.";
+  } else if (error.code === "auth/too-many-requests") {
+   message.textContent = "Terlalu banyak percobaan. Coba lagi nanti.";
+  } else {
+   message.textContent = error.message || "Login gagal.";
+  }
+
+  button.disabled = false;
+  button.textContent = "MASUK";
+ }
+});
+</script>
+
+</body>
+</html>
