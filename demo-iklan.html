@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="Coba simulasi pemasangan iklan Roman Yosi News.">
+<title>Demo Pasang Iklan | Roman Yosi News</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101820;color:#f5f5f5;
+ font-family:Arial,sans-serif;line-height:1.6
+}
+header{
+ background:#172633;padding:22px 16px;
+ border-bottom:2px solid #d6ad60;text-align:center
+}
+header h1{margin:0;color:#e6bd70;font-size:24px}
+header p{margin:5px 0 0;color:#cbd5df}
+.container{max-width:760px;margin:28px auto;padding:0 15px}
+.card{
+ background:#192936;border:1px solid #344655;
+ border-radius:14px;padding:22px;margin-bottom:20px
+}
+h2{color:#e6bd70;margin-top:0}
+.notice{
+ background:#263b32;border:1px solid #4b8064;
+ padding:12px;border-radius:9px;color:#b9f3ce;
+ margin-bottom:20px
+}
+label{display:block;margin:15px 0 6px;font-weight:bold}
+input,select{
+ width:100%;padding:12px;border-radius:8px;
+ border:1px solid #536575;background:#101820;
+ color:white;font-size:15px
+}
+.price{
+ background:#101820;border:1px solid #d6ad60;
+ border-radius:10px;padding:18px;margin-top:20px
+}
+.price strong{font-size:28px;color:#f0c879}
+button{
+ width:100%;padding:13px;border:0;border-radius:8px;
+ background:#d6ad60;color:#101820;font-weight:bold;
+ font-size:16px;cursor:pointer;margin-top:18px
+}
+button:hover{background:#f0c879}
+.result{
+ display:none;background:#263b32;padding:15px;
+ border-radius:9px;margin-top:18px
+}
+.back{display:inline-block;color:#e6bd70;margin:10px 0}
+footer{text-align:center;color:#9caab5;padding:25px}
+small{color:#aebbc5}
+</style>
+</head>
+
+<body>
+<header>
+ <h1>Roman Yosi News</h1>
+ <p>Simulasi Pemasangan Iklan</p>
+</header>
+
+<div class="container">
+
+ <div class="notice">
+  <strong>MODE DEMO</strong><br>
+  Ini hanya simulasi. Data tidak dikirim, tidak disimpan,
+  dan tidak menghasilkan pesanan atau tagihan sungguhan.
+ </div>
+
+ <div class="card">
+  <h2>Formulir Contoh Iklan</h2>
+
+  <label>Nama pengiklan</label>
+  <input id="nama" value="Pengiklan Contoh">
+
+  <label>Nama usaha</label>
+  <input id="usaha" value="Toko Contoh Indonesia">
+
+  <label>Email</label>
+  <input id="email" type="email" value="contoh@example.com">
+
+  <label>Nomor WhatsApp</label>
+  <input id="wa" value="081234567890">
+
+  <label>Judul iklan</label>
+  <input id="judul" value="Promo Produk Terbaru">
+
+  <label>Posisi iklan</label>
+  <select id="posisi" onchange="updateDurasi()">
+   <option value="Beranda">Beranda</option>
+   <option value="Sidebar">Sidebar</option>
+   <option value="Halaman berita">Halaman berita</option>
+   <option value="Beberapa halaman">Beberapa halaman</option>
+  </select>
+
+  <label>Durasi penayangan</label>
+  <select id="durasi" onchange="updateHarga()">
+   <option value="7">7 hari</option>
+   <option value="30">30 hari</option>
+  </select>
+
+  <div class="price">
+   <small>Estimasi biaya pemasangan</small><br>
+   <strong id="harga">Rp500.000</strong>
+   <p id="keterangan">Beranda · 7 hari</p>
+  </div>
+
+  <button type="button" onclick="simulasi()">
+   Simulasikan Pesanan
+  </button>
+
+  <div class="result" id="hasil">
+   <h3>Simulasi Berhasil!</h3>
+   <p id="ringkasan"></p>
+   <strong>Ini bukan pesanan sungguhan.</strong>
+  </div>
+ </div>
+
+ <a class="back" href="media-kit.html">← Kembali ke Media Kit</a>
+</div>
+
+<footer>
+ © 2026 Roman Yosi News. Semua hak dilindungi.
+</footer>
+
+<script>
+const hargaIklan={
+ "Beranda":{7:500000,30:1500000},
+ "Sidebar":{7:700000,30:250000},
+ "Halaman berita":{7:800000,30:2000000},
+ "Beberapa halaman":{30:500000}
+};
+
+function rupiah(angka){
+ return new Intl.NumberFormat("id-ID",{
+  style:"currency",currency:"IDR",
+  maximumFractionDigits:0
+ }).format(angka);
+}
+
+function updateDurasi(){
+ const posisi=document.getElementById("posisi").value;
+ const durasi=document.getElementById("durasi");
+ const pilihan=Object.keys(hargaIklan[posisi]);
+
+ durasi.innerHTML="";
+ pilihan.forEach(hari=>{
+  const option=document.createElement("option");
+  option.value=hari;
+  option.textContent=hari+" hari";
+  durasi.appendChild(option);
+ });
+
+ updateHarga();
+}
+
+function updateHarga(){
+ const posisi=document.getElementById("posisi").value;
+ const hari=document.getElementById("durasi").value;
+ const harga=hargaIklan[posisi][hari];
+
+ document.getElementById("harga").textContent=rupiah(harga);
+ document.getElementById("keterangan").textContent=
+  posisi+" · "+hari+" hari";
+}
+
+function simulasi(){
+ const nama=document.getElementById("nama").value.trim();
+ const usaha=document.getElementById("usaha").value.trim();
+ const judul=document.getElementById("judul").value.trim();
+
+ if(!nama||!usaha||!judul){
+  alert("Silakan lengkapi nama pengiklan, usaha, dan judul iklan.");
+  return;
+ }
+
+ const posisi=document.getElementById("posisi").value;
+ const hari=document.getElementById("durasi").value;
+ const harga=hargaIklan[posisi][hari];
+
+ document.getElementById("ringkasan").textContent=
+  "Pengiklan: "+nama+
+  " | Usaha: "+usaha+
+  " | Iklan: "+judul+
+  " | Posisi: "+posisi+
+  " | Durasi: "+hari+" hari"+
+  " | Estimasi: "+rupiah(harga);
+
+ document.getElementById("hasil").style.display="block";
+}
+
+updateDurasi();
+</script>
+</body>
+</html>
+```
