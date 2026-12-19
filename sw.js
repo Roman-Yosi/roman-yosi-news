@@ -1,14 +1,16 @@
-const CACHE_NAME = "roman-yosi-news-v3";
+const CACHE_NAME = "roman-yosi-news-v4";
+const BASE_PATH = "/roman-yosi-news/";
 
 const FILES_TO_CACHE = [
-  "/roman-yosi-news/",
-  "/roman-yosi-news/index.html",
-  "/roman-yosi-news/manifest.json",
-  "/roman-yosi-news/icon-192.png",
-  "/roman-yosi-news/icon-512.png"
+  BASE_PATH,
+  BASE_PATH + "index.html",
+  BASE_PATH + "manifest.json",
+  BASE_PATH + "icon-192.png",
+  BASE_PATH + "icon-512.png",
+  BASE_PATH + "icon-maskable-512.png"
 ];
 
-// Instalasi dan penyimpanan file utama
+// Instalasi Service Worker
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -17,20 +19,34 @@ self.addEventListener("install", event => {
   );
 });
 
-// Aktifkan versi cache terbaru
+// Aktifkan cache versi terbaru
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
+    caches.keys()
+      .then(keys =>
+        Promise.all(
+          keys
+            .filter(key =>
+              key.startsWith("roman-yosi-news-") &&
+              key !== CACHE_NAME
+            )
+            .map(key => caches.delete(key))
+        )
       )
-    ).then(() => self.clients.claim())
+      .then(() => self.clients.claim())
   );
 });
 
-// Pengelolaan permintaan jaringan
+// Periksa halaman yang tidak boleh disimpan
+function isExcludedPage(pathname) {
+  return [
+    "login.html",
+    "dashboard.html",
+    "admin.html"
+  ].some(page => pathname.endsWith("/" + page));
+}
+
+// Pengelolaan permintaan
 self.addEventListener("fetch", event => {
   const request = event.request;
 
@@ -38,45 +54,77 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
+  // Hanya mengelola permintaan dari website sendiri
   if (url.origin !== self.location.origin) return;
 
-  // Jangan cache halaman admin dan login
+  // Jangan menyimpan halaman admin, login, dan dashboard
+  if (isExcludedPage(url.pathname)) return;
+
+  // Abaikan permintaan Firebase dan API
   if (
-    url.pathname.includes("/login.html") ||
-    url.pathname.includes("/dashboard.html") ||
-    url.pathname.includes("/admin.html")
-  ) {
+    url.pathname.includes("/api/") ||
+    url.pathname.includes("/__/")
+  ) return;
+
+  // Halaman website: jaringan dahulu, cache jika offline
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put(request, copy));
+          }
+
+          return response;
+        })
+        .catch(async () => {
+          const cached = await caches.match(request);
+
+          if (cached) return cached;
+
+          const homepage = await caches.match(BASE_PATH);
+
+          if (homepage) return homepage;
+
+          return new Response(
+            "Anda sedang offline. Silakan periksa koneksi internet.",
+            {
+              status: 503,
+              headers: {
+                "Content-Type": "text/plain; charset=utf-8"
+              }
+            }
+          );
+        })
+    );
+
     return;
   }
 
+  // File gambar, CSS, JavaScript, dan aset lainnya
   event.respondWith(
-    fetch(request)
-      .then(response => {
-        if (response.ok && response.type === "basic") {
-          const copy = response.clone();
+    caches.match(request).then(cached => {
+      const networkRequest = fetch(request)
+        .then(response => {
+          if (
+            response.ok &&
+            response.type === "basic"
+          ) {
+            const copy = response.clone();
 
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(request, copy);
-          });
-        }
-
-        return response;
-      })
-      .catch(async () => {
-        const cached = await caches.match(request);
-
-        if (cached) return cached;
-
-        if (request.mode === "navigate") {
-          return caches.match("/roman-yosi-news/");
-        }
-
-        return new Response("Anda sedang offline.", {
-          status: 503,
-          headers: {
-            "Content-Type": "text/plain; charset=utf-8"
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put(request, copy));
           }
+
+          return response;
         });
-      })
+
+      return cached || networkRequest.catch(() =>
+        new Response("", { status: 503 })
+      );
+    })
   );
 });
