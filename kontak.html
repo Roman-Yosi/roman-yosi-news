@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Hubungi pengelola Roman Yosi News untuk pertanyaan, kritik, saran, dan kerja sama.">
+<meta name="author" content="Roman Yosi News">
+<meta name="robots" content="index, follow">
+
+<title>Kontak - Roman Yosi News</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f4f4;
+ color:#222;
+ line-height:1.7;
+}
+header{
+ background:#101010;
+ color:white;
+ padding:25px 6%;
+ border-bottom:3px solid #c9a227;
+}
+.logo{font-size:28px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#d4af37}
+header p{color:#bbb;margin:5px 0 0}
+nav{
+ background:#191919;
+ padding:13px 6%;
+ display:flex;
+ flex-wrap:wrap;
+ gap:22px;
+}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#d4af37}
+.container{
+ max-width:1050px;
+ margin:35px auto;
+ padding:0 18px;
+}
+.hero{
+ background:#151515;
+ color:white;
+ padding:40px 30px;
+ border-radius:9px;
+ border-bottom:4px solid #d4af37;
+}
+.hero h1{margin:0 0 8px;font-size:32px}
+.hero p{color:#ddd;margin:0}
+.contact-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+ gap:22px;
+ margin-top:25px;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:9px;
+ box-shadow:0 3px 14px #00000008;
+}
+.card h2{
+ margin-top:0;
+ border-left:5px solid #c9a227;
+ padding-left:12px;
+ font-size:21px;
+}
+.card p{color:#666}
+.social-link{
+ display:block;
+ padding:12px 14px;
+ border:1px solid #eee;
+ border-radius:6px;
+ margin:12px 0;
+ text-decoration:none;
+ color:#8c6b15;
+ font-weight:bold;
+}
+.social-link:hover{background:#faf6e9}
+label{
+ display:block;
+ font-weight:bold;
+ margin:14px 0 6px;
+}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #ddd;
+ border-radius:5px;
+ font-size:15px;
+ font-family:Arial,sans-serif;
+}
+textarea{min-height:140px;resize:vertical}
+button{
+ margin-top:18px;
+ width:100%;
+ border:0;
+ border-radius:5px;
+ background:#c9a227;
+ color:#111;
+ padding:13px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#ddb943}
+.note{
+ background:#fff8df;
+ border-left:4px solid #c9a227;
+ padding:13px;
+ color:#6c571d;
+ font-size:13px;
+ margin-top:18px;
+}
+footer{
+ margin-top:55px;
+ background:#101010;
+ color:#aaa;
+ text-align:center;
+ padding:28px 15px;
+ font-size:13px;
+}
+footer strong{color:#d4af37}
+@media(max-width:600px){
+ .logo{font-size:23px}
+ .hero h1{font-size:27px}
+ nav{gap:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ROMAN YOSI <span>NEWS</span></div>
+ <p>Musik • Hiburan • Tokoh • Informasi</p>
+</header>
+
+<nav>
+ <a href="index.html">Beranda</a>
+ <a href="berita.html">Berita</a>
+ <a href="kategori.html">Kategori</a>
+ <a href="pencarian.html">Pencarian</a>
+ <a href="penulis.html">Penulis</a>
+ <a href="tentang-kami.html">Tentang Kami</a>
+ <a href="kontak.html">Kontak</a>
+</nav>
+
+<main class="container">
+
+ <section class="hero">
+  <h1>Hubungi Kami</h1>
+  <p>
+   Kami terbuka menerima pertanyaan, kritik, saran, koreksi informasi,
+   dan pesan dari para pembaca.
+  </p>
+ </section>
+
+ <div class="contact-grid">
+
+  <section class="card">
+   <h2>Informasi Kontak</h2>
+   <p>
+    Untuk mengikuti aktivitas dan informasi terbaru, kunjungi akun
+    media sosial resmi Roman Yosi.
+   </p>
+
+   <a class="social-link"
+      href="https://www.instagram.com/roman.yosi/"
+      target="_blank"
+      rel="noopener noreferrer">
+    Instagram: @roman.yosi
+   </a>
+
+   <a class="social-link"
+      href="https://www.youtube.com/@romanyosi"
+      target="_blank"
+      rel="noopener noreferrer">
+    YouTube: @romanyosi
+   </a>
+
+   <a class="social-link"
+      href="https://www.tiktok.com/@romanyosi"
+      target="_blank"
+      rel="noopener noreferrer">
+    TikTok: @romanyosi
+   </a>
+
+   <div class="note">
+    Gunakan formulir di samping untuk menyiapkan pesan melalui aplikasi
+    email pada perangkat Anda. Pengiriman belum tersimpan di server situs.
+   </div>
+  </section>
+
+  <section class="card">
+   <h2>Kirim Pesan</h2>
+
+   <form id="contactForm">
+
+    <label for="nama">Nama</label>
+    <input id="nama" name="nama" type="text"
+      placeholder="Masukkan nama Anda" required>
+
+    <label for="email">Alamat email</label>
+    <input id="email" name="email" type="email"
+      placeholder="nama@email.com" required>
+
+    <label for="jenis">Jenis pesan</label>
+    <select id="jenis" name="jenis" required>
+     <option value="">Pilih jenis pesan</option>
+     <option>Pertanyaan</option>
+     <option>Kritik dan saran</option>
+     <option>Koreksi berita</option>
+     <option>Kerja sama</option>
+     <option>Lainnya</option>
+    </select>
+
+    <label for="pesan">Pesan</label>
+    <textarea id="pesan" name="pesan"
+      placeholder="Tuliskan pesan Anda..." required></textarea>
+
+    <button type="submit">Siapkan Pesan</button>
+
+   </form>
+
+   <p id="status" role="status"></p>
+  </section>
+
+ </div>
+
+</main>
+
+<footer>
+ <strong>ROMAN YOSI NEWS</strong>
+ <p>Musik • Hiburan • Tokoh • Informasi</p>
+ <p>© <span id="year"></span> Roman Yosi News. Hak cipta dilindungi.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const nama = document.getElementById("nama").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const jenis = document.getElementById("jenis").value;
+ const pesan = document.getElementById("pesan").value.trim();
+
+ if(!nama || !email || !jenis || !pesan){
+  document.getElementById("status").textContent =
+   "Lengkapi semua kolom terlebih dahulu.";
+  return;
+ }
+
+ const subject = encodeURIComponent(
+  "Pesan Roman Yosi News - " + jenis
+ );
+
+ const body = encodeURIComponent(
+  "Nama: " + nama +
+  "\nEmail: " + email +
+  "\nJenis pesan: " + jenis +
+  "\n\nPesan:\n" + pesan
+ );
+
+ document.getElementById("status").textContent =
+  "Membuka aplikasi email Anda...";
+
+ window.location.href =
+  "mailto:?subject=" + subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
