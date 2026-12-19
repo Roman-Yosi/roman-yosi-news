@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="Formulir pemasangan iklan Roman Yosi News. Ajukan pemesanan ruang iklan untuk bisnis, produk, dan layanan Anda.">
+
+<title>Pasang Iklan - Roman Yosi News</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101820;
+  color: #f5f5f5;
+  line-height: 1.6;
+}
+
+header {
+  background: #17232e;
+  border-bottom: 1px solid #b99545;
+  padding: 17px 20px;
+}
+
+nav {
+  max-width: 950px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  color: #e5c16a;
+  font-weight: bold;
+  font-size: 19px;
+  text-decoration: none;
+}
+
+nav a:not(.brand) {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 760px;
+  margin: 35px auto;
+  padding: 0 16px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.hero small {
+  color: #e5c16a;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  color: #e5c16a;
+  margin: 10px 0;
+  font-size: 32px;
+}
+
+.hero p {
+  color: #c5cbd0;
+}
+
+.form-card {
+  background: #192733;
+  border: 1px solid #344653;
+  border-radius: 13px;
+  padding: 25px;
+}
+
+h2 {
+  color: #e5c16a;
+  font-size: 19px;
+  margin-top: 25px;
+}
+
+h2:first-child {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 15px 0 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #465966;
+  border-radius: 7px;
+  background: #101820;
+  color: white;
+  font-size: 14px;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #c5a34e;
+  border-color: #c5a34e;
+}
+
+.price-box {
+  margin-top: 20px;
+  padding: 18px;
+  background: #101820;
+  border: 1px solid #b99545;
+  border-radius: 9px;
+}
+
+.price-box span {
+  display: block;
+  color: #c5cbd0;
+  font-size: 13px;
+}
+
+.price {
+  color: #e5c16a;
+  font-size: 27px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.notice {
+  background: #263746;
+  border-left: 4px solid #e5c16a;
+  padding: 13px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #dce3e8;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  background: #c5a34e;
+  color: #101820;
+  border: 0;
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e5c16a;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+#message {
+  display: none;
+  padding: 13px;
+  border-radius: 7px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.success {
+  display: block !important;
+  background: #173c2b;
+  color: #b9f5ce;
+}
+
+.error {
+  display: block !important;
+  background: #492326;
+  color: #ffd0d0;
+}
+
+footer {
+  text-align: center;
+  color: #9ba7af;
+  padding: 30px 15px;
+  font-size: 13px;
+}
+
+footer a {
+  color: #e5c16a;
+  text-decoration: none;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <a class="brand" href="index.html">ROMAN YOSI NEWS</a>
+  <a href="index.html">Beranda</a>
+  <a href="media-kit.html">Media Kit</a>
+  <a href="kontak.html">Kontak</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <small>FORMULIR PEMESANAN IKLAN</small>
+  <h1>Pasang Iklan Sekarang</h1>
+  <p>
+    Promosikan bisnis, produk, layanan, atau acara Anda
+    melalui ruang iklan Roman Yosi News.
+  </p>
+</section>
+
+<section class="form-card">
+
+<form id="adForm">
+
+<h2>Informasi Pengiklan</h2>
+
+<label for="advertiserName">Nama lengkap *</label>
+<input id="advertiserName" maxlength="100"
+  placeholder="Masukkan nama lengkap" required>
+
+<label for="businessName">Nama bisnis atau usaha *</label>
+<input id="businessName" maxlength="120"
+  placeholder="Masukkan nama bisnis" required>
+
+<label for="email">Alamat email *</label>
+<input id="email" type="email" maxlength="150"
+  placeholder="nama@email.com" required>
+
+<label for="whatsapp">Nomor WhatsApp *</label>
+<input id="whatsapp" type="tel" maxlength="25"
+  placeholder="Contoh: 628123456789" required>
+
+<h2>Informasi Materi Iklan</h2>
+
+<label for="campaignTitle">Judul atau nama iklan *</label>
+<input id="campaignTitle" maxlength="150"
+  placeholder="Contoh: Promosi Toko Elektronik" required>
+
+<label for="imageUrl">Alamat gambar iklan *</label>
+<input id="imageUrl" type="url"
+  placeholder="https://contoh.com/gambar-iklan.jpg"
+  required>
+
+<label for="targetUrl">Tautan tujuan iklan *</label>
+<input id="targetUrl" type="url"
+  placeholder="https://contoh.com"
+  required>
+
+<h2>Pilihan Paket Iklan</h2>
+
+<label for="placement">Lokasi penayangan *</label>
+<select id="placement" required>
+  <option value="">Pilih lokasi iklan</option>
+  <option value="Beranda">Beranda</option>
+  <option value="Sidebar">Sidebar</option>
+  <option value="Halaman berita">Halaman berita</option>
+  <option value="Beberapa halaman">Beberapa halaman</option>
+</select>
+
+<label for="durationDays">Durasi penayangan *</label>
+<select id="durationDays" required disabled>
+  <option value="">Pilih lokasi terlebih dahulu</option>
+</select>
+
+<div class="price-box">
+  <span>Estimasi biaya pemasangan iklan</span>
+  <div class="price" id="priceDisplay">Rp0</div>
+  <span id="packageDescription">
+    Silakan pilih lokasi dan durasi iklan.
+  </span>
+</div>
+
+<div class="notice">
+  <strong>Informasi pemesanan:</strong><br>
+  Pengiriman formulir belum berarti iklan langsung ditayangkan.
+  Admin akan memeriksa materi, ketersediaan ruang, dan pesanan.
+  Informasi pembayaran transfer bank akan diberikan setelah
+  pemesanan dikonfirmasi.
+</div>
+
+<label style="display:flex;gap:9px;align-items:flex-start;font-weight:normal">
+  <input id="agreement" type="checkbox"
+    required style="width:auto;margin-top:5px">
+  <span>
+    Saya menyatakan informasi yang diberikan benar dan
+    menyetujui ketentuan pemasangan iklan Roman Yosi News.
+  </span>
+</label>
+
+<button type="submit" id="submitButton">
+  Kirim Permohonan Iklan
+</button>
+
+<div id="message" role="status" aria-live="polite"></div>
+
+</form>
+</section>
+</main>
+
+<footer>
+  <strong>ROMAN YOSI NEWS</strong>
+  <p>MUSIK • HIBURAN • TOKOH • INFORMASI</p>
+  <p>
+    <a href="index.html">Beranda</a> ·
+    <a href="media-kit.html">Media Kit</a> ·
+    <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+  </p>
+  <p>© 2026 Roman Yosi News. Hak cipta dilindungi.</p>
+</footer>
+
+<script type="module">
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDRfPta0F2jt8YZ5RZ0uMel_CfJcDh8vFQ",
+  authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
+  projectId: "project-64e53280-0320-4925-817",
+  storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+  messagingSenderId: "96614795621",
+  appId: "1:96614795621:web:566d7d4af13b6ca375798c",
+  measurementId: "G-NBMS83V66B"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const prices = {
+  "Beranda": {
+    7: 500000,
+    30: 1500000
+  },
+  "Sidebar": {
+    7: 700000,
+    30: 250000
+  },
+  "Halaman berita": {
+    7: 800000,
+    30: 2000000
+  },
+  "Beberapa halaman": {
+    30: 500000
+  }
+};
+
+const placement = document.getElementById("placement");
+const duration = document.getElementById("durationDays");
+const priceDisplay = document.getElementById("priceDisplay");
+const packageDescription = document.getElementById("packageDescription");
+const form = document.getElementById("adForm");
+const submitButton = document.getElementById("submitButton");
+const message = document.getElementById("message");
+
+let selectedPrice = 0;
+
+function rupiah(value) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0
+  }).format(value);
+}
+
+function updatePrice() {
+  const selectedPlacement = placement.value;
+  const selectedDuration = Number(duration.value);
+
+  selectedPrice =
+    prices[selectedPlacement]?.[selectedDuration] || 0;
+
+  priceDisplay.textContent = rupiah(selectedPrice);
+
+  if (selectedPrice > 0) {
+    packageDescription.textContent =
+      selectedPlacement + " • " +
+      selectedDuration + " hari";
+  } else {
+    packageDescription.textContent =
+      "Silakan pilih lokasi dan durasi iklan.";
+  }
+}
+
+placement.addEventListener("change", () => {
+  duration.innerHTML =
+    '<option value="">Pilih durasi iklan</option>';
+
+  const availableDurations =
+    prices[placement.value] || {};
+
+  Object.keys(availableDurations).forEach(days => {
+    const option = document.createElement("option");
+    option.value = days;
+    option.textContent = days + " hari";
+    duration.appendChild(option);
+  });
+
+  duration.disabled =
+    Object.keys(availableDurations).length === 0;
+
+  updatePrice();
+});
+
+duration.addEventListener("change", updatePrice);
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = type;
+}
+
+function validHttpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  if (!selectedPrice) {
+    showMessage("Silakan pilih paket iklan terlebih dahulu.", "error");
+    return;
+  }
+
+  const imageUrl =
+    document.getElementById("imageUrl").value.trim();
+
+  const targetUrl =
+    document.getElementById("targetUrl").value.trim();
+
+  if (!validHttpsUrl(imageUrl) || !validHttpsUrl(targetUrl)) {
+    showMessage(
+      "Alamat gambar dan tautan tujuan harus menggunakan HTTPS.",
+      "error"
+    );
+    return;
+  }
+
+  const order = {
+    advertiserName:
+      document.getElementById("advertiserName").value.trim(),
+
+    businessName:
+      document.getElementById("businessName").value.trim(),
+
+    email:
+      document.getElementById("email").value.trim(),
+
+    whatsapp:
+      document.getElementById("whatsapp").value.trim(),
+
+    campaignTitle:
+      document.getElementById("campaignTitle").value.trim(),
+
+    imageUrl,
+    targetUrl,
+
+    placement: placement.value,
+    durationDays: Number(duration.value),
+
+    status: "pending",
+    paymentStatus: "unpaid",
+
+    createdAt: serverTimestamp()
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Mengirim permohonan...";
+  message.className = "";
+  message.style.display = "none";
+
+  try {
+    const result = await addDoc(
+      collection(db, "ad_orders"),
+      order
+    );
+
+    showMessage(
+      "Permohonan iklan berhasil dikirim. Nomor pesanan: " +
+      result.id +
+      ". Silakan tunggu konfirmasi admin Roman Yosi News.",
+      "success"
+    );
+
+    form.reset();
+    duration.innerHTML =
+      '<option value="">Pilih lokasi terlebih dahulu</option>';
+    duration.disabled = true;
+    selectedPrice = 0;
+    priceDisplay.textContent = "Rp0";
+    packageDescription.textContent =
+      "Silakan pilih lokasi dan durasi iklan.";
+
+  } catch (error) {
+    console.error("Gagal mengirim pesanan:", error);
+
+    showMessage(
+      "Pesanan belum berhasil dikirim. Periksa koneksi internet " +
+      "dan aturan keamanan Firestore. Silakan coba kembali.",
+      "error"
+    );
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Kirim Permohonan Iklan";
+  }
+});
+</script>
+
+</body>
+</html>
+```
