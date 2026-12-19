@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Media Kit Roman Yosi News. Temukan pilihan lokasi, harga, dan informasi pemasangan iklan untuk menjangkau pembaca.">
+  <meta name="author" content="Roman Yosi News">
+  <meta name="robots" content="index, follow">
+
+  <title>Media Kit dan Harga Iklan | Roman Yosi News</title>
+
+  <style>
+    :root {
+      --bg: #101820;
+      --panel: #18232d;
+      --panel2: #202e39;
+      --gold: #d8b45a;
+      --gold-light: #f1d58c;
+      --text: #f4f5f6;
+      --muted: #b5c0c9;
+      --border: rgba(255,255,255,.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: #0b1117;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navbar {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--gold-light);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: .4px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      padding: 85px 0 75px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top, rgba(216,180,90,.18), transparent 60%),
+        linear-gradient(135deg, #101820, #1b2934);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-weight: bold;
+      letter-spacing: 3px;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 54px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: auto;
+      font-size: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #171717;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+    }
+
+    .btn-outline:hover {
+      background: rgba(216,180,90,.12);
+    }
+
+    section {
+      padding: 65px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-size: 29px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .gold {
+      color: var(--gold-light);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    .info-card h3 {
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .price-card h3 {
+      color: var(--gold-light);
+      font-size: 19px;
+      margin-bottom: 15px;
+    }
+
+    .price-row {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-row:last-child {
+      border-bottom: 0;
+    }
+
+    .price-row span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .price-row strong {
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .placement-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .placement {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      padding: 23px;
+      border-radius: 12px;
+    }
+
+    .placement .number {
+      color: var(--gold);
+      font-size: 27px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .placement h3 {
+      margin-bottom: 8px;
+    }
+
+    .placement p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .steps {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .step {
+      display: flex;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: #171717;
+      font-weight: bold;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .note {
+      background: rgba(216,180,90,.09);
+      border: 1px solid rgba(216,180,90,.35);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #263744, #17232d);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      .about-grid,
+      .price-grid,
+      .placement-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .price-row {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a class="brand" href="index.html">ROMAN YOSI NEWS</a>
+
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#harga">Harga Iklan</a>
+      <a href="#lokasi">Lokasi Iklan</a>
+      <a href="pasang-iklan.html">Pasang Iklan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">MEDIA KIT • ROMAN YOSI NEWS</div>
+
+      <h1>Perkenalkan Bisnis Anda<br>
+        <span class="gold">Bersama Roman Yosi News</span>
+      </h1>
+
+      <p>
+        Tampilkan produk, usaha, layanan, acara, dan informasi bisnis Anda
+        melalui ruang iklan Roman Yosi News. Pilih lokasi serta durasi
+        penayangan sesuai kebutuhan promosi.
+      </p>
+
+      <div class="buttons">
+        <a class="btn btn-primary" href="pasang-iklan.html">
+          Pasang Iklan Sekarang
+        </a>
+
+        <a class="btn btn-outline" href="#harga">
+          Lihat Daftar Harga
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tentang">
+    <div class="container">
+      <div class="section-title">
+        <h2>Tentang <span class="gold">Roman Yosi News</span></h2>
+        <p>
+          Media informasi yang menghadirkan berita dan berbagai informasi
+          seputar musik, hiburan, tokoh, serta kehidupan masyarakat.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="info-card">
+          <h3>Informasi dan Berita</h3>
+          <p>
+            Menghadirkan berbagai informasi yang dapat dibaca pengunjung
+            melalui halaman berita Roman Yosi News.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Ruang Promosi Usaha</h3>
+          <p>
+            Menyediakan pilihan penempatan iklan untuk pelaku usaha,
+            pemilik produk, penyelenggara acara, dan penyedia layanan.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Beragam Kategori</h3>
+          <p>
+            Musik, hiburan, tokoh, informasi, dan topik lain yang tersedia
+            di Roman Yosi News.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Pemesanan Mudah</h3>
+          <p>
+            Calon pengiklan dapat mengirimkan permohonan melalui formulir
+            pemasangan iklan yang tersedia di website.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="harga">
+    <div class="container">
+      <div class="section-title">
+        <h2>Daftar <span class="gold">Harga Iklan</span></h2>
+        <p>
+          Pilih posisi dan durasi iklan sesuai kebutuhan promosi Anda.
+          Harga berikut merupakan tarif penawaran Roman Yosi News.
+        </p>
+      </div>
+
+      <div class="price-grid">
+
+        <div class="price-card">
+          <h3>Beranda</h3>
+
+          <div class="price-row">
+            <span>7 hari</span>
+            <strong>Rp500.000</strong>
+          </div>
+
+          <div class="price-row">
+            <span>30 hari</span>
+            <strong>Rp1.500.000</strong>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <h3>Sidebar</h3>
+
+          <div class="price-row">
+            <span>7 hari</span>
+            <strong>Rp700.000</strong>
+          </div>
+
+          <div class="price-row">
+            <span>30 hari</span>
+            <strong>Rp250.000</strong>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <h3>Halaman Berita</h3>
+
+          <div class="price-row">
+            <span>7 hari</span>
+            <strong>Rp800.000</strong>
+          </div>
+
+          <div class="price-row">
+            <span>30 hari</span>
+            <strong>Rp2.000.000</strong>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <h3>Beberapa Halaman</h3>
+
+          <div class="price-row">
+            <span>30 hari</span>
+            <strong>Rp500.000</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="note">
+        <strong class="gold">Informasi harga:</strong>
+        Harga di atas merupakan tarif penawaran yang ditetapkan oleh
+        Roman Yosi News. Ketersediaan ruang iklan, materi, jadwal tayang,
+        dan ketentuan penempatan akan dikonfirmasi oleh admin sebelum
+        pemesanan disetujui.
+      </div>
+    </div>
+  </section>
+
+  <section id="lokasi">
+    <div class="container">
+      <div class="section-title">
+        <h2>Pilihan <span class="gold">Lokasi Iklan</span></h2>
+        <p>
+          Berikut gambaran pilihan penempatan iklan yang dapat dipesan.
+          Tampilan dan ketersediaan aktual mengikuti tata letak website.
+        </p>
+      </div>
+
+      <div class="placement-grid">
+
+        <div class="placement">
+          <div class="number">01</div>
+          <h3>Iklan Beranda</h3>
+          <p>
+            Penempatan iklan pada halaman utama Roman Yosi News.
+          </p>
+        </div>
+
+        <div class="placement">
+          <div class="number">02</div>
+          <h3>Iklan Sidebar</h3>
+          <p>
+            Penempatan iklan pada area samping halaman yang mendukung
+            tampilan website.
+          </p>
+        </div>
+
+        <div class="placement">
+          <div class="number">03</div>
+          <h3>Halaman Berita</h3>
+          <p>
+            Penempatan iklan pada halaman artikel berita.
+          </p>
+        </div>
+
+        <div class="placement">
+          <div class="number">04</div>
+          <h3>Beberapa Halaman</h3>
+          <p>
+            Pilihan penempatan iklan pada beberapa halaman sesuai
+            kesepakatan dengan admin.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="pemesanan">
+    <div class="container">
+      <div class="section-title">
+        <h2>Cara <span class="gold">Memasang Iklan</span></h2>
+        <p>Ikuti tahapan pemesanan berikut.</p>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">1</div>
+          <div>
+            <h3>Pilih Paket Iklan</h3>
+            <p>Tentukan lokasi dan durasi penayangan yang diinginkan.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div>
+            <h3>Kirim Formulir</h3>
+            <p>Isi identitas pengiklan, informasi bisnis, gambar iklan,
+              dan alamat tujuan melalui formulir pemesanan.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div>
+            <h3>Konfirmasi Admin</h3>
+            <p>Admin akan memeriksa permohonan, ketersediaan ruang,
+              materi iklan, dan total pembayaran.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <div>
+            <h3>Pembayaran</h3>
+            <p>Setelah harga dan ketentuan disepakati, admin memberikan
+              informasi pembayaran melalui transfer bank.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">5</div>
+          <div>
+            <h3>Iklan Ditayangkan</h3>
+            <p>Setelah pembayaran diverifikasi dan materi disetujui,
+              iklan dijadwalkan untuk ditayangkan.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Ketentuan <span class="gold">Pemasangan</span></h2>
+      </div>
+
+      <div class="info-card">
+        <ul style="padding-left:20px;color:var(--muted)">
+          <li>Pengiklan wajib memberikan informasi yang benar.</li>
+          <li>Materi iklan harus sesuai dengan ketentuan hukum yang berlaku.</li>
+          <li>Gambar dan tautan iklan harus dapat diperiksa oleh admin.</li>
+          <li>Penayangan dilakukan setelah pembayaran diverifikasi.</li>
+          <li>Admin dapat menolak materi yang melanggar ketentuan.</li>
+          <li>Jadwal tayang mengikuti konfirmasi dan ketersediaan ruang iklan.</li>
+          <li>Perubahan materi atau jadwal harus dikonfirmasi kepada admin.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Ingin Memasang Iklan?</h2>
+
+      <p>
+        Mulai ajukan pemasangan iklan bisnis Anda di Roman Yosi News.
+        Kirimkan informasi dan materi iklan melalui formulir pemesanan.
+      </p>
+
+      <div class="buttons">
+        <a class="btn btn-primary" href="pasang-iklan.html">
+          Buka Formulir Pasang Iklan
+        </a>
+
+        <a class="btn btn-outline" href="index.html">
+          Kembali ke Beranda
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong class="gold">ROMAN YOSI NEWS</strong></p>
+    <p>MUSIK • HIBURAN • TOKOH • INFORMASI</p>
+    <p>
+      <a href="index.html">Beranda</a> ·
+      <a href="pasang-iklan.html">Pasang Iklan</a> ·
+      <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+    </p>
+    <p style="margin-top:12px">
+      © <span id="year"></span> Roman Yosi News. Hak cipta dilindungi.
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
