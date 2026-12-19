@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
+<meta name="description" content="Halaman login administrator Roman Yosi News.">
+<meta name="robots" content="noindex, nofollow">
 <title>Login Admin | Roman Yosi News</title>
 
 <style>
@@ -18,15 +20,17 @@ body {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: #111;
+  background:
+    radial-gradient(circle at top, #292216 0%, transparent 45%),
+    #111;
   color: #fff;
   font-family: Arial, sans-serif;
 }
 
 .login-box {
   width: 100%;
-  max-width: 400px;
-  padding: 30px 24px;
+  max-width: 420px;
+  padding: 32px 25px;
   background: #1c1c1c;
   border: 1px solid #b99445;
   border-radius: 16px;
@@ -36,21 +40,24 @@ body {
 .logo {
   text-align: center;
   color: #d7b45a;
-  font-size: 28px;
+  font-size: 27px;
   font-weight: bold;
   margin-bottom: 8px;
+  letter-spacing: .5px;
 }
 
 .subtitle {
   text-align: center;
   color: #bbb;
   margin-bottom: 28px;
+  font-size: 14px;
 }
 
 label {
   display: block;
   margin: 15px 0 7px;
   color: #ddd;
+  font-size: 14px;
 }
 
 input {
@@ -61,6 +68,33 @@ input {
   background: #292929;
   color: white;
   font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #d7b45a;
+  box-shadow: 0 0 0 3px #d7b45a22;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 75px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  margin: 0;
+  padding: 7px;
+  background: transparent;
+  color: #d7b45a;
+  font-size: 12px;
 }
 
 button {
@@ -74,6 +108,11 @@ button {
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  transition: .2s;
+}
+
+button:hover:not(:disabled) {
+  background: #edcf80;
 }
 
 button:disabled {
@@ -86,6 +125,8 @@ button:disabled {
   text-align: center;
   color: #ff9b9b;
   line-height: 1.5;
+  font-size: 14px;
+  min-height: 20px;
 }
 
 .back {
@@ -94,6 +135,31 @@ button:disabled {
   text-align: center;
   color: #d7b45a;
   text-decoration: none;
+  font-size: 14px;
+}
+
+.back:hover {
+  color: #edcf80;
+}
+
+.security {
+  margin-top: 24px;
+  padding-top: 17px;
+  border-top: 1px solid #383838;
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    padding: 27px 20px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
 }
 </style>
 </head>
@@ -101,38 +167,58 @@ button:disabled {
 <body>
 
 <div class="login-box">
+
   <div class="logo">ROMAN YOSI NEWS</div>
   <div class="subtitle">Halaman Login Administrator</div>
 
   <form id="loginForm">
+
     <label for="email">Email Admin</label>
     <input
       type="email"
       id="email"
       placeholder="Masukkan email admin"
       autocomplete="username"
+      autocapitalize="none"
+      spellcheck="false"
       required
     >
 
     <label for="password">Password</label>
-    <input
-      type="password"
-      id="password"
-      placeholder="Masukkan password"
-      autocomplete="current-password"
-      required
-    >
+
+    <div class="password-wrap">
+      <input
+        type="password"
+        id="password"
+        placeholder="Masukkan password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button
+        type="button"
+        class="toggle-password"
+        id="togglePassword"
+      >LIHAT</button>
+    </div>
 
     <button type="submit" id="loginButton">
       LOGIN ADMIN
     </button>
+
   </form>
 
-  <div id="message"></div>
+  <div id="message" role="status" aria-live="polite"></div>
 
   <a class="back" href="index.html">
-    Kembali ke halaman utama
+    ← Kembali ke halaman utama
   </a>
+
+  <div class="security">
+    Area khusus administrator.<br>
+    Akses hanya diberikan kepada akun yang terdaftar.
+  </div>
+
 </div>
 
 <script type="module">
@@ -165,27 +251,53 @@ const auth = getAuth(app);
 const form = document.getElementById("loginForm");
 const button = document.getElementById("loginButton");
 const message = document.getElementById("message");
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
 
+let loginProcessing = false;
+
+// Tampilkan atau sembunyikan password
+togglePassword.addEventListener("click", () => {
+  const isHidden = passwordInput.type === "password";
+
+  passwordInput.type = isHidden ? "text" : "password";
+  togglePassword.textContent = isHidden ? "SEMBUNYIKAN" : "LIHAT";
+});
+
+// Pemeriksaan sesi administrator
 onAuthStateChanged(auth, async (user) => {
   if (!user) return;
 
   if (user.uid === ADMIN_UID) {
+    message.style.color = "#8ee6a1";
+    message.textContent = "Sesi admin ditemukan. Membuka dashboard...";
+
     window.location.replace("dashboard.html");
-  } else {
+    return;
+  }
+
+  try {
     await signOut(auth);
     message.textContent = "Akun ini bukan administrator.";
+  } catch (error) {
+    message.textContent = "Gagal memeriksa akun. Silakan muat ulang halaman.";
   }
 });
 
+// Proses login
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+  if (loginProcessing) return;
 
+  const email = document.getElementById("email").value.trim();
+  const password = passwordInput.value;
+
+  loginProcessing = true;
   button.disabled = true;
   button.textContent = "MEMERIKSA...";
   message.textContent = "";
+  message.style.color = "#ff9b9b";
 
   try {
     const result = await signInWithEmailAndPassword(
@@ -202,19 +314,27 @@ form.addEventListener("submit", async (event) => {
     message.style.color = "#8ee6a1";
     message.textContent = "Login berhasil. Membuka dashboard...";
 
-    window.location.href = "dashboard.html";
+    button.textContent = "BERHASIL";
+
+    window.location.replace("dashboard.html");
 
   } catch (error) {
+
     message.style.color = "#ff9b9b";
 
     if (error.code === "auth/invalid-credential") {
       message.textContent = "Email atau password salah.";
     } else if (error.code === "auth/too-many-requests") {
       message.textContent = "Terlalu banyak percobaan. Coba lagi nanti.";
+    } else if (error.code === "auth/network-request-failed") {
+      message.textContent = "Koneksi internet bermasalah. Periksa jaringan Anda.";
+    } else if (error.code === "auth/user-disabled") {
+      message.textContent = "Akun admin sedang dinonaktifkan.";
     } else {
-      message.textContent = error.message;
+      message.textContent = error.message || "Login gagal. Silakan coba kembali.";
     }
 
+    loginProcessing = false;
     button.disabled = false;
     button.textContent = "LOGIN ADMIN";
   }
@@ -223,4 +343,3 @@ form.addEventListener("submit", async (event) => {
 
 </body>
 </html>
-
