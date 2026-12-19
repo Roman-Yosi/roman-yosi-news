@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Baca berita terbaru Roman Yosi News: musik, hiburan, tokoh, teknologi, dan informasi Indonesia.">
+<title>Berita Terbaru - Roman Yosi News</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f5f5f5;
+ color:#171717;
+ font-family:Arial,sans-serif;
+}
+.top{
+ background:#080808;
+ color:white;
+ padding:12px 5%;
+ font-size:13px;
+}
+header{
+ background:#090909;
+ color:white;
+ padding:25px 5%;
+ border-bottom:4px solid #e7b923;
+}
+.logo{
+ color:#e8bd36;
+ font-size:30px;
+ font-weight:900;
+}
+.tagline{
+ font-size:12px;
+ letter-spacing:2px;
+ margin-top:7px;
+ color:#ddd;
+}
+nav{
+ display:flex;
+ gap:24px;
+ flex-wrap:wrap;
+ background:#111;
+ padding:15px 5%;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:14px;
+}
+nav a:hover{color:#efc329}
+.container{
+ max-width:1200px;
+ margin:30px auto;
+ padding:0 18px;
+}
+.heading{
+ border-left:6px solid #e6b923;
+ padding-left:14px;
+ margin-bottom:25px;
+}
+.heading h1{margin:0 0 8px}
+.heading p{color:#666;margin:0}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+.card{
+ background:white;
+ border-radius:8px;
+ overflow:hidden;
+ box-shadow:0 3px 12px #00000012;
+}
+.card img{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+ display:block;
+ background:#ddd;
+}
+.content{padding:17px}
+.category{
+ color:#a47b0b;
+ font-size:12px;
+ font-weight:bold;
+ text-transform:uppercase;
+}
+.card h2{
+ font-size:19px;
+ line-height:1.4;
+ margin:10px 0;
+}
+.date{
+ color:#888;
+ font-size:12px;
+ margin-bottom:12px;
+}
+.excerpt{
+ color:#555;
+ font-size:14px;
+ line-height:1.7;
+}
+.read{
+ display:inline-block;
+ background:#111;
+ color:#efc329;
+ padding:11px 16px;
+ border-radius:5px;
+ text-decoration:none;
+ font-weight:bold;
+ margin-top:10px;
+}
+.state{
+ background:white;
+ padding:30px;
+ text-align:center;
+ border-radius:8px;
+}
+footer{
+ background:#080808;
+ color:white;
+ padding:30px 5%;
+ text-align:center;
+ margin-top:50px;
+ border-top:4px solid #e5b923;
+}
+footer strong{color:#edc33c}
+@media(max-width:800px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+ .grid{grid-template-columns:1fr}
+ .logo{font-size:24px}
+ nav{gap:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+ ROMAN YOSI NEWS | MUSIK • HIBURAN • TOKOH • INFORMASI
+</div>
+
+<header>
+ <div class="logo">ROMAN YOSI NEWS</div>
+ <div class="tagline">SUMBER INFORMASI DAN BERITA TERKINI</div>
+</header>
+
+<nav>
+ <a href="index.html">Beranda</a>
+ <a href="berita.html">Berita</a>
+ <a href="kategori.html">Kategori</a>
+ <a href="pencarian.html">Pencarian</a>
+ <a href="tentang-kami.html">Tentang Kami</a>
+ <a href="kontak.html">Kontak</a>
+</nav>
+
+<main class="container">
+ <section class="heading">
+  <h1>Berita Terbaru</h1>
+  <p>Informasi terbaru dari Roman Yosi News.</p>
+ </section>
+
+ <div id="articleGrid" class="grid">
+  <div class="state">Sedang memuat berita...</div>
+ </div>
+
+ <div id="empty" class="state" hidden>
+  Belum ada berita yang diterbitkan.
+ </div>
+</main>
+
+<footer>
+ <strong>ROMAN YOSI NEWS</strong>
+ <p>Musik • Hiburan • Tokoh • Informasi</p>
+ <p>© <span id="year"></span> Roman Yosi News.</p>
+</footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ query,
+ where
+}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId: "project-64e53280-0320-4925-817",
+ storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId: "96614795621",
+ appId: "1:96614795621:web:566d7d4af13b6ca375798c",
+ measurementId: "G-NBMS83V66B"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const grid = document.getElementById("articleGrid");
+const empty = document.getElementById("empty");
+
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[c]);
+}
+
+function safeImage(value){
+ try{
+  const url = new URL(value);
+  if(url.protocol === "https:" || url.protocol === "http:"){
+   return url.href;
+  }
+ }catch(e){}
+ return "";
+}
+
+function formatDate(value){
+ if(!value) return "";
+ const date = value.toDate
+  ? value.toDate()
+  : new Date(value.seconds ? value.seconds*1000 : value);
+
+ if(isNaN(date.getTime())) return "";
+
+ return date.toLocaleDateString("id-ID",{
+  day:"numeric",
+  month:"long",
+  year:"numeric"
+ });
+}
+
+async function loadNews(){
+ try{
+  const q = query(
+   collection(db,"roman_yosi_news"),
+   where("status","==","published")
+  );
+
+  const snapshot = await getDocs(q);
+
+  const articles = snapshot.docs.map(doc => ({
+   id:doc.id,
+   ...doc.data()
+  }));
+
+  articles.sort((a,b)=>{
+   const da = a.createdAt?.toDate
+    ? a.createdAt.toDate().getTime()
+    : new Date(a.createdAt || 0).getTime();
+
+   const db = b.createdAt?.toDate
+    ? b.createdAt.toDate().getTime()
+    : new Date(b.createdAt || 0).getTime();
+
+   return db-da;
+  });
+
+  if(!articles.length){
+   grid.innerHTML="";
+   empty.hidden=false;
+   return;
+  }
+
+  empty.hidden=true;
+
+  grid.innerHTML=articles.map(article=>{
+   const title=escapeHTML(article.title || "Tanpa judul");
+   const category=escapeHTML(article.category || "Umum");
+   const content=String(article.content || "");
+   const excerpt=escapeHTML(content.substring(0,180));
+   const image=safeImage(article.imageUrl || "");
+
+   return `
+    <article class="card">
+     ${image
+      ? `<img src="${escapeHTML(image)}" alt="${title}" loading="lazy">`
+      : ""}
+     <div class="content">
+      <div class="category">${category}</div>
+      <h2>${title}</h2>
+      <div class="date">${escapeHTML(formatDate(article.createdAt))}</div>
+      <p class="excerpt">${excerpt}${content.length>180?"...":""}</p>
+      <a class="read"
+       href="detail-berita.html?id=${encodeURIComponent(article.id)}">
+       Baca Selengkapnya →
+      </a>
+     </div>
+    </article>
+   `;
+  }).join("");
+
+ }catch(error){
+  console.error(error);
+  grid.innerHTML=`
+   <div class="state">
+    Berita belum dapat dimuat. Silakan periksa koneksi dan pengaturan Firebase.
+   </div>
+  `;
+ }
+}
+
+loadNews();
+</script>
+
+</body>
+</html>
