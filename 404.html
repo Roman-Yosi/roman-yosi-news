@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="robots" content="noindex, follow">
+<meta name="author" content="Roman Yosi News">
+
+<title>404 - Halaman Tidak Ditemukan | Roman Yosi News</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:#101010;
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ flex-direction:column;
+}
+header{
+ padding:22px 6%;
+ border-bottom:3px solid #c9a227;
+}
+.logo{font-size:26px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#d4af37}
+main{
+ flex:1;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:35px 20px;
+}
+.error-box{max-width:650px}
+.error-number{
+ font-size:clamp(100px,25vw,190px);
+ font-weight:900;
+ line-height:1;
+ color:#d4af37;
+ text-shadow:0 5px 25px #d4af3730;
+}
+.error-box h1{font-size:30px;margin:20px 0 10px}
+.error-box p{color:#bbb;line-height:1.7}
+.buttons{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:28px;
+}
+.button{
+ display:inline-block;
+ padding:13px 23px;
+ border-radius:5px;
+ text-decoration:none;
+ font-weight:bold;
+}
+.primary{background:#d4af37;color:#111}
+.secondary{border:1px solid #d4af37;color:#d4af37}
+.primary:hover{background:#edca5d}
+.secondary:hover{background:#d4af37;color:#111}
+footer{
+ text-align:center;
+ padding:22px 15px;
+ color:#888;
+ border-top:1px solid #292929;
+ font-size:13px;
+}
+footer strong{color:#d4af37}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ROMAN YOSI <span>NEWS</span></div>
+</header>
+
+<main>
+ <section class="error-box">
+  <div class="error-number">404</div>
+
+  <h1>Halaman Tidak Ditemukan</h1>
+
+  <p>
+   Maaf, halaman yang Anda cari tidak tersedia atau mungkin
+   alamatnya telah berubah. Silakan kembali ke beranda
+   Roman Yosi News untuk menemukan informasi lainnya.
+  </p>
+
+  <div class="buttons">
+   <a class="button primary" href="index.html">
+    Kembali ke Beranda
+   </a>
+
+   <a class="button secondary" href="berita.html">
+    Lihat Berita
+   </a>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <strong>ROMAN YOSI NEWS</strong>
+ <p>Musik • Hiburan • Tokoh • Informasi</p>
+ <p>© <span id="year"></span> Roman Yosi News. Hak cipta dilindungi.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+</script>
+
+</body>
+</html>
