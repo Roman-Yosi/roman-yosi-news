@@ -10,185 +10,59 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#101820;
- color:#fff;
- font-family:Arial,sans-serif;
+body{margin:0;background:#101820;color:#fff;font-family:Arial,sans-serif}
+header{background:#080d13;padding:20px;border-bottom:1px solid #c69e45}
+header h2{margin:0;color:#e4bd62}
+header p{margin:6px 0 0;color:#abb5c0}
+main{max-width:1100px;margin:25px auto;padding:15px}
+.panel,.order{background:#18232e;border:1px solid #344452;border-radius:13px;padding:20px;margin-bottom:18px}
+h3{color:#e4bd62;margin-top:0}
+h4{color:#fff;margin:8px 0}
+label{display:block;margin-top:10px;color:#dce4eb;font-size:14px}
+input,textarea,select{
+ width:100%;padding:12px;margin:7px 0 14px;
+ background:#101820;color:white;border:1px solid #536170;
+ border-radius:7px;font-size:15px
 }
-
-header{
- background:#080d13;
- padding:20px;
- border-bottom:1px solid #c69e45;
-}
-
-header h2{
- margin:0;
- color:#e4bd62;
-}
-
-header p{
- margin:6px 0 0;
- color:#abb5c0;
-}
-
-main{
- max-width:1050px;
- margin:25px auto;
- padding:15px;
-}
-
-.panel,.order{
- background:#18232e;
- border:1px solid #344452;
- border-radius:13px;
- padding:20px;
- margin-bottom:18px;
-}
-
-h3{
- color:#e4bd62;
- margin-top:0;
-}
-
-h4{
- color:#fff;
-}
-
-label{
- display:block;
- margin-top:10px;
- color:#dce4eb;
- font-size:14px;
-}
-
-input,textarea{
- width:100%;
- padding:12px;
- margin:7px 0 14px;
- background:#101820;
- color:white;
- border:1px solid #536170;
- border-radius:7px;
- font-size:15px;
-}
-
-textarea{
- min-height:90px;
- resize:vertical;
-}
-
+textarea{min-height:90px;resize:vertical}
 button{
- padding:11px 15px;
- border:0;
- border-radius:7px;
- background:#d6ad50;
- color:#101820;
- font-weight:bold;
- cursor:pointer;
- margin:4px 3px 4px 0;
+ padding:11px 15px;border:0;border-radius:7px;
+ background:#d6ad50;color:#101820;font-weight:bold;
+ cursor:pointer;margin:4px 3px 4px 0
 }
-
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
-
-button.secondary{
- background:#465564;
- color:white;
-}
-
-button.danger{
- background:#a83c42;
- color:white;
-}
-
-.row{
- display:flex;
- gap:12px;
- flex-wrap:wrap;
-}
-
-.row>*{
- flex:1;
- min-width:180px;
-}
-
-.stat{
- background:#101820;
- border:1px solid #344452;
- padding:14px;
- border-radius:9px;
-}
-
-.stat strong{
- font-size:23px;
- color:#e4bd62;
-}
-
-small,.muted{
- color:#aeb9c5;
-}
-
-.status{
- display:inline-block;
- padding:5px 10px;
- border-radius:20px;
- background:#384b5b;
- font-size:12px;
- margin:3px 0;
-}
-
-.good{
- color:#82e4a3;
-}
-
-.bad{
- color:#ff9a9a;
-}
-
-.order h4{
- margin:8px 0;
-}
-
-.order p{
- overflow-wrap:anywhere;
- line-height:1.5;
-}
-
-#orders{
- margin-top:15px;
-}
-
-#message,#bankMessage{
- white-space:pre-wrap;
- margin:12px 0;
-}
-
-a{
- color:#e4bd62;
- overflow-wrap:anywhere;
-}
-
-hr{
- border:0;
- border-top:1px solid #344452;
- margin:18px 0;
-}
-
-.hidden{
- display:none!important;
-}
-
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#465564;color:white}
+button.danger{background:#a83c42;color:white}
+button.success{background:#247a4a;color:white}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:180px}
+.stat{background:#101820;border:1px solid #344452;padding:15px;border-radius:9px}
+.stat strong{font-size:24px;color:#e4bd62}
+small,.muted{color:#aeb9c5}
+.status{display:inline-block;padding:5px 10px;border-radius:20px;background:#384b5b;font-size:12px;margin:3px 0}
+.good{color:#82e4a3}
+.bad{color:#ff9a9a}
+.order p{overflow-wrap:anywhere;line-height:1.5}
+#orders{margin-top:15px}
+#message,#bankMessage{white-space:pre-wrap;margin:12px 0}
+a{color:#e4bd62;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid #344452;margin:18px 0}
+.hidden{display:none!important}
+.price-table{width:100%;border-collapse:collapse;margin-top:12px}
+.price-table th,.price-table td{padding:10px;border-bottom:1px solid #344452;text-align:left}
+.price-table th{color:#e4bd62}
+.price-value{color:#82e4a3;font-weight:bold}
+.price-note{font-size:12px;color:#aeb9c5}
+.order-image{display:block;margin:12px 0}
+.order-image img{max-width:180px;max-height:130px;object-fit:contain;border-radius:8px}
 @media(max-width:600px){
  main{padding:10px}
  .panel,.order{padding:15px}
  header{padding:17px}
  button{width:100%;margin:5px 0}
  .row>*{min-width:100%}
+ .price-table{font-size:12px}
+ .price-table th,.price-table td{padding:7px 5px}
 }
 </style>
 </head>
@@ -197,7 +71,7 @@ hr{
 
 <header>
  <h2>RY NEWS — MANAJEMEN IKLAN</h2>
- <p>Panel pengelolaan pesanan dan pembayaran iklan Roman Yosi News</p>
+ <p>Panel pengelolaan pesanan, tarif, dan pembayaran Roman Yosi News</p>
 </header>
 
 <main>
@@ -205,119 +79,100 @@ hr{
 <!-- AKSES ADMIN -->
 <div class="panel">
  <h3>Akses Administrator</h3>
+ <p id="authStatus" class="muted">Memeriksa akun administrator...</p>
 
- <p id="authStatus" class="muted">
-  Memeriksa akun administrator...
- </p>
-
- <button id="loginButton" style="display:none">
-  Login Admin
- </button>
-
- <button id="logoutButton" class="secondary" style="display:none">
-  Keluar
- </button>
+ <button id="loginButton" style="display:none">Login Admin</button>
+ <button id="logoutButton" class="secondary" style="display:none">Keluar</button>
 
  <div id="message"></div>
 </div>
 
-<!-- AREA ADMIN -->
 <div id="adminArea" class="hidden">
 
- <!-- PENGATURAN REKENING -->
- <div class="panel">
+<!-- PENGATURAN REKENING -->
+<div class="panel">
+ <h3>Pengaturan Rekening Admin</h3>
+ <p class="muted">Rekening tujuan pembayaran pemasangan iklan.</p>
 
-  <h3>Pengaturan Rekening Admin</h3>
+ <label for="bankName">Nama Bank</label>
+ <input id="bankName" type="text" value="BCA" maxlength="80">
 
-  <p class="muted">
-   Atur rekening tujuan pembayaran pemasangan iklan.
-   Informasi ini disimpan di Firestore dan hanya dapat dibaca
-   oleh administrator melalui aturan keamanan yang sesuai.
-  </p>
+ <label for="accountHolder">Nama Pemilik Rekening</label>
+ <input id="accountHolder" type="text" value="Rohman" maxlength="100">
 
-  <label for="bankName">Nama Bank</label>
-  <input
-   id="bankName"
-   type="text"
-   value="BCA"
-   maxlength="80"
-   autocomplete="off"
-  >
+ <label for="accountNumber">Nomor Rekening</label>
+ <input id="accountNumber" type="text" inputmode="numeric" value="5780928095" maxlength="30">
 
-  <label for="accountHolder">Nama Pemilik Rekening</label>
-  <input
-   id="accountHolder"
-   type="text"
-   value="Rohman"
-   maxlength="100"
-   autocomplete="off"
-  >
+ <label for="bankInstructions">Instruksi Pembayaran</label>
+ <textarea id="bankInstructions">Silakan transfer sesuai nominal tagihan. Setelah transfer, hubungi administrator untuk konfirmasi pembayaran.</textarea>
 
-  <label for="accountNumber">Nomor Rekening</label>
-  <input
-   id="accountNumber"
-   type="text"
-   inputmode="numeric"
-   value="5780928095"
-   maxlength="30"
-   autocomplete="off"
-  >
-
-  <label for="bankInstructions">Instruksi Pembayaran</label>
-  <textarea id="bankInstructions">Silakan transfer sesuai nominal tagihan. Setelah transfer, hubungi administrator untuk konfirmasi pembayaran.</textarea>
-
-  <button id="saveBankButton">
-   Simpan Rekening
-  </button>
-
-  <p id="bankMessage" class="muted">
-   Rekening awal sudah diisi. Silakan simpan.
-  </p>
-
- </div>
-
- <!-- RINGKASAN -->
- <div class="panel">
-
-  <h3>Ringkasan Pesanan</h3>
-
-  <div class="row">
-
-   <div class="stat">
-    <strong id="totalOrders">0</strong>
-    <br>
-    <small>Total pesanan</small>
-   </div>
-
-   <div class="stat">
-    <strong id="unpaidOrders">0</strong>
-    <br>
-    <small>Belum lunas</small>
-   </div>
-
-   <div class="stat">
-    <strong id="paidOrders">0</strong>
-    <br>
-    <small>Sudah lunas</small>
-   </div>
-
-  </div>
-
-  <button id="refreshButton">
-   Muat Ulang Pesanan
-  </button>
-
- </div>
-
- <!-- DAFTAR PESANAN -->
- <h3>Daftar Pesanan Iklan</h3>
-
- <div id="orders">
-  Memuat pesanan...
- </div>
-
+ <button id="saveBankButton">Simpan Rekening</button>
+ <p id="bankMessage" class="muted"></p>
 </div>
 
+<!-- DAFTAR TARIF -->
+<div class="panel">
+ <h3>Daftar Harga Pemasangan Iklan</h3>
+ <p class="muted">Tarif otomatis berdasarkan posisi dan durasi pesanan.</p>
+
+ <div style="overflow-x:auto">
+ <table class="price-table">
+  <thead>
+   <tr>
+    <th>Posisi</th>
+    <th>Durasi</th>
+    <th>Harga</th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr><td>Beranda</td><td>7 hari</td><td class="price-value">Rp500.000</td></tr>
+   <tr><td>Beranda</td><td>30 hari</td><td class="price-value">Rp1.500.000</td></tr>
+   <tr><td>Sidebar</td><td>7 hari</td><td class="price-value">Rp700.000</td></tr>
+   <tr><td>Sidebar</td><td>30 hari</td><td class="price-value">Rp250.000</td></tr>
+   <tr><td>Halaman berita</td><td>7 hari</td><td class="price-value">Rp800.000</td></tr>
+   <tr><td>Halaman berita</td><td>30 hari</td><td class="price-value">Rp2.000.000</td></tr>
+   <tr><td>Beberapa halaman</td><td>30 hari</td><td class="price-value">Rp500.000</td></tr>
+  </tbody>
+ </table>
+ </div>
+
+ <p class="price-note">
+  Harga di atas merupakan tarif yang ditetapkan administrator.
+  Pesanan dengan durasi lain memerlukan penentuan harga manual.
+ </p>
+</div>
+
+<!-- RINGKASAN -->
+<div class="panel">
+ <h3>Ringkasan Pesanan</h3>
+
+ <div class="row">
+  <div class="stat">
+   <strong id="totalOrders">0</strong><br>
+   <small>Total pesanan</small>
+  </div>
+  <div class="stat">
+   <strong id="unpaidOrders">0</strong><br>
+   <small>Belum lunas</small>
+  </div>
+  <div class="stat">
+   <strong id="paidOrders">0</strong><br>
+   <small>Sudah lunas</small>
+  </div>
+  <div class="stat">
+   <strong id="rejectedOrders">0</strong><br>
+   <small>Ditolak</small>
+  </div>
+ </div>
+
+ <button id="refreshButton">Muat Ulang Pesanan</button>
+</div>
+
+<!-- DAFTAR PESANAN -->
+<h3>Daftar Pesanan Iklan</h3>
+<div id="orders">Memuat pesanan...</div>
+
+</div>
 </main>
 
 <script type="module">
@@ -352,44 +207,65 @@ import {
 
 
 // =====================================
-// FIREBASE CONFIGURATION
+// FIREBASE CONFIG
 // =====================================
 
 const firebaseConfig = {
- apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
- authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
- projectId: "project-64e53280-0320-4925-817",
- storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
- messagingSenderId: "96614795621",
- appId: "1:96614795621:web:566d7d4af13b6ca375798c"
+ apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain:"project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId:"project-64e53280-0320-4925-817",
+ storageBucket:"project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId:"96614795621",
+ appId:"1:96614795621:web:566d7d4af13b6ca375798c"
 };
 
+const ADMIN_UID="Rbkr4qSTleR5NrSkV6QRSYKkWu13";
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const $=id=>document.getElementById(id);
+
 
 // =====================================
-// ADMIN UID
+// TARIF IKLAN
 // =====================================
 
-const ADMIN_UID = "Rbkr4qSTleR5NrSkV6QRSYKkWu13";
+const AD_PRICES={
+ "Beranda":{
+  7:500000,
+  30:1500000
+ },
+ "Sidebar":{
+  7:700000,
+  30:250000
+ },
+ "Halaman berita":{
+  7:800000,
+  30:2000000
+ },
+ "Beberapa halaman":{
+  30:500000
+ }
+};
 
+function getAdPrice(placement,duration){
+ const prices=AD_PRICES[String(placement||"")];
+ if(!prices)return null;
 
-// =====================================
-// INITIALIZE FIREBASE
-// =====================================
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+ const value=prices[Number(duration)];
+ return Number.isSafeInteger(value)?value:null;
+}
 
 
 // =====================================
 // HELPER
 // =====================================
 
-const $ = id => document.getElementById(id);
-
 function showMessage(text,type=""){
- $("message").className = type;
- $("message").textContent = text;
+ $("message").className=type;
+ $("message").textContent=text;
 }
 
 function rupiah(value){
@@ -401,46 +277,34 @@ function rupiah(value){
 }
 
 function addText(parent,tag,text,className=""){
- const el = document.createElement(tag);
- el.textContent = text ?? "-";
-
- if(className){
-  el.className = className;
- }
-
+ const el=document.createElement(tag);
+ el.textContent=text??"-";
+ if(className)el.className=className;
  parent.appendChild(el);
  return el;
 }
 
 function addField(parent,labelText,value,type="text"){
- const label = addText(parent,"label",labelText);
- const input = document.createElement("input");
-
- input.type = type;
- input.value = value ?? "";
-
+ const label=addText(parent,"label",labelText);
+ const input=document.createElement("input");
+ input.type=type;
+ input.value=value??"";
  label.appendChild(input);
  return input;
 }
 
 function addTextarea(parent,labelText,value){
- const label = addText(parent,"label",labelText);
- const area = document.createElement("textarea");
-
- area.value = value ?? "";
-
+ const label=addText(parent,"label",labelText);
+ const area=document.createElement("textarea");
+ area.value=value??"";
  label.appendChild(area);
  return area;
 }
 
 function addButton(parent,text,callback,className=""){
- const button = document.createElement("button");
-
- button.textContent = text;
-
- if(className){
-  button.className = className;
- }
+ const button=document.createElement("button");
+ button.textContent=text;
+ if(className)button.className=className;
 
  button.addEventListener("click",()=>{
   callback(button);
@@ -450,60 +314,61 @@ function addButton(parent,text,callback,className=""){
  return button;
 }
 
+function isAdmin(){
+ return auth.currentUser &&
+  auth.currentUser.uid===ADMIN_UID;
+}
+
 
 // =====================================
-// DEFAULT BANK SETTINGS
+// DEFAULT REKENING
 // =====================================
 
-let savedBankSettings = {
+let savedBankSettings={
  bankName:"BCA",
  accountHolder:"Rohman",
  accountNumber:"5780928095",
- instructions:
- "Silakan transfer sesuai nominal tagihan. Setelah transfer, hubungi administrator untuk konfirmasi pembayaran."
+ instructions:"Silakan transfer sesuai nominal tagihan. Setelah transfer, hubungi administrator untuk konfirmasi pembayaran."
 };
 
 
 // =====================================
-// LOAD BANK SETTINGS
+// LOAD REKENING
 // =====================================
 
 async function loadBankSettings(){
 
- $("bankMessage").textContent = "Memuat informasi rekening...";
+ $("bankMessage").textContent="Memuat informasi rekening...";
 
  try{
 
-  const bankRef = doc(db,"ad_settings","payment");
-  const snapshot = await getDoc(bankRef);
+  const ref=doc(db,"ad_settings","payment");
+  const snapshot=await getDoc(ref);
 
   if(snapshot.exists()){
+   const data=snapshot.data();
 
-   const data = snapshot.data();
-
-   savedBankSettings = {
-    bankName: data.bankName || "BCA",
-    accountHolder: data.accountHolder || "Rohman",
-    accountNumber: data.accountNumber || "5780928095",
-    instructions: data.instructions || ""
+   savedBankSettings={
+    bankName:data.bankName||"BCA",
+    accountHolder:data.accountHolder||"Rohman",
+    accountNumber:data.accountNumber||"5780928095",
+    instructions:data.instructions||""
    };
-
   }
 
-  $("bankName").value = savedBankSettings.bankName;
-  $("accountHolder").value = savedBankSettings.accountHolder;
-  $("accountNumber").value = savedBankSettings.accountNumber;
-  $("bankInstructions").value = savedBankSettings.instructions;
+  $("bankName").value=savedBankSettings.bankName;
+  $("accountHolder").value=savedBankSettings.accountHolder;
+  $("accountNumber").value=savedBankSettings.accountNumber;
+  $("bankInstructions").value=savedBankSettings.instructions;
 
-  $("bankMessage").textContent =
-   snapshot.exists()
-   ? "Informasi rekening berhasil dimuat dari Firestore."
-   : "Rekening awal sudah terisi. Klik Simpan Rekening untuk menyimpannya.";
+  $("bankMessage").textContent=snapshot.exists()
+   ?"Informasi rekening berhasil dimuat dari Firestore."
+   :"Rekening awal terisi. Silakan simpan.";
 
  }catch(error){
 
-  $("bankMessage").textContent =
-   "Gagal memuat rekening: " + error.message;
+  $("bankMessage").textContent=
+   "Gagal memuat rekening: "+error.message;
 
  }
 
@@ -511,23 +376,23 @@ async function loadBankSettings(){
 
 
 // =====================================
-// SAVE BANK SETTINGS
+// SIMPAN REKENING
 // =====================================
 
 $("saveBankButton").addEventListener("click",async()=>{
 
- if(!auth.currentUser || auth.currentUser.uid !== ADMIN_UID){
-  alert("Akses ditolak. Hanya administrator yang dapat menyimpan rekening.");
+ if(!isAdmin()){
+  alert("Hanya administrator yang dapat menyimpan rekening.");
   return;
  }
 
- const bankName = $("bankName").value.trim();
- const accountHolder = $("accountHolder").value.trim();
- const accountNumber = $("accountNumber").value.trim();
- const instructions = $("bankInstructions").value.trim();
+ const bankName=$("bankName").value.trim();
+ const accountHolder=$("accountHolder").value.trim();
+ const accountNumber=$("accountNumber").value.trim();
+ const instructions=$("bankInstructions").value.trim();
 
- if(!bankName || !accountHolder || !accountNumber){
-  alert("Nama bank, pemilik rekening, dan nomor rekening wajib diisi.");
+ if(!bankName||!accountHolder||!accountNumber){
+  alert("Lengkapi nama bank, pemilik, dan nomor rekening.");
   return;
  }
 
@@ -536,10 +401,10 @@ $("saveBankButton").addEventListener("click",async()=>{
   return;
  }
 
- const button = $("saveBankButton");
- button.disabled = true;
+ const button=$("saveBankButton");
+ button.disabled=true;
 
- $("bankMessage").textContent = "Menyimpan rekening...";
+ $("bankMessage").textContent="Menyimpan rekening...";
 
  try{
 
@@ -551,97 +416,47 @@ $("saveBankButton").addEventListener("click",async()=>{
    updatedAt:serverTimestamp()
   });
 
-  savedBankSettings = {
+  savedBankSettings={
    bankName,
    accountHolder,
    accountNumber,
    instructions
   };
 
-  $("bankMessage").textContent =
+  $("bankMessage").textContent=
    "Rekening berhasil disimpan ke Firestore.";
 
   alert("Pengaturan rekening berhasil disimpan.");
 
  }catch(error){
 
-  $("bankMessage").textContent =
-   "Gagal menyimpan rekening: " + error.message;
+  $("bankMessage").textContent=
+   "Gagal menyimpan rekening: "+error.message;
 
  }finally{
-
-  button.disabled = false;
-
+  button.disabled=false;
  }
 
 });
 
 
 // =====================================
-// FORMAT PAYMENT INFORMATION
+// INFORMASI PEMBAYARAN
 // =====================================
 
 function createPaymentInfo(){
 
  return [
-  "INFORMASI PEMBAYARAN IKLAN",
-  "Bank: " + savedBankSettings.bankName,
-  "Nama pemilik rekening: " + savedBankSettings.accountHolder,
-  "Nomor rekening: " + savedBankSettings.accountNumber,
+  "INFORMASI PEMBAYARAN IKLAN ROMAN YOSI NEWS",
+  "Bank: "+savedBankSettings.bankName,
+  "Nama pemilik rekening: "+savedBankSettings.accountHolder,
+  "Nomor rekening: "+savedBankSettings.accountNumber,
   "",
-  "Instruksi pembayaran:",
+  "Instruksi:",
   savedBankSettings.instructions
  ].join("\n");
 
 }
-
-
-// =====================================
-// AUTHENTICATION
-// =====================================
-
-onAuthStateChanged(auth,async user=>{
-
- if(!user){
-
-  $("authStatus").textContent =
-   "Belum login. Silakan masuk sebagai administrator.";
-
-  $("loginButton").style.display = "inline-block";
-  $("logoutButton").style.display = "none";
-
-  $("adminArea").classList.add("hidden");
-
-  return;
-
- }
-
- if(user.uid !== ADMIN_UID){
-
-  $("authStatus").textContent =
-   "Akun ini tidak memiliki izin administrator.";
-
-  $("adminArea").classList.add("hidden");
-
-  $("loginButton").style.display = "none";
-  $("logoutButton").style.display = "inline-block";
-
-  return;
-
- }
-
- $("authStatus").textContent =
-  "Administrator terverifikasi.";
-
- $("loginButton").style.display = "none";
- $("logoutButton").style.display = "inline-block";
-
- $("adminArea").classList.remove("hidden");
-
- await loadBankSettings();
- await loadOrders();
-
-});
 
 
 // =====================================
@@ -650,12 +465,10 @@ onAuthStateChanged(auth,async user=>{
 
 $("loginButton").addEventListener("click",async()=>{
 
- const email = prompt("Masukkan email admin:");
-
+ const email=prompt("Masukkan email admin:");
  if(!email)return;
 
- const password = prompt("Masukkan password admin:");
-
+ const password=prompt("Masukkan password admin:");
  if(!password)return;
 
  try{
@@ -668,7 +481,7 @@ $("loginButton").addEventListener("click",async()=>{
 
  }catch(error){
 
-  showMessage("Login gagal: " + error.message,"bad");
+  showMessage("Login gagal: "+error.message,"bad");
 
  }
 
@@ -676,62 +489,107 @@ $("loginButton").addEventListener("click",async()=>{
 
 
 // =====================================
-// LOGOUT ADMIN
+// LOGOUT
 // =====================================
 
 $("logoutButton").addEventListener("click",async()=>{
 
  try{
-
   await signOut(auth);
-  showMessage("Anda telah keluar dari panel admin.");
-
+  showMessage("Anda telah keluar.");
  }catch(error){
-
-  showMessage("Gagal keluar: " + error.message,"bad");
-
+  showMessage("Gagal keluar: "+error.message,"bad");
  }
 
 });
 
 
 // =====================================
-// REFRESH ORDERS
+// STATUS AUTHENTICATION
 // =====================================
 
-$("refreshButton").addEventListener("click",loadOrders);
+onAuthStateChanged(auth,async user=>{
+
+ if(!user){
+
+  $("authStatus").textContent=
+   "Belum login. Silakan masuk sebagai administrator.";
+
+  $("loginButton").style.display="inline-block";
+  $("logoutButton").style.display="none";
+  $("adminArea").classList.add("hidden");
+
+  return;
+ }
+
+ if(user.uid!==ADMIN_UID){
+
+  $("authStatus").textContent=
+   "Akun ini tidak memiliki izin administrator.";
+
+  $("loginButton").style.display="none";
+  $("logoutButton").style.display="inline-block";
+  $("adminArea").classList.add("hidden");
+
+  return;
+ }
+
+ $("authStatus").textContent=
+  "Administrator terverifikasi.";
+
+ $("loginButton").style.display="none";
+ $("logoutButton").style.display="inline-block";
+ $("adminArea").classList.remove("hidden");
+
+ await loadBankSettings();
+ await loadOrders();
+
+});
 
 
 // =====================================
-// LOAD ORDERS
+// MUAT ULANG
+// =====================================
+
+$("refreshButton").addEventListener("click",async()=>{
+ await loadBankSettings();
+ await loadOrders();
+});
+
+
+// =====================================
+// LOAD PESANAN
 // =====================================
 
 async function loadOrders(){
 
- if(!auth.currentUser || auth.currentUser.uid !== ADMIN_UID){
-  return;
- }
+ if(!isAdmin())return;
 
- $("orders").textContent = "Memuat pesanan...";
+ $("orders").textContent="Memuat pesanan...";
 
  try{
 
-  const q = query(
+  const q=query(
    collection(db,"ad_orders"),
    orderBy("createdAt","desc")
   );
 
-  const snapshot = await getDocs(q);
+  const snapshot=await getDocs(q);
+  const container=$("orders");
 
-  const container = $("orders");
   container.replaceChildren();
 
-  let unpaid = 0;
-  let paid = 0;
+  let unpaid=0;
+  let paid=0;
+  let rejected=0;
 
   snapshot.forEach(item=>{
 
-   if(item.data().paymentStatus === "paid"){
+   const data=item.data();
+
+   if(data.status==="rejected"){
+    rejected++;
+   }else if(data.paymentStatus==="paid"){
     paid++;
    }else{
     unpaid++;
@@ -739,36 +597,24 @@ async function loadOrders(){
 
   });
 
-  $("totalOrders").textContent = snapshot.size;
-  $("unpaidOrders").textContent = unpaid;
-  $("paidOrders").textContent = paid;
+  $("totalOrders").textContent=snapshot.size;
+  $("unpaidOrders").textContent=unpaid;
+  $("paidOrders").textContent=paid;
+  $("rejectedOrders").textContent=rejected;
 
   if(snapshot.empty){
-
-   addText(
-    container,
-    "p",
-    "Belum ada pesanan iklan."
-   );
-
+   addText(container,"p","Belum ada pesanan iklan.");
    return;
-
   }
 
   snapshot.forEach(item=>{
-
-   renderOrder(
-    container,
-    item.id,
-    item.data()
-   );
-
+   renderOrder(container,item.id,item.data());
   });
 
  }catch(error){
 
-  $("orders").textContent =
-   "Gagal mengambil pesanan: " + error.message;
+  $("orders").textContent=
+   "Gagal mengambil pesanan: "+error.message;
 
  }
 
@@ -776,191 +622,94 @@ async function loadOrders(){
 
 
 // =====================================
-// RENDER ORDER
+// TAMPILKAN PESANAN
 // =====================================
 
 function renderOrder(container,id,data){
 
- const card = document.createElement("section");
- card.className = "order";
+ const card=document.createElement("section");
+ card.className="order";
 
  addText(card,"span","ID: "+id,"status");
+ addText(card,"h4",data.campaignTitle||"Tanpa judul");
 
- addText(card,"h4",data.campaignTitle);
+ addText(card,"p","Pemasang: "+(data.advertiserName||"-"));
+ addText(card,"p","Usaha: "+(data.businessName||"-"));
+ addText(card,"p","Email: "+(data.email||"-"));
+ addText(card,"p","WhatsApp: "+(data.whatsapp||"-"));
+ addText(card,"p","Posisi: "+(data.placement||"-"));
+ addText(card,"p","Durasi: "+(data.durationDays||"-")+" hari");
 
- addText(card,"p","Pemasang: "+data.advertiserName);
- addText(card,"p","Usaha: "+data.businessName);
- addText(card,"p","Email: "+data.email);
- addText(card,"p","WhatsApp: "+data.whatsapp);
- addText(card,"p","Posisi: "+data.placement);
- addText(card,"p","Durasi: "+data.durationDays+" hari");
-
- addText(card,"p","Status pesanan: "+data.status,"status");
-
- addText(
-  card,
-  "p",
-  "Status pembayaran: "+data.paymentStatus,
-  "status"
- );
-
- if(data.price){
-  addText(card,"p","Harga: "+rupiah(data.price),"good");
- }
+ addText(card,"p","Status pesanan: "+(data.status||"pending"),"status");
+ addText(card,"p","Status pembayaran: "+(data.paymentStatus||"unpaid"),"status");
 
  // GAMBAR IKLAN
 
  if(data.imageUrl){
 
-  const image = document.createElement("a");
+  try{
+   const imageUrl=new URL(data.imageUrl);
 
-  image.href = data.imageUrl;
-  image.target = "_blank";
-  image.rel = "noopener noreferrer";
-  image.textContent = "Lihat gambar iklan";
+   if(imageUrl.protocol==="https:"){
 
-  card.appendChild(image);
+    const link=document.createElement("a");
+    link.href=imageUrl.href;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent="Lihat gambar iklan";
+    link.className="order-image";
+
+    const img=document.createElement("img");
+    img.src=imageUrl.href;
+    img.alt="Pratinjau gambar iklan";
+    img.loading="lazy";
+
+    link.prepend(img);
+    card.appendChild(link);
+   }
+  }catch(error){
+   addText(card,"p","Alamat gambar tidak valid.","bad");
+  }
 
  }
 
  card.appendChild(document.createElement("hr"));
 
- // HARGA
+ // TARIF OTOMATIS
 
- const price = addField(
+ const automaticPrice=getAdPrice(
+  data.placement,
+  data.durationDays
+ );
+
+ const hasSavedPrice=
+  data.price!==undefined &&
+  data.price!==null &&
+  data.price!=="";
+
+ const initialPrice=hasSavedPrice
+  ?Number(data.price)
+  :automaticPrice!==null
+   ?automaticPrice
+   :"";
+
+ const price=addField(
   card,
   "Harga pemasangan (Rupiah)",
-  data.price || "",
+  initialPrice,
   "number"
  );
 
- price.min = "1";
- price.step = "1";
+ price.min="1";
+ price.step="1";
 
- // INFORMASI PEMBAYARAN
+ if(automaticPrice!==null){
 
- const defaultPaymentInfo = createPaymentInfo();
-
- const paymentInfo = addTextarea(
-  card,
-  "Informasi rekening dan instruksi pembayaran",
-  data.paymentInfo || defaultPaymentInfo
- );
-
- // SIMPAN HARGA DAN INSTRUKSI
-
- addButton(card,"Simpan harga dan instruksi",async button=>{
-
-  if(!auth.currentUser || auth.currentUser.uid !== ADMIN_UID){
-   alert("Akses administrator diperlukan.");
-   return;
-  }
-
-  const amount = Number(price.value);
-
-  if(!Number.isSafeInteger(amount) || amount <= 0){
-   alert("Masukkan harga dalam Rupiah yang benar.");
-   return;
-  }
-
-  if(!paymentInfo.value.trim()){
-   alert("Masukkan informasi pembayaran.");
-   return;
-  }
-
-  button.disabled = true;
-
-  try{
-
-   await updateDoc(doc(db,"ad_orders",id),{
-
-    price:amount,
-
-    paymentInfo:paymentInfo.value.trim(),
-
-    status:"awaiting_payment",
-
-    updatedAt:serverTimestamp()
-
-   });
-
-   alert(
-    "Harga dan instruksi pembayaran berhasil disimpan."
-   );
-
-   await loadOrders();
-
-  }catch(error){
-
-   alert("Gagal menyimpan: " + error.message);
-
-   button.disabled = false;
-
-  }
-
- });
-
-
- // KONFIRMASI PEMBAYARAN
-
- if(data.paymentStatus !== "paid"){
-
-  addButton(
+  addText(
    card,
-   "Konfirmasi Pembayaran Lunas",
-   async button=>{
-
-    if(!auth.currentUser || auth.currentUser.uid !== ADMIN_UID){
-     alert("Akses administrator diperlukan.");
-     return;
-    }
-
-    if(!data.price || !data.paymentInfo){
-     alert(
-      "Simpan harga dan instruksi pembayaran terlebih dahulu."
-     );
-     return;
-    }
-
-    const confirmed = confirm(
-     "Pastikan uang benar-benar sudah masuk ke rekening. Konfirmasi pembayaran ini?"
-    );
-
-    if(!confirmed)return;
-
-    button.disabled = true;
-
-    try{
-
-     await updateDoc(doc(db,"ad_orders",id),{
-
-      paymentStatus:"paid",
-
-      status:"approved",
-
-      paidAt:serverTimestamp(),
-
-      updatedAt:serverTimestamp()
-
-     });
-
-     alert(
-      "Pembayaran ditandai lunas. Pesanan disetujui."
-     );
-
-     await loadOrders();
-
-    }catch(error){
-
-     alert(
-      "Gagal memperbarui pesanan: " + error.message
-     );
-
-     button.disabled = false;
-
-    }
-
-   }
+   "p",
+   "Tarif sesuai daftar: "+rupiah(automaticPrice),
+   "good"
   );
 
  }else{
@@ -968,61 +717,169 @@ function renderOrder(container,id,data){
   addText(
    card,
    "p",
-   "Pembayaran sudah dikonfirmasi.",
-   "good"
+   "Tarif otomatis belum tersedia untuk kombinasi posisi dan durasi ini. Tentukan harga secara manual.",
+   "muted"
   );
 
  }
 
+ // INFORMASI PEMBAYARAN
+
+ const paymentInfo=addTextarea(
+  card,
+  "Informasi rekening dan instruksi pembayaran",
+  data.paymentInfo||createPaymentInfo()
+ );
+
+ // SIMPAN HARGA
+
+ addButton(card,"Simpan harga dan instruksi",async button=>{
+
+  if(!isAdmin()){
+   alert("Akses administrator diperlukan.");
+   return;
+  }
+
+  if(data.status==="rejected"){
+   alert("Pesanan yang ditolak tidak dapat diproses.");
+   return;
+  }
+
+  const amount=Number(price.value);
+
+  if(!Number.isSafeInteger(amount)||amount<=0){
+   alert("Masukkan harga Rupiah yang benar.");
+   return;
+  }
+
+  if(!paymentInfo.value.trim()){
+   alert("Informasi pembayaran wajib diisi.");
+   return;
+  }
+
+  button.disabled=true;
+
+  try{
+
+   const updates={
+    price:amount,
+    paymentInfo:paymentInfo.value.trim(),
+    updatedAt:serverTimestamp()
+   };
+
+   // Pesanan yang sudah lunas tidak dikembalikan ke status menunggu.
+   if(data.paymentStatus!=="paid"){
+    updates.status="awaiting_payment";
+   }
+
+   await updateDoc(doc(db,"ad_orders",id),updates);
+
+   alert("Harga dan instruksi pembayaran berhasil disimpan.");
+
+   await loadOrders();
+
+  }catch(error){
+
+   alert("Gagal menyimpan: "+error.message);
+   button.disabled=false;
+
+  }
+
+ });
+
+ // KONFIRMASI PEMBAYARAN
+
+ if(data.paymentStatus!=="paid" && data.status!=="rejected"){
+
+  addButton(card,"Konfirmasi Pembayaran Lunas",async button=>{
+
+   if(!isAdmin()){
+    alert("Akses administrator diperlukan.");
+    return;
+   }
+
+   const amount=Number(price.value);
+
+   if(!Number.isSafeInteger(amount)||amount<=0){
+    alert("Masukkan harga yang benar.");
+    return;
+   }
+
+   if(!confirm(
+    "Pastikan transfer benar-benar sudah masuk ke rekening BCA. Apakah pembayaran akan dikonfirmasi lunas?"
+   )){
+    return;
+   }
+
+   button.disabled=true;
+
+   try{
+
+    // Harga dan instruksi terkini ikut disimpan.
+    await updateDoc(doc(db,"ad_orders",id),{
+     price:amount,
+     paymentInfo:paymentInfo.value.trim(),
+     paymentStatus:"paid",
+     status:"approved",
+     paidAt:serverTimestamp(),
+     updatedAt:serverTimestamp()
+    });
+
+    alert("Pembayaran berhasil ditandai lunas. Pesanan disetujui.");
+
+    await loadOrders();
+
+   }catch(error){
+
+    alert("Gagal memperbarui pembayaran: "+error.message);
+    button.disabled=false;
+
+   }
+
+  });
+
+ }else if(data.paymentStatus==="paid"){
+
+  addText(card,"p","Pembayaran sudah dikonfirmasi lunas.","good");
+
+ }
 
  // TOLAK PESANAN
 
- if(
-  data.status !== "rejected" &&
-  data.paymentStatus !== "paid"
- ){
+ if(data.status!=="rejected" && data.paymentStatus!=="paid"){
 
-  addButton(
-   card,
-   "Tolak Pesanan",
-   async button=>{
+  addButton(card,"Tolak Pesanan",async button=>{
 
-    if(!auth.currentUser || auth.currentUser.uid !== ADMIN_UID){
-     alert("Akses administrator diperlukan.");
-     return;
-    }
+   if(!isAdmin()){
+    alert("Akses administrator diperlukan.");
+    return;
+   }
 
-    if(!confirm("Yakin ingin menolak pesanan ini?")){
-     return;
-    }
+   if(!confirm("Yakin ingin menolak pesanan ini?")){
+    return;
+   }
 
-    button.disabled = true;
+   button.disabled=true;
 
-    try{
+   try{
 
-     await updateDoc(doc(db,"ad_orders",id),{
+    await updateDoc(doc(db,"ad_orders",id),{
+     status:"rejected",
+     updatedAt:serverTimestamp()
+    });
 
-      status:"rejected",
+    alert("Pesanan berhasil ditolak.");
 
-      updatedAt:serverTimestamp()
+    await loadOrders();
 
-     });
+   }catch(error){
 
-     alert("Pesanan berhasil ditolak.");
+    alert("Gagal menolak pesanan: "+error.message);
+    button.disabled=false;
 
-     await loadOrders();
+   }
 
-    }catch(error){
-
-     alert("Gagal menolak pesanan: " + error.message);
-
-     button.disabled = false;
-
-    }
-
-   },
-   "danger"
-  );
+  },"danger");
 
  }
 
