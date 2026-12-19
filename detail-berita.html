@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Baca berita lengkap dari Roman Yosi News.">
+<title>Detail Berita - Roman Yosi News</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f4f4f4;
+ color:#171717;
+ font-family:Arial,sans-serif;
+}
+.top{
+ background:#080808;
+ color:white;
+ padding:12px 5%;
+ font-size:13px;
+}
+header{
+ background:#090909;
+ color:white;
+ padding:25px 5%;
+ border-bottom:4px solid #e6b923;
+}
+.logo{
+ color:#e8bd36;
+ font-size:30px;
+ font-weight:900;
+}
+.tagline{
+ font-size:12px;
+ letter-spacing:2px;
+ margin-top:7px;
+ color:#ddd;
+}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ gap:22px;
+ background:#111;
+ padding:15px 5%;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:14px;
+}
+nav a:hover{color:#efc329}
+.container{
+ max-width:1100px;
+ margin:30px auto;
+ padding:0 18px;
+}
+.layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 280px;
+ gap:25px;
+ align-items:start;
+}
+.article{
+ background:white;
+ padding:30px;
+ border-radius:8px;
+ box-shadow:0 3px 12px #00000010;
+}
+.category{
+ display:inline-block;
+ background:#edc333;
+ color:#111;
+ font-size:13px;
+ font-weight:bold;
+ padding:8px 13px;
+ border-radius:4px;
+}
+h1{
+ font-size:34px;
+ line-height:1.3;
+ margin:18px 0 12px;
+}
+.meta{
+ color:#777;
+ font-size:13px;
+ margin-bottom:20px;
+ line-height:1.8;
+}
+.hero{
+ width:100%;
+ max-height:520px;
+ object-fit:cover;
+ border-radius:6px;
+ margin-bottom:22px;
+ background:#eee;
+}
+.article-body{
+ font-size:17px;
+ line-height:1.9;
+ color:#333;
+ overflow-wrap:anywhere;
+}
+.article-body p{
+ margin:0 0 20px;
+}
+.back{
+ display:inline-block;
+ background:#111;
+ color:#edc333;
+ text-decoration:none;
+ padding:12px 18px;
+ border-radius:5px;
+ font-weight:bold;
+ margin-bottom:22px;
+}
+.sidebar{
+ background:white;
+ padding:20px;
+ border-radius:8px;
+ box-shadow:0 3px 12px #00000010;
+}
+.sidebar h3{
+ margin-top:0;
+ border-bottom:3px solid #edc333;
+ padding-bottom:12px;
+}
+.sidebar a{
+ display:block;
+ color:#222;
+ text-decoration:none;
+ padding:12px 0;
+ border-bottom:1px solid #eee;
+ line-height:1.5;
+}
+.sidebar a:hover{color:#a77c08}
+.status{
+ background:white;
+ padding:30px;
+ border-radius:8px;
+ text-align:center;
+ line-height:1.7;
+}
+footer{
+ background:#080808;
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ margin-top:50px;
+ border-top:4px solid #e6b923;
+}
+footer strong{color:#edc333}
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ header{padding:20px}
+ .logo{font-size:24px}
+ .article{padding:19px}
+ h1{font-size:26px}
+ .article-body{font-size:16px}
+ nav{gap:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+ ROMAN YOSI NEWS | MUSIK • HIBURAN • TOKOH • INFORMASI
+</div>
+
+<header>
+ <div class="logo">ROMAN YOSI NEWS</div>
+ <div class="tagline">SUMBER INFORMASI DAN BERITA TERKINI</div>
+</header>
+
+<nav>
+ <a href="index.html">Beranda</a>
+ <a href="berita.html">Berita</a>
+ <a href="kategori.html">Kategori</a>
+ <a href="pencarian.html">Pencarian</a>
+ <a href="tentang-kami.html">Tentang Kami</a>
+ <a href="kontak.html">Kontak</a>
+</nav>
+
+<main class="container">
+
+ <a class="back" href="berita.html">← Kembali ke Berita</a>
+
+ <div id="loading" class="status">
+  Sedang memuat artikel...
+ </div>
+
+ <div id="notFound" class="status" hidden>
+  <h2>Berita tidak ditemukan</h2>
+  <p>Artikel mungkin sudah dihapus atau belum diterbitkan.</p>
+  <a href="berita.html">Kembali ke daftar berita</a>
+ </div>
+
+ <div id="error" class="status" hidden>
+  Terjadi kesalahan saat memuat berita. Silakan coba kembali.
+ </div>
+
+ <div id="articleLayout" class="layout" hidden>
+
+  <article class="article">
+   <div id="category" class="category"></div>
+
+   <h1 id="title"></h1>
+
+   <div class="meta">
+    <span id="date"></span>
+    <span id="author"></span>
+   </div>
+
+   <img id="hero" class="hero" alt="" hidden>
+
+   <div id="content" class="article-body"></div>
+
+   <hr style="border:0;border-top:1px solid #eee;margin:30px 0">
+
+   <a class="back" href="berita.html">
+    ← Baca Berita Lainnya
+   </a>
+  </article>
+
+  <aside class="sidebar">
+   <h3>Roman Yosi News</h3>
+   <p>Musik • Hiburan • Tokoh • Informasi</p>
+   <a href="index.html">Beranda</a>
+   <a href="berita.html">Semua Berita</a>
+   <a href="kategori.html">Kategori Berita</a>
+   <a href="tentang-kami.html">Tentang Kami</a>
+   <a href="kontak.html">Kontak Redaksi</a>
+  </aside>
+
+ </div>
+</main>
+
+<footer>
+ <strong>ROMAN YOSI NEWS</strong>
+ <p>Musik • Hiburan • Tokoh • Informasi</p>
+ <p>© <span id="year"></span> Roman Yosi News. Semua Hak Dilindungi.</p>
+</footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
+}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId: "project-64e53280-0320-4925-817",
+ storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId: "96614795621",
+ appId: "1:96614795621:web:d873717f49c8d67e75798c",
+ measurementId: "G-GW0S412H27"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const loading = document.getElementById("loading");
+const notFound = document.getElementById("notFound");
+const errorBox = document.getElementById("error");
+const articleLayout = document.getElementById("articleLayout");
+
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[c]);
+}
+
+function safeImage(value){
+ try{
+  const url = new URL(value);
+  if(url.protocol === "https:" || url.protocol === "http:"){
+   return url.href;
+  }
+ }catch(e){}
+ return "";
+}
+
+function formatDate(value){
+ if(!value) return "";
+
+ const date = value.toDate
+  ? value.toDate()
+  : new Date(value.seconds ? value.seconds*1000 : value);
+
+ if(isNaN(date.getTime())) return "";
+
+ return date.toLocaleDateString("id-ID",{
+  day:"numeric",
+  month:"long",
+  year:"numeric"
+ });
+}
+
+function show(element){
+ element.hidden=false;
+}
+
+async function loadArticle(){
+ const id = new URLSearchParams(location.search).get("id");
+
+ if(!id){
+  loading.hidden=true;
+  show(notFound);
+  return;
+ }
+
+ try{
+  const ref = doc(db,"roman_yosi_news",id);
+  const snapshot = await getDoc(ref);
+
+  loading.hidden=true;
+
+  if(!snapshot.exists()){
+   show(notFound);
+   return;
+  }
+
+  const article = snapshot.data();
+
+  if(article.status !== "published"){
+   show(notFound);
+   return;
+  }
+
+  document.title =
+   (article.title || "Detail Berita") + " - Roman Yosi News";
+
+  document.getElementById("category").textContent =
+   article.category || "Berita";
+
+  document.getElementById("title").textContent =
+   article.title || "Tanpa Judul";
+
+  document.getElementById("date").textContent =
+   "Tanggal: " + formatDate(article.createdAt);
+
+  document.getElementById("author").textContent =
+   article.author ? " • Penulis: " + article.author : "";
+
+  const image = safeImage(article.imageUrl || "");
+
+  if(image){
+   const hero = document.getElementById("hero");
+   hero.src=image;
+   hero.alt=article.title || "Foto berita";
+   hero.hidden=false;
+  }
+
+  const content = String(article.content || "");
+  document.getElementById("content").innerHTML =
+   content.split(/\r?\n/)
+    .map(line => line.trim()
+     ? "<p>" + escapeHTML(line) + "</p>"
+     : "")
+    .join("");
+
+  show(articleLayout);
+
+ }catch(error){
+  console.error("Gagal memuat artikel:",error);
+  loading.hidden=true;
+  show(errorBox);
+ }
+}
+
+loadArticle();
+</script>
+
+</body>
+</html>
