@@ -10,7 +10,11 @@
   "orientation": "portrait",
   "background_color": "#101820",
   "theme_color": "#101820",
-  "categories": ["news", "entertainment", "music"],
+  "categories": [
+    "news",
+    "entertainment",
+    "music"
+  ],
   "icons": [
     {
       "src": "/roman-yosi-news/icon-192.png",
@@ -23,6 +27,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/roman-yosi-news/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
