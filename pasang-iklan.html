@@ -50,6 +50,11 @@ nav a:not(.brand) {
   font-size: 14px;
 }
 
+nav a:hover,
+footer a:hover {
+  color: #e5c16a;
+}
+
 .container {
   max-width: 760px;
   margin: 35px auto;
@@ -86,7 +91,9 @@ nav a:not(.brand) {
 h2 {
   color: #e5c16a;
   font-size: 19px;
-  margin-top: 25px;
+  margin-top: 28px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #344653;
 }
 
 h2:first-child {
@@ -100,14 +107,33 @@ label {
   font-size: 14px;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   width: 100%;
-  padding: 13px;
+  min-height: 46px;
+  padding: 12px;
   border: 1px solid #465966;
   border-radius: 7px;
   background: #101820;
   color: white;
   font-size: 14px;
+  font-family: inherit;
+}
+
+select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+select:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8997a2;
 }
 
 textarea {
@@ -115,13 +141,22 @@ textarea {
   resize: vertical;
 }
 
-input:focus, select:focus, textarea:focus {
+input:focus,
+select:focus,
+textarea:focus {
   outline: 2px solid #c5a34e;
   border-color: #c5a34e;
 }
 
+.field-note {
+  display: block;
+  color: #aab6bf;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
 .price-box {
-  margin-top: 20px;
+  margin-top: 22px;
   padding: 18px;
   background: #101820;
   border: 1px solid #b99545;
@@ -136,7 +171,7 @@ input:focus, select:focus, textarea:focus {
 
 .price {
   color: #e5c16a;
-  font-size: 27px;
+  font-size: 28px;
   font-weight: bold;
   margin-top: 5px;
 }
@@ -148,6 +183,23 @@ input:focus, select:focus, textarea:focus {
   margin-top: 18px;
   font-size: 13px;
   color: #dce3e8;
+}
+
+.agreement {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: normal;
+  margin-top: 20px;
+}
+
+.agreement input {
+  width: 18px;
+  min-height: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  flex-shrink: 0;
+  accent-color: #c5a34e;
 }
 
 button {
@@ -178,6 +230,7 @@ button:disabled {
   border-radius: 7px;
   margin-top: 15px;
   overflow-wrap: anywhere;
+  font-size: 14px;
 }
 
 .success {
@@ -212,6 +265,15 @@ footer a {
   .form-card {
     padding: 18px;
   }
+
+  nav {
+    justify-content: center;
+  }
+
+  .brand {
+    width: 100%;
+    text-align: center;
+  }
 }
 </style>
 </head>
@@ -245,36 +307,77 @@ footer a {
 <h2>Informasi Pengiklan</h2>
 
 <label for="advertiserName">Nama lengkap *</label>
-<input id="advertiserName" maxlength="100"
-  placeholder="Masukkan nama lengkap" required>
+<input
+  id="advertiserName"
+  type="text"
+  maxlength="100"
+  autocomplete="name"
+  placeholder="Masukkan nama lengkap"
+  required
+>
 
 <label for="businessName">Nama bisnis atau usaha *</label>
-<input id="businessName" maxlength="120"
-  placeholder="Masukkan nama bisnis" required>
+<input
+  id="businessName"
+  type="text"
+  maxlength="120"
+  placeholder="Masukkan nama bisnis"
+  required
+>
 
 <label for="email">Alamat email *</label>
-<input id="email" type="email" maxlength="150"
-  placeholder="nama@email.com" required>
+<input
+  id="email"
+  type="email"
+  maxlength="150"
+  autocomplete="email"
+  placeholder="nama@email.com"
+  required
+>
 
 <label for="whatsapp">Nomor WhatsApp *</label>
-<input id="whatsapp" type="tel" maxlength="25"
-  placeholder="Contoh: 628123456789" required>
+<input
+  id="whatsapp"
+  type="tel"
+  maxlength="25"
+  autocomplete="tel"
+  inputmode="tel"
+  placeholder="Contoh: 628123456789"
+  required
+>
 
 <h2>Informasi Materi Iklan</h2>
 
 <label for="campaignTitle">Judul atau nama iklan *</label>
-<input id="campaignTitle" maxlength="150"
-  placeholder="Contoh: Promosi Toko Elektronik" required>
+<input
+  id="campaignTitle"
+  type="text"
+  maxlength="150"
+  placeholder="Contoh: Promosi Toko Elektronik"
+  required
+>
 
 <label for="imageUrl">Alamat gambar iklan *</label>
-<input id="imageUrl" type="url"
+<input
+  id="imageUrl"
+  type="url"
   placeholder="https://contoh.com/gambar-iklan.jpg"
-  required>
+  required
+>
+<span class="field-note">
+  Masukkan alamat gambar iklan yang dapat dibuka melalui internet.
+</span>
 
 <label for="targetUrl">Tautan tujuan iklan *</label>
-<input id="targetUrl" type="url"
+<input
+  id="targetUrl"
+  type="url"
   placeholder="https://contoh.com"
-  required>
+  required
+>
+<span class="field-note">
+  Pengunjung akan diarahkan ke alamat ini ketika mengeklik iklan.
+</span>
 
 <h2>Pilihan Paket Iklan</h2>
 
@@ -288,9 +391,14 @@ footer a {
 </select>
 
 <label for="durationDays">Durasi penayangan *</label>
-<select id="durationDays" required disabled>
-  <option value="">Pilih lokasi terlebih dahulu</option>
+<select id="durationDays" required>
+  <option value="">Pilih durasi iklan</option>
+  <option value="7">7 hari</option>
+  <option value="30">30 hari</option>
 </select>
+<span class="field-note" id="durationNote">
+  Pilih lokasi iklan untuk melihat durasi yang tersedia.
+</span>
 
 <div class="price-box">
   <span>Estimasi biaya pemasangan iklan</span>
@@ -308,9 +416,12 @@ footer a {
   pemesanan dikonfirmasi.
 </div>
 
-<label style="display:flex;gap:9px;align-items:flex-start;font-weight:normal">
-  <input id="agreement" type="checkbox"
-    required style="width:auto;margin-top:5px">
+<label class="agreement" for="agreement">
+  <input
+    id="agreement"
+    type="checkbox"
+    required
+  >
   <span>
     Saya menyatakan informasi yang diberikan benar dan
     menyetujui ketentuan pemasangan iklan Roman Yosi News.
@@ -339,6 +450,7 @@ footer a {
 </footer>
 
 <script type="module">
+
 import { initializeApp }
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
@@ -349,8 +461,10 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
+/* FIREBASE CONFIG */
+
 const firebaseConfig = {
-  apiKey: "AIzaSyDRfPta0F2jt8YZ5RZ0uMel_CfJcDh8vFQ",
+  apiKey: "AIzaSyDRfPta0F2jt8YZRZ5Z0uMel_CfJcDh8vFQ",
   authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
   projectId: "project-64e53280-0320-4925-817",
   storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
@@ -362,33 +476,45 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+/* HARGA IKLAN */
+
 const prices = {
   "Beranda": {
     7: 500000,
     30: 1500000
   },
+
   "Sidebar": {
     7: 700000,
     30: 250000
   },
+
   "Halaman berita": {
     7: 800000,
     30: 2000000
   },
+
   "Beberapa halaman": {
     30: 500000
   }
 };
 
+/* ELEMEN FORM */
+
 const placement = document.getElementById("placement");
 const duration = document.getElementById("durationDays");
+const durationNote = document.getElementById("durationNote");
+
 const priceDisplay = document.getElementById("priceDisplay");
 const packageDescription = document.getElementById("packageDescription");
+
 const form = document.getElementById("adForm");
 const submitButton = document.getElementById("submitButton");
 const message = document.getElementById("message");
 
 let selectedPrice = 0;
+
+/* FORMAT RUPIAH */
 
 function rupiah(value) {
   return new Intl.NumberFormat("id-ID", {
@@ -398,6 +524,74 @@ function rupiah(value) {
   }).format(value);
 }
 
+/* PESAN */
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = type;
+  message.style.display = "block";
+}
+
+/* RESET HARGA */
+
+function resetPrice() {
+  selectedPrice = 0;
+  priceDisplay.textContent = "Rp0";
+  packageDescription.textContent =
+    "Silakan pilih lokasi dan durasi iklan.";
+}
+
+/* PERBARUI PILIHAN DURASI */
+
+function updateDurations() {
+  const selectedPlacement = placement.value;
+  const availableDurations = prices[selectedPlacement] || {};
+
+  duration.innerHTML = "";
+
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = selectedPlacement
+    ? "Pilih durasi iklan"
+    : "Pilih lokasi terlebih dahulu";
+
+  duration.appendChild(placeholder);
+
+  [7, 30].forEach(days => {
+    const option = document.createElement("option");
+
+    option.value = String(days);
+    option.textContent = days + " hari";
+
+    if (!Object.prototype.hasOwnProperty.call(
+      availableDurations,
+      days
+    )) {
+      option.disabled = true;
+      option.textContent += " (tidak tersedia)";
+    }
+
+    duration.appendChild(option);
+  });
+
+  duration.disabled = false;
+
+  if (selectedPlacement === "Beberapa halaman") {
+    durationNote.textContent =
+      "Paket Beberapa Halaman hanya tersedia untuk 30 hari.";
+  } else if (selectedPlacement) {
+    durationNote.textContent =
+      "Silakan pilih durasi 7 hari atau 30 hari.";
+  } else {
+    durationNote.textContent =
+      "Pilih lokasi iklan untuk melihat durasi yang tersedia.";
+  }
+
+  resetPrice();
+}
+
+/* HITUNG HARGA */
+
 function updatePrice() {
   const selectedPlacement = placement.value;
   const selectedDuration = Number(duration.value);
@@ -405,44 +599,28 @@ function updatePrice() {
   selectedPrice =
     prices[selectedPlacement]?.[selectedDuration] || 0;
 
-  priceDisplay.textContent = rupiah(selectedPrice);
-
   if (selectedPrice > 0) {
+    priceDisplay.textContent = rupiah(selectedPrice);
+
     packageDescription.textContent =
       selectedPlacement + " • " +
       selectedDuration + " hari";
   } else {
-    packageDescription.textContent =
-      "Silakan pilih lokasi dan durasi iklan.";
+    resetPrice();
   }
 }
 
+/* EVENT LOKASI DAN DURASI */
+
 placement.addEventListener("change", () => {
-  duration.innerHTML =
-    '<option value="">Pilih durasi iklan</option>';
+  updateDurations();
+});
 
-  const availableDurations =
-    prices[placement.value] || {};
-
-  Object.keys(availableDurations).forEach(days => {
-    const option = document.createElement("option");
-    option.value = days;
-    option.textContent = days + " hari";
-    duration.appendChild(option);
-  });
-
-  duration.disabled =
-    Object.keys(availableDurations).length === 0;
-
+duration.addEventListener("change", () => {
   updatePrice();
 });
 
-duration.addEventListener("change", updatePrice);
-
-function showMessage(text, type) {
-  message.textContent = text;
-  message.className = type;
-}
+/* VALIDASI TAUTAN HTTPS */
 
 function validHttpsUrl(value) {
   try {
@@ -453,13 +631,26 @@ function validHttpsUrl(value) {
   }
 }
 
+/* KIRIM PESANAN KE FIREBASE */
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
 
-  if (!form.reportValidity()) return;
+  if (!form.reportValidity()) {
+    return;
+  }
 
-  if (!selectedPrice) {
-    showMessage("Silakan pilih paket iklan terlebih dahulu.", "error");
+  const selectedPlacement = placement.value;
+  const selectedDuration = Number(duration.value);
+
+  const confirmedPrice =
+    prices[selectedPlacement]?.[selectedDuration] || 0;
+
+  if (!confirmedPrice) {
+    showMessage(
+      "Silakan pilih lokasi dan durasi iklan yang tersedia.",
+      "error"
+    );
     return;
   }
 
@@ -469,7 +660,10 @@ form.addEventListener("submit", async event => {
   const targetUrl =
     document.getElementById("targetUrl").value.trim();
 
-  if (!validHttpsUrl(imageUrl) || !validHttpsUrl(targetUrl)) {
+  if (
+    !validHttpsUrl(imageUrl) ||
+    !validHttpsUrl(targetUrl)
+  ) {
     showMessage(
       "Alamat gambar dan tautan tujuan harus menggunakan HTTPS.",
       "error"
@@ -493,11 +687,11 @@ form.addEventListener("submit", async event => {
     campaignTitle:
       document.getElementById("campaignTitle").value.trim(),
 
-    imageUrl,
-    targetUrl,
+    imageUrl: imageUrl,
+    targetUrl: targetUrl,
 
-    placement: placement.value,
-    durationDays: Number(duration.value),
+    placement: selectedPlacement,
+    durationDays: selectedDuration,
 
     status: "pending",
     paymentStatus: "unpaid",
@@ -507,7 +701,7 @@ form.addEventListener("submit", async event => {
 
   submitButton.disabled = true;
   submitButton.textContent = "Mengirim permohonan...";
-  message.className = "";
+
   message.style.display = "none";
 
   try {
@@ -517,34 +711,36 @@ form.addEventListener("submit", async event => {
     );
 
     showMessage(
-      "Permohonan iklan berhasil dikirim. Nomor pesanan: " +
-      result.id +
-      ". Silakan tunggu konfirmasi admin Roman Yosi News.",
+      "Permohonan iklan berhasil dikirim! " +
+      "Nomor pesanan: " + result.id +
+      ". Admin Roman Yosi News akan memeriksa pesanan Anda.",
       "success"
     );
 
     form.reset();
-    duration.innerHTML =
-      '<option value="">Pilih lokasi terlebih dahulu</option>';
-    duration.disabled = true;
-    selectedPrice = 0;
-    priceDisplay.textContent = "Rp0";
-    packageDescription.textContent =
-      "Silakan pilih lokasi dan durasi iklan.";
+
+    updateDurations();
 
   } catch (error) {
-    console.error("Gagal mengirim pesanan:", error);
+    console.error("Firebase error:", error);
 
     showMessage(
-      "Pesanan belum berhasil dikirim. Periksa koneksi internet " +
-      "dan aturan keamanan Firestore. Silakan coba kembali.",
+      "Pesanan belum berhasil dikirim. " +
+      "Silakan periksa koneksi internet atau aturan keamanan Firebase, " +
+      "kemudian coba kembali.",
       "error"
     );
+
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "Kirim Permohonan Iklan";
   }
 });
+
+/* KONDISI AWAL */
+
+updateDurations();
+
 </script>
 
 </body>
