@@ -3,46 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <meta name="theme-color" content="#101820">
+<meta name="color-scheme" content="light">
+
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Roman Yosi News">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <title>Roman Yosi News | Berita Musik dan Hiburan Indonesia</title>
+
 <meta name="description" content="Roman Yosi News menyajikan berita musik, hiburan, tokoh, karya, dan informasi Indonesia.">
 <meta name="robots" content="index,follow">
+
 <link rel="canonical" href="https://roman-yosi.github.io/roman-yosi-news/">
+
+<!-- PWA Manifest -->
 <link rel="manifest" href="/roman-yosi-news/manifest.json">
-<link rel="icon" type="image/png" href="/roman-yosi-news/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/roman-yosi-news/icons/icon-192.png">
+
+<!-- Ikon aplikasi -->
+<link rel="icon" type="image/png" sizes="192x192" href="/roman-yosi-news/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/roman-yosi-news/icons/icon-192.png">
 
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+html{
+ scroll-behavior:smooth;
+}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#f5f6f8;
  color:#20242b;
 }
+
 header{
  background:#101820;
  color:white;
  padding:22px 5%;
  border-bottom:4px solid #d6ad55;
 }
+
 .logo{
  font-size:28px;
  font-weight:bold;
  color:#e8c36b;
 }
+
 .tagline{
  font-size:12px;
  color:#ddd;
  margin-top:6px;
  letter-spacing:1px;
 }
+
 nav{
  background:#192630;
  padding:13px 5%;
@@ -51,6 +68,7 @@ nav{
  gap:22px;
  flex-wrap:wrap;
 }
+
 nav a{
  color:white;
  text-decoration:none;
@@ -58,7 +76,11 @@ nav a{
  font-weight:bold;
  transition:.2s;
 }
-nav a:hover{color:#e8c36b}
+
+nav a:hover{
+ color:#e8c36b;
+}
+
 nav a.admin-link{
  color:#e8c36b;
  border:1px solid #d6ad55;
@@ -66,15 +88,18 @@ nav a.admin-link{
  border-radius:6px;
  margin-left:auto;
 }
+
 nav a.admin-link:hover{
  background:#d6ad55;
  color:#101820;
 }
+
 .container{
  max-width:1100px;
  margin:25px auto;
  padding:0 16px;
 }
+
 .hero{
  background:#101820;
  color:white;
@@ -82,15 +107,18 @@ nav a.admin-link:hover{
  border-radius:12px;
  margin-bottom:25px;
 }
+
 .hero h1{
  font-size:30px;
  margin:0 0 12px;
 }
+
 .hero p{
  color:#ddd;
  line-height:1.7;
  margin-bottom:0;
 }
+
 .install-area{
  display:flex;
  align-items:center;
@@ -98,6 +126,7 @@ nav a.admin-link:hover{
  flex-wrap:wrap;
  margin-top:20px;
 }
+
 .install-button{
  display:none;
  background:#d6ad55;
@@ -108,21 +137,38 @@ nav a.admin-link:hover{
  font-weight:bold;
  cursor:pointer;
 }
-.install-button:hover{background:#f0d58e}
+
+.install-button:hover{
+ background:#f0d58e;
+}
+
+.help-install-button{
+ background:transparent;
+ color:#e8c36b;
+ border:1px solid #d6ad55;
+ border-radius:7px;
+ padding:11px 15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
 .connection{
  font-size:12px;
  color:#ddd;
 }
+
 .section-title{
  border-left:5px solid #d6ad55;
  padding-left:12px;
  margin:28px 0 18px;
 }
+
 .search{
  display:flex;
  gap:8px;
  margin:20px 0;
 }
+
 .search input{
  flex:1;
  min-width:0;
@@ -131,6 +177,7 @@ nav a.admin-link:hover{
  border-radius:7px;
  font-size:15px;
 }
+
 .search button{
  padding:13px 18px;
  background:#101820;
@@ -139,12 +186,14 @@ nav a.admin-link:hover{
  border-radius:7px;
  cursor:pointer;
 }
+
 .categories{
  display:flex;
  gap:9px;
  flex-wrap:wrap;
  margin:18px 0;
 }
+
 .categories button{
  border:1px solid #ddd;
  background:white;
@@ -152,22 +201,26 @@ nav a.admin-link:hover{
  border-radius:20px;
  cursor:pointer;
 }
+
 .categories button.active{
  background:#101820;
  color:white;
  border-color:#101820;
 }
+
 .grid{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:18px;
 }
+
 .article{
  background:white;
  border-radius:10px;
  overflow:hidden;
  box-shadow:0 2px 12px #0000000b;
 }
+
 .article img{
  width:100%;
  height:175px;
@@ -175,24 +228,31 @@ nav a.admin-link:hover{
  background:#e5e5e5;
  display:block;
 }
-.article-content{padding:16px}
+
+.article-content{
+ padding:16px;
+}
+
 .category{
  font-size:11px;
  color:#a77b22;
  font-weight:bold;
  text-transform:uppercase;
 }
+
 .article h3{
  font-size:18px;
  line-height:1.4;
  margin:9px 0;
 }
+
 .article p{
  font-size:13px;
  color:#666;
  line-height:1.6;
  overflow-wrap:anywhere;
 }
+
 .article button{
  color:#9a711d;
  background:none;
@@ -202,6 +262,7 @@ nav a.admin-link:hover{
  font-size:13px;
  cursor:pointer;
 }
+
 .empty,.loading{
  background:white;
  padding:25px;
@@ -209,7 +270,11 @@ nav a.admin-link:hover{
  text-align:center;
  color:#666;
 }
-.empty{display:none}
+
+.empty{
+ display:none;
+}
+
 #articleDetail{
  display:none;
  background:white;
@@ -218,6 +283,7 @@ nav a.admin-link:hover{
  margin:25px 0;
  box-shadow:0 2px 12px #0000000b;
 }
+
 #articleDetail img{
  width:100%;
  max-height:450px;
@@ -225,11 +291,13 @@ nav a.admin-link:hover{
  border-radius:8px;
  margin:15px 0;
 }
+
 #detailContent{
  line-height:1.8;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
 }
+
 #closeDetail{
  background:#101820;
  color:white;
@@ -238,18 +306,22 @@ nav a.admin-link:hover{
  border-radius:7px;
  cursor:pointer;
 }
+
 .date{
  font-size:11px;
  color:#999;
  margin-bottom:10px;
 }
+
 .info-section{
  line-height:1.8;
  margin-top:35px;
 }
+
 .info-section a{
  color:#9a711d;
 }
+
 footer{
  background:#101820;
  color:#ddd;
@@ -258,27 +330,93 @@ footer{
  text-align:center;
  line-height:1.8;
 }
-footer strong{color:#e8c36b}
+
+footer strong{
+ color:#e8c36b;
+}
+
 footer a{
  color:#e8c36b;
  text-decoration:none;
 }
-@media(max-width:750px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .hero h1{font-size:24px}
- nav{gap:16px}
- nav a.admin-link{margin-left:0}
+
+.install-guide{
+ display:none;
+ background:white;
+ color:#20242b;
+ padding:18px;
+ border-radius:10px;
+ margin-top:15px;
+ line-height:1.7;
 }
+
+.install-guide h3{
+ margin-top:0;
+}
+
+.install-guide button{
+ background:#101820;
+ color:white;
+ border:0;
+ border-radius:6px;
+ padding:9px 14px;
+ cursor:pointer;
+}
+
+@media(max-width:750px){
+ .grid{
+  grid-template-columns:repeat(2,1fr);
+ }
+
+ .hero h1{
+  font-size:24px;
+ }
+
+ nav{
+  gap:16px;
+ }
+
+ nav a.admin-link{
+  margin-left:0;
+ }
+}
+
 @media(max-width:480px){
- .grid{grid-template-columns:1fr}
- .article img{height:200px}
- .logo{font-size:24px}
- nav{gap:14px}
- nav a{font-size:13px}
- .hero{padding:27px 20px}
- .hero h1{font-size:23px}
- #articleDetail{padding:17px}
- .search button{padding:12px}
+ .grid{
+  grid-template-columns:1fr;
+ }
+
+ .article img{
+  height:200px;
+ }
+
+ .logo{
+  font-size:24px;
+ }
+
+ nav{
+  gap:14px;
+ }
+
+ nav a{
+  font-size:13px;
+ }
+
+ .hero{
+  padding:27px 20px;
+ }
+
+ .hero h1{
+  font-size:23px;
+ }
+
+ #articleDetail{
+  padding:17px;
+ }
+
+ .search button{
+  padding:12px;
+ }
 }
 </style>
 </head>
@@ -303,7 +441,9 @@ footer a{
 <main class="container">
 
 <section class="hero">
+
  <h1>Selamat Datang di Roman Yosi News</h1>
+
  <p>
  Portal informasi yang menyajikan cerita musik, hiburan,
  tokoh, karya, dan berbagai informasi menarik dari Indonesia.
@@ -311,31 +451,67 @@ footer a{
  </p>
 
  <div class="install-area">
+
   <button id="installButton" class="install-button" type="button">
    Pasang Aplikasi
   </button>
+
+  <button id="helpInstallButton" class="help-install-button" type="button">
+   Cara Pasang
+  </button>
+
   <span id="connectionStatus" class="connection">
    Memeriksa koneksi...
   </span>
+
  </div>
+
+ <div id="installGuide" class="install-guide">
+
+  <h3>Petunjuk pemasangan Roman Yosi News</h3>
+
+  <p id="installGuideText">
+   Jika tombol instalasi belum tersedia, buka menu browser
+   dan periksa apakah terdapat pilihan Instal aplikasi atau
+   Tambahkan ke layar utama.
+  </p>
+
+  <button id="closeInstallGuide" type="button">
+   Tutup
+  </button>
+
+ </div>
+
 </section>
 
 <div class="search">
- <input type="search" id="searchInput"
- placeholder="Cari berita atau artikel..."
- aria-label="Cari berita">
- <button id="searchButton" type="button">Cari</button>
+
+ <input
+  type="search"
+  id="searchInput"
+  placeholder="Cari berita atau artikel..."
+  aria-label="Cari berita"
+ >
+
+ <button id="searchButton" type="button">
+  Cari
+ </button>
+
 </div>
 
-<h2 class="section-title" id="berita">Jelajahi Berita</h2>
+<h2 class="section-title" id="berita">
+ Jelajahi Berita
+</h2>
 
 <div class="categories" id="categories">
+
  <button class="active" data-category="Semua">Semua</button>
  <button data-category="Musik">Musik</button>
  <button data-category="Hiburan">Hiburan</button>
  <button data-category="Tokoh">Tokoh</button>
  <button data-category="Roman Yosi">Roman Yosi</button>
  <button data-category="Umum">Umum</button>
+
 </div>
 
 <div id="articleGrid" class="grid">
@@ -347,75 +523,104 @@ footer a{
 </div>
 
 <section id="articleDetail">
+
  <button id="closeDetail" type="button">
   ← Kembali ke daftar berita
  </button>
+
  <div id="detailArticle"></div>
+
 </section>
 
 <section id="musik" class="info-section">
+
  <h2 class="section-title">Musik Roman Yosi</h2>
- <p>Ikuti karya dan rilisan musik Roman Yosi melalui kanal resmi berikut.</p>
+
+ <p>
+ Ikuti karya dan rilisan musik Roman Yosi melalui kanal resmi berikut.
+ </p>
+
  <p>
   <a href="https://www.youtube.com/@romanyosimusic"
    target="_blank" rel="noopener">
    YouTube Roman Yosi Music
   </a>
  </p>
+
  <p>
   <a href="https://open.spotify.com/artist/3j2wzsjuf9JcBgRZxP44dJ"
    target="_blank" rel="noopener">
    Spotify Roman Yosi
   </a>
  </p>
+
 </section>
 
 <section id="hiburan" class="info-section">
+
  <h2 class="section-title">Hiburan</h2>
+
  <p>
  Informasi hiburan, musik, dan cerita menarik dari berbagai kegiatan seni.
  </p>
+
 </section>
 
 <section id="tentang" class="info-section">
+
  <h2 class="section-title">Tentang Roman Yosi News</h2>
+
  <p>
  Roman Yosi News merupakan website yang dikembangkan untuk
  menyajikan artikel dan informasi seputar musik, hiburan,
  tokoh, karya, serta berbagai cerita dari Indonesia.
  </p>
+
  <p>
  Kami berupaya menyajikan informasi dengan bahasa yang jelas,
  memperhatikan sumber informasi, dan melakukan koreksi apabila
  ditemukan kesalahan.
  </p>
+
 </section>
 
 <section id="kontak" class="info-section">
+
  <h2 class="section-title">Kontak Redaksi</h2>
+
  <p>
  Instagram:
  <a href="https://www.instagram.com/roman.yosi/"
  target="_blank" rel="noopener">@roman.yosi</a>
  </p>
+
  <p>
  Website:
  <a href="https://roman-yosi.github.io/roman-yosi-music/"
  target="_blank" rel="noopener">Roman Yosi Official</a>
  </p>
+
 </section>
 
 </main>
 
 <footer>
+
  <strong>ROMAN YOSI NEWS</strong>
+
  <p>Berita Musik, Hiburan, Tokoh, dan Informasi Indonesia.</p>
+
  <p>
  © <span id="year"></span> Roman Yosi News. Hak cipta dilindungi.
  </p>
+
 </footer>
 
 <script type="module">
+
+/* =====================================
+   FIREBASE
+===================================== */
 
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
@@ -442,6 +647,11 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+
+/* =====================================
+   ELEMEN WEBSITE
+===================================== */
+
 const grid = document.getElementById("articleGrid");
 const emptyMessage = document.getElementById("emptyMessage");
 const searchInput = document.getElementById("searchInput");
@@ -451,269 +661,686 @@ const detailArticle = document.getElementById("detailArticle");
 document.getElementById("year").textContent =
  new Date().getFullYear();
 
-/* PWA: Service Worker */
+
+/* =====================================
+   PWA SERVICE WORKER
+===================================== */
+
 if ("serviceWorker" in navigator) {
- window.addEventListener("load", () => {
-  navigator.serviceWorker.register("/roman-yosi-news/sw.js")
-   .then(registration => {
-    console.log("PWA aktif:", registration.scope);
-   })
-   .catch(error => {
-    console.error("Service Worker gagal:", error);
-   });
+
+ window.addEventListener("load", async () => {
+
+  try {
+
+   const registration = await navigator.serviceWorker.register(
+    "/roman-yosi-news/sw.js",
+    {
+     scope: "/roman-yosi-news/"
+    }
+   );
+
+   console.log(
+    "Roman Yosi News Service Worker aktif:",
+    registration.scope
+   );
+
+   registration.update();
+
+  } catch(error) {
+
+   console.error(
+    "Service Worker gagal:",
+    error
+   );
+
+  }
+
  });
+
 }
 
-/* Tombol instalasi aplikasi */
+
+/* =====================================
+   PWA INSTALLATION
+===================================== */
+
 let deferredInstallPrompt = null;
-const installButton = document.getElementById("installButton");
+
+const installButton =
+ document.getElementById("installButton");
+
+const helpInstallButton =
+ document.getElementById("helpInstallButton");
+
+const installGuide =
+ document.getElementById("installGuide");
+
+const installGuideText =
+ document.getElementById("installGuideText");
+
+const closeInstallGuide =
+ document.getElementById("closeInstallGuide");
+
+
+function isAppInstalled() {
+
+ return (
+  window.matchMedia("(display-mode: standalone)").matches ||
+  window.navigator.standalone === true
+ );
+
+}
+
+
+if (isAppInstalled()) {
+
+ installButton.style.display = "none";
+
+} else {
+
+ installButton.style.display = "none";
+
+}
+
+
+/* Browser memberitahu bahwa aplikasi dapat dipasang */
 
 window.addEventListener("beforeinstallprompt", event => {
+
  event.preventDefault();
+
  deferredInstallPrompt = event;
+
  installButton.style.display = "inline-block";
+
+ installButton.textContent = "Pasang Aplikasi";
+
+ console.log("Pilihan instalasi tersedia.");
+
 });
+
+
+/* Tombol pemasangan */
 
 installButton.addEventListener("click", async () => {
- if (!deferredInstallPrompt) return;
 
- deferredInstallPrompt.prompt();
+ if (!deferredInstallPrompt) {
 
- const choice = await deferredInstallPrompt.userChoice;
+  installGuide.style.display = "block";
 
- if (choice && choice.outcome === "accepted") {
-  installButton.textContent = "Aplikasi dipasang";
+  installGuideText.textContent =
+   "Browser belum menyediakan pemasangan otomatis. " +
+   "Periksa menu Chrome dan pilih Instal aplikasi jika tersedia.";
+
+  return;
+
  }
 
- deferredInstallPrompt = null;
- installButton.style.display = "none";
+ try {
+
+  deferredInstallPrompt.prompt();
+
+  const result = await deferredInstallPrompt.userChoice;
+
+  console.log("Hasil instalasi:", result.outcome);
+
+  if (result.outcome === "accepted") {
+
+   installButton.textContent = "Aplikasi dipasang";
+
+  }
+
+ } catch(error) {
+
+  console.error("Kesalahan instalasi:", error);
+
+ } finally {
+
+  deferredInstallPrompt = null;
+
+  installButton.style.display = "none";
+
+ }
+
 });
+
+
+/* Berhasil dipasang */
 
 window.addEventListener("appinstalled", () => {
+
  installButton.style.display = "none";
+
  deferredInstallPrompt = null;
+
+ console.log("Roman Yosi News berhasil dipasang.");
+
 });
 
-/* Status koneksi */
+
+/* Petunjuk pemasangan manual */
+
+helpInstallButton.addEventListener("click", () => {
+
+ installGuide.style.display =
+  installGuide.style.display === "block"
+   ? "none"
+   : "block";
+
+ if (/android/i.test(navigator.userAgent)) {
+
+  installGuideText.textContent =
+   "Buka menu titik tiga Chrome (⋮). " +
+   "Jika tersedia, pilih Instal aplikasi atau Tambahkan ke layar utama.";
+
+ } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+
+  installGuideText.textContent =
+   "Buka menu Bagikan pada Safari, lalu pilih Tambahkan ke Layar Utama.";
+
+ } else {
+
+  installGuideText.textContent =
+   "Pada Chrome komputer, periksa ikon instalasi di bilah alamat " +
+   "atau menu Chrome. Jika belum tersedia, periksa persyaratan PWA.";
+
+ }
+
+});
+
+
+closeInstallGuide.addEventListener("click", () => {
+
+ installGuide.style.display = "none";
+
+});
+
+
+/* =====================================
+   STATUS KONEKSI INTERNET
+===================================== */
+
 function updateConnectionStatus() {
- const status = document.getElementById("connectionStatus");
+
+ const status =
+  document.getElementById("connectionStatus");
 
  status.textContent = navigator.onLine
   ? "● Terhubung ke internet"
   : "● Sedang offline";
+
 }
 
 window.addEventListener("online", updateConnectionStatus);
+
 window.addEventListener("offline", updateConnectionStatus);
+
 updateConnectionStatus();
 
+
+/* =====================================
+   DATA ARTIKEL
+===================================== */
+
 let allArticles = [];
+
 let selectedCategory = "Semua";
 
+
+/* =====================================
+   AMANKAN TEKS HTML
+===================================== */
+
 function escapeHTML(value = "") {
+
  return String(value).replace(/[&<>"']/g, char => ({
+
   "&":"&amp;",
   "<":"&lt;",
   ">":"&gt;",
   '"':"&quot;",
   "'":"&#39;"
+
  })[char]);
+
 }
 
-/* Pastikan gambar hanya menggunakan URL HTTP/HTTPS */
+
+/* =====================================
+   VALIDASI GAMBAR
+===================================== */
+
 function safeImageURL(value) {
+
  try {
+
   const url = new URL(value);
-  if (url.protocol === "https:" || url.protocol === "http:") {
+
+  if (
+   url.protocol === "https:" ||
+   url.protocol === "http:"
+  ) {
+
    return url.href;
+
   }
+
  } catch(error) {}
+
  return "";
+
 }
+
+
+/* =====================================
+   FORMAT TANGGAL
+===================================== */
 
 function formatDate(value) {
+
  if (!value) return "";
 
  let date;
 
- if (value && typeof value.toDate === "function") {
+ if (
+  value &&
+  typeof value.toDate === "function"
+ ) {
+
   date = value.toDate();
- } else if (typeof value === "object" && value.seconds) {
+
+ } else if (
+  typeof value === "object" &&
+  value.seconds
+ ) {
+
   date = new Date(value.seconds * 1000);
+
  } else {
+
   date = new Date(value);
+
  }
 
  if (isNaN(date.getTime())) return "";
 
  return date.toLocaleDateString("id-ID", {
+
   day:"numeric",
   month:"long",
   year:"numeric"
+
  });
+
 }
 
+
 function getSortDate(value) {
- if (value && typeof value.toDate === "function") {
+
+ if (
+  value &&
+  typeof value.toDate === "function"
+ ) {
+
   return value.toDate().getTime();
+
  }
 
- if (value && typeof value === "object" && value.seconds) {
+ if (
+  value &&
+  typeof value === "object" &&
+  value.seconds
+ ) {
+
   return value.seconds * 1000;
+
  }
 
  const date = new Date(value || 0);
- return isNaN(date.getTime()) ? 0 : date.getTime();
+
+ return isNaN(date.getTime())
+  ? 0
+  : date.getTime();
+
 }
 
+
+/* =====================================
+   TAMPILKAN ARTIKEL
+===================================== */
+
 function renderArticles() {
- const keyword = searchInput.value.trim().toLowerCase();
+
+ const keyword =
+  searchInput.value.trim().toLowerCase();
 
  const filtered = allArticles.filter(article => {
+
   const category = article.category || "Umum";
 
   const categoryMatch =
    selectedCategory === "Semua" ||
-   category.toLowerCase() === selectedCategory.toLowerCase();
+   category.toLowerCase() ===
+   selectedCategory.toLowerCase();
 
   const searchText = [
+
    article.title || "",
    article.content || "",
    category
+
   ].join(" ").toLowerCase();
 
-  return categoryMatch && searchText.includes(keyword);
+  return (
+   categoryMatch &&
+   searchText.includes(keyword)
+  );
+
  });
 
+
  if (filtered.length === 0) {
+
   grid.innerHTML = "";
+
   emptyMessage.style.display = "block";
+
   return;
+
  }
+
 
  emptyMessage.style.display = "none";
 
+
  grid.innerHTML = filtered.map(article => {
-  const title = escapeHTML(article.title || "Tanpa judul");
-  const category = escapeHTML(article.category || "Umum");
-  const content = String(article.content || "");
-  const excerpt = escapeHTML(content.substring(0,150));
-  const imageURL = safeImageURL(article.imageUrl || "");
+
+  const title =
+   escapeHTML(article.title || "Tanpa judul");
+
+  const category =
+   escapeHTML(article.category || "Umum");
+
+  const content =
+   String(article.content || "");
+
+  const excerpt =
+   escapeHTML(content.substring(0,150));
+
+  const imageURL =
+   safeImageURL(article.imageUrl || "");
+
 
   const image = imageURL
-   ? `<img src="${escapeHTML(imageURL)}"
-       alt="${title}" loading="lazy">`
+
+   ? `<img
+       src="${escapeHTML(imageURL)}"
+       alt="${title}"
+       loading="lazy"
+       decoding="async"
+      >`
+
    : "";
+
 
   const date = formatDate(article.createdAt);
 
+
   return `
+
    <article class="article">
+
     ${image}
+
     <div class="article-content">
-     <div class="category">${category}</div>
+
+     <div class="category">
+      ${category}
+     </div>
+
      <h3>${title}</h3>
-     ${date ? `<div class="date">${escapeHTML(date)}</div>` : ""}
-     <p>${excerpt}${content.length > 150 ? "..." : ""}</p>
-     <button type="button" data-open="${escapeHTML(article.id)}">
+
+     ${
+      date
+       ? `<div class="date">${escapeHTML(date)}</div>`
+       : ""
+     }
+
+     <p>
+      ${excerpt}
+      ${content.length > 150 ? "..." : ""}
+     </p>
+
+     <button
+      type="button"
+      data-open="${escapeHTML(article.id)}"
+     >
       Baca selengkapnya →
      </button>
+
     </div>
+
    </article>
+
   `;
+
  }).join("");
 
+
  grid.querySelectorAll("[data-open]").forEach(button => {
+
   button.addEventListener("click", () => {
+
    openArticle(button.dataset.open);
+
   });
+
  });
+
 }
+
+
+/* =====================================
+   DETAIL ARTIKEL
+===================================== */
 
 function openArticle(id) {
- const article = allArticles.find(item => item.id === id);
+
+ const article =
+  allArticles.find(item => item.id === id);
+
  if (!article) return;
 
- const imageURL = safeImageURL(article.imageUrl || "");
+
+ const imageURL =
+  safeImageURL(article.imageUrl || "");
+
 
  const image = imageURL
-  ? `<img src="${escapeHTML(imageURL)}"
-      alt="${escapeHTML(article.title || "Foto berita")}">`
+
+  ? `<img
+      src="${escapeHTML(imageURL)}"
+      alt="${escapeHTML(article.title || "Foto berita")}"
+      decoding="async"
+     >`
+
   : "";
 
+
  detailArticle.innerHTML = `
-  <div class="category">${escapeHTML(article.category || "Umum")}</div>
-  <h1>${escapeHTML(article.title || "Tanpa judul")}</h1>
-  <div class="date">${escapeHTML(formatDate(article.createdAt))}</div>
+
+  <div class="category">
+   ${escapeHTML(article.category || "Umum")}
+  </div>
+
+  <h1>
+   ${escapeHTML(article.title || "Tanpa judul")}
+  </h1>
+
+  <div class="date">
+   ${escapeHTML(formatDate(article.createdAt))}
+  </div>
+
   ${image}
-  <div id="detailContent">${escapeHTML(article.content || "")}</div>
+
+  <div id="detailContent">
+   ${escapeHTML(article.content || "")}
+  </div>
+
  `;
 
+
  detailSection.style.display = "block";
+
  detailSection.scrollIntoView({
+
   behavior:"smooth",
   block:"start"
+
  });
+
 }
 
-document.getElementById("closeDetail").addEventListener("click", () => {
- detailSection.style.display = "none";
- detailArticle.innerHTML = "";
 
- document.getElementById("berita").scrollIntoView({
-  behavior:"smooth"
+/* =====================================
+   TOMBOL KEMBALI
+===================================== */
+
+document
+ .getElementById("closeDetail")
+ .addEventListener("click", () => {
+
+  detailSection.style.display = "none";
+
+  detailArticle.innerHTML = "";
+
+  document
+   .getElementById("berita")
+   .scrollIntoView({
+
+    behavior:"smooth"
+
+   });
+
  });
-});
 
-document.getElementById("categories").addEventListener("click", event => {
- const button = event.target.closest("button[data-category]");
- if (!button) return;
 
- selectedCategory = button.dataset.category;
+/* =====================================
+   FILTER KATEGORI
+===================================== */
 
- document.querySelectorAll(".categories button").forEach(item => {
-  item.classList.remove("active");
- });
+document
+ .getElementById("categories")
+ .addEventListener("click", event => {
 
- button.classList.add("active");
- renderArticles();
-});
+  const button =
+   event.target.closest("button[data-category]");
 
-document.getElementById("searchButton").addEventListener("click", renderArticles);
-searchInput.addEventListener("input", renderArticles);
+  if (!button) return;
 
-async function loadArticles() {
- try {
-  const articlesQuery = query(
-   collection(db, "roman_yosi_news"),
-   where("status", "==", "published")
-  );
+  selectedCategory =
+   button.dataset.category;
 
-  const snapshot = await getDocs(articlesQuery);
 
-  allArticles = snapshot.docs.map(item => ({
-   id:item.id,
-   ...item.data()
-  }));
+  document
+   .querySelectorAll(".categories button")
+   .forEach(item => {
 
-  allArticles.sort((a,b) =>
-   getSortDate(b.createdAt) - getSortDate(a.createdAt)
-  );
+    item.classList.remove("active");
+
+   });
+
+
+  button.classList.add("active");
 
   renderArticles();
 
+ });
+
+
+/* =====================================
+   PENCARIAN BERITA
+===================================== */
+
+document
+ .getElementById("searchButton")
+ .addEventListener("click", renderArticles);
+
+searchInput.addEventListener(
+ "input",
+ renderArticles
+);
+
+
+/* =====================================
+   AMBIL ARTIKEL DARI FIRESTORE
+===================================== */
+
+async function loadArticles() {
+
+ try {
+
+  const articlesQuery = query(
+
+   collection(db, "roman_yosi_news"),
+
+   where("status", "==", "published")
+
+  );
+
+
+  const snapshot =
+   await getDocs(articlesQuery);
+
+
+  allArticles = snapshot.docs.map(item => ({
+
+   id:item.id,
+
+   ...item.data()
+
+  }));
+
+
+  allArticles.sort((a,b) =>
+
+   getSortDate(b.createdAt) -
+   getSortDate(a.createdAt)
+
+  );
+
+
+  renderArticles();
+
+
  } catch(error) {
-  console.error("Kesalahan memuat berita:", error);
+
+  console.error(
+   "Kesalahan memuat berita:",
+   error
+  );
+
 
   grid.innerHTML = `
+
    <div class="loading">
-    Berita belum dapat dimuat. Silakan coba beberapa saat lagi.
+
+    Berita belum dapat dimuat.
+    Periksa koneksi internet dan coba kembali.
+
    </div>
+
   `;
 
+
   emptyMessage.style.display = "none";
+
  }
+
 }
+
+
+/* Jalankan pemuatan artikel */
 
 loadArticles();
 
