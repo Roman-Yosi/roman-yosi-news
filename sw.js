@@ -1,14 +1,14 @@
-const CACHE_NAME = "roman-yosi-news-v2";
+const CACHE_NAME = "roman-yosi-news-v3";
 
 const FILES_TO_CACHE = [
   "/roman-yosi-news/",
   "/roman-yosi-news/index.html",
   "/roman-yosi-news/manifest.json",
-  "/roman-yosi-news/icons/icon-192.png",
-  "/roman-yosi-news/icons/icon-512.png"
+  "/roman-yosi-news/icon-192.png",
+  "/roman-yosi-news/icon-512.png"
 ];
 
-// Install aplikasi dan simpan file utama
+// Instalasi dan penyimpanan file utama
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -17,7 +17,7 @@ self.addEventListener("install", event => {
   );
 });
 
-// Aktifkan cache terbaru
+// Aktifkan versi cache terbaru
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -30,7 +30,7 @@ self.addEventListener("activate", event => {
   );
 });
 
-// Strategi jaringan dengan cadangan cache
+// Pengelolaan permintaan jaringan
 self.addEventListener("fetch", event => {
   const request = event.request;
 
@@ -38,7 +38,6 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
-  // Hanya tangani permintaan dari domain sendiri
   if (url.origin !== self.location.origin) return;
 
   // Jangan cache halaman admin dan login
