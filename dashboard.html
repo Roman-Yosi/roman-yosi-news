@@ -3,33 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111111">
-<title>Dashboard | Roman Yosi News</title>
+<meta name="theme-color" content="#101820">
+<title>Panel Admin | Roman Yosi News</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f4f4;color:#222;font-family:Arial,sans-serif}
-header{background:#111;color:#d6b45c;padding:20px}
-header h2{margin:0}
-header p{margin:6px 0 0;color:#ddd}
-main{max-width:950px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 10px #0000000d}
-h3{margin-top:0}
-label{display:block;font-weight:bold;margin:14px 0 7px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;font-size:15px}
-textarea{min-height:180px;resize:vertical}
-button{border:0;border-radius:7px;padding:11px 16px;cursor:pointer;font-weight:bold;margin:5px 3px 5px 0}
-.primary{background:#bd963c;color:#111}
-.dark{background:#222;color:white}
-.danger{background:#b83232;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-.article{border:1px solid #ddd;padding:15px;border-radius:9px;margin:12px 0}
-.article img{width:100%;max-height:220px;object-fit:cover;border-radius:7px}
-.status{font-size:12px;font-weight:bold;color:#8a681e}
-.small{font-size:13px;color:#666}
-#message{padding:12px;border-radius:7px;margin:10px 0;display:none}
+body{margin:0;background:#101820;color:#202832;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+header{background:#17232e;color:#fff;padding:20px;border-bottom:1px solid #394653}
+header h2{margin:0;color:#d6b45b}
+header p{margin:6px 0 0;color:#b9c3cc;font-size:13px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+main{max-width:1100px;margin:24px auto;padding:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid #48545f;background:#202d38;color:#fff;padding:12px 17px;border-radius:9px;font-weight:700;cursor:pointer}
+.tab.active{background:#d6b45b;color:#101820;border-color:#d6b45b}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:#fff;padding:21px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 15px #0002}
+h3{margin:0 0 15px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd1d6;border-radius:8px;font:inherit;font-size:14px}
+textarea{min-height:140px;resize:vertical}
+button{border:0;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight:800;margin:4px 3px 4px 0}
+button:disabled{opacity:.55;cursor:wait}
+.primary{background:#d6b45b;color:#101820}
+.dark{background:#263541;color:#fff}
+.danger{background:#b83232;color:#fff}
+.success{background:#187744;color:#fff}
+.muted{background:#e7ebef;color:#263541}
+.small{font-size:12px;color:#68727b;line-height:1.6}
+#message{padding:12px;border-radius:8px;margin:12px 0;display:none;line-height:1.5}
+.article,.order{border:1px solid #e0e4e8;padding:16px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+.article img{width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-top:10px}
+.status{font-size:12px;font-weight:800;color:#8a681e}
 #preview{max-width:100%;max-height:200px;display:none;margin-top:10px;border-radius:8px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:#f2f4f6;border-radius:10px;padding:15px}
+.stat strong{display:block;font-size:23px;color:#17232e}
+.stat span{font-size:12px;color:#68727b}
+.price-table{width:100%;border-collapse:collapse;font-size:13px}
+.price-table th,.price-table td{padding:10px;border:1px solid #e0e4e8;text-align:left}
+.price-table th{background:#f2f4f6}
+.order-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.order-actions button{flex:1}
+hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
+.notice{background:#fff7df;color:#74520b;padding:12px;border-radius:8px;font-size:13px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:650px){
+ main{padding:10px}
+ .card{padding:16px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid2{grid-template-columns:1fr}
+ .tab{flex:1}
+ .order-actions button{flex:1 1 100%}
+}
 </style>
 </head>
 
@@ -38,8 +67,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <header>
 <div class="topbar">
 <div>
-<h2>Roman Yosi News</h2>
-<p>Panel Admin Berita</p>
+<h2>ROMAN YOSI NEWS</h2>
+<p>Panel Administrator · Berita dan Manajemen Iklan</p>
 </div>
 <button class="dark" id="logoutBtn">Keluar</button>
 </div>
@@ -47,13 +76,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <main>
 
-<div class="card">
-<h3>Tulis Berita</h3>
+<div class="tabs">
+<button class="tab active" data-tab="beritaPanel">Manajemen Berita</button>
+<button class="tab" data-tab="iklanPanel">Manajemen Iklan</button>
+<button class="tab" data-tab="rekeningPanel">Rekening dan Pembayaran</button>
+</div>
 
 <div id="message"></div>
 
-<form id="articleForm">
+<!-- PANEL BERITA -->
+<section class="panel active" id="beritaPanel">
 
+<div class="card">
+<h3 id="articleHeading">Tulis Berita</h3>
+
+<form id="articleForm">
 <label>Judul Berita</label>
 <input id="title" type="text" placeholder="Masukkan judul berita" required>
 
@@ -83,10 +120,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <br><br>
 <button class="primary" type="submit" id="saveBtn">Simpan Berita</button>
-<button class="dark" type="button" id="cancelBtn" style="display:none">Batal Edit</button>
-
+<button class="muted" type="button" id="cancelBtn" style="display:none">Batal Edit</button>
 </form>
-<p class="small">Foto akan diunggah ke Cloudinary. Artikel disimpan di Firestore.</p>
+
+<p class="small">Foto berita diunggah ke Cloudinary. Artikel disimpan di Firestore.</p>
 </div>
 
 <div class="card">
@@ -94,309 +131,545 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div id="articleList">Memuat berita...</div>
 </div>
 
+</section>
+
+<!-- PANEL IKLAN -->
+<section class="panel" id="iklanPanel">
+
+<div class="card">
+<h3>Ringkasan Pesanan Iklan</h3>
+<div class="stats">
+<div class="stat"><strong id="totalOrders">0</strong><span>Total pesanan</span></div>
+<div class="stat"><strong id="unpaidOrders">0</strong><span>Belum lunas</span></div>
+<div class="stat"><strong id="paidOrders">0</strong><span>Sudah lunas</span></div>
+<div class="stat"><strong id="rejectedOrders">0</strong><span>Ditolak</span></div>
+</div>
+<button class="primary" id="refreshOrders">Muat Ulang Pesanan</button>
+</div>
+
+<div class="card">
+<h3>Daftar Pesanan Iklan</h3>
+<p class="small">Pesanan dari halaman pasang-iklan.html akan tampil di sini.</p>
+<div id="orderList">Memuat pesanan iklan...</div>
+</div>
+
+<div class="card">
+<h3>Daftar Harga Iklan</h3>
+<table class="price-table">
+<thead>
+<tr><th>Posisi</th><th>Durasi</th><th>Harga</th></tr>
+</thead>
+<tbody>
+<tr><td>Beranda</td><td>7 hari</td><td>Rp500.000</td></tr>
+<tr><td>Beranda</td><td>30 hari</td><td>Rp1.500.000</td></tr>
+<tr><td>Sidebar</td><td>7 hari</td><td>Rp700.000</td></tr>
+<tr><td>Sidebar</td><td>30 hari</td><td>Rp250.000</td></tr>
+<tr><td>Halaman berita</td><td>7 hari</td><td>Rp800.000</td></tr>
+<tr><td>Halaman berita</td><td>30 hari</td><td>Rp2.000.000</td></tr>
+<tr><td>Beberapa halaman</td><td>30 hari</td><td>Rp500.000</td></tr>
+</tbody>
+</table>
+<p class="small">Harga di atas menjadi acuan pengisian pesanan. Admin tetap dapat menyesuaikan harga setiap pesanan.</p>
+</div>
+
+</section>
+
+<!-- PANEL REKENING -->
+<section class="panel" id="rekeningPanel">
+
+<div class="card">
+<h3>Pengaturan Rekening Pembayaran</h3>
+
+<div class="notice">
+Informasi rekening ini disimpan di koleksi khusus admin. Jangan masukkan PIN, OTP, atau kata sandi perbankan.
+</div>
+
+<form id="bankForm">
+<label>Nama Bank</label>
+<input id="bankName" value="BCA" required>
+
+<label>Nama Pemilik Rekening</label>
+<input id="bankHolder" value="Rohman" required>
+
+<label>Nomor Rekening</label>
+<input id="bankNumber" value="5780928095" required>
+
+<label>Instruksi Pembayaran</label>
+<textarea id="bankInstructions" required>Silakan transfer sesuai nominal yang telah disepakati. Setelah transfer, kirimkan bukti pembayaran kepada admin Roman Yosi News melalui kontak yang telah diberikan.</textarea>
+
+<button class="primary" type="submit" id="saveBankBtn">Simpan Pengaturan Rekening</button>
+</form>
+
+<p class="small">Pengaturan disimpan di Firestore: ad_settings/payment.</p>
+</div>
+
+</section>
+
 </main>
 
 <script type="module">
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
 import {
-getAuth,
-onAuthStateChanged,
-signOut
-} from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+ getAuth,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-addDoc,
-getDocs,
-doc,
-updateDoc,
-deleteDoc
-} from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+ getFirestore,collection,addDoc,getDocs,doc,updateDoc,deleteDoc,
+ getDoc,setDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-const firebaseConfig = {
-apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
-authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
-projectId: "project-64e53280-0320-4925-817",
-storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
-messagingSenderId: "96614795621",
-appId: "1:96614795621:web:566d7d4af13b6ca375798c",
-measurementId: "G-NBMS83V66B"
+const firebaseConfig={
+ apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain:"project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId:"project-64e53280-0320-4925-817",
+ storageBucket:"project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId:"96614795621",
+ appId:"1:96614795621:web:566d7d4af13b6ca375798c",
+ measurementId:"G-NBMS83V66B"
 };
 
-const ADMIN_UID = "Rbkr4qSTleR5NrSkV6QRSYKkWu13";
+const ADMIN_UID="Rbkr4qSTleR5NrSkV6QRSYKkWu13";
+const CLOUDINARY_CLOUD_NAME="nusulrbr";
+const CLOUDINARY_UPLOAD_PRESET="roman_yosi_news";
 
-const CLOUDINARY_CLOUD_NAME = "nusulrbr";
-const CLOUDINARY_UPLOAD_PRESET = "roman_yosi_news";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const articlesRef=collection(db,"roman_yosi_news");
+const ordersRef=collection(db,"ad_orders");
 
-const articlesRef = collection(db, "roman_yosi_news");
+const $=id=>document.getElementById(id);
 
-const form = document.getElementById("articleForm");
-const titleInput = document.getElementById("title");
-const categoryInput = document.getElementById("category");
-const contentInput = document.getElementById("content");
-const photoInput = document.getElementById("photo");
-const statusInput = document.getElementById("status");
-const saveBtn = document.getElementById("saveBtn");
-const cancelBtn = document.getElementById("cancelBtn");
-const list = document.getElementById("articleList");
-const message = document.getElementById("message");
-const preview = document.getElementById("preview");
+let editingId=null;
+let oldImageUrl="";
+let orders=[];
 
-let editingId = null;
-let oldImageUrl = "";
-
-function showMessage(text, error=false) {
-message.style.display = "block";
-message.style.background = error ? "#ffe5e5" : "#e4f5e8";
-message.style.color = error ? "#a00000" : "#176b32";
-message.textContent = text;
-}
-
-function escapeHTML(value="") {
-return String(value).replace(/[&<>"']/g, char => ({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-})[char]);
-}
-
-onAuthStateChanged(auth, user => {
-if (!user) {
-location.replace("admin.html");
-return;
-}
-
-if (user.uid !== ADMIN_UID) {
-signOut(auth).then(() => location.replace("admin.html"));
-return;
-}
-
-loadArticles();
-});
-
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-await signOut(auth);
-location.replace("admin.html");
-});
-
-photoInput.addEventListener("change", () => {
-const file = photoInput.files[0];
-
-if (!file) {
-preview.style.display = "none";
-return;
-}
-
-if (!file.type.startsWith("image/")) {
-showMessage("Pilih berkas gambar.", true);
-photoInput.value = "";
-return;
-}
-
-if (file.size > 5 * 1024 * 1024) {
-showMessage("Ukuran foto maksimal 5 MB.", true);
-photoInput.value = "";
-return;
-}
-
-preview.src = URL.createObjectURL(file);
-preview.style.display = "block";
-});
-
-async function uploadPhoto(file) {
-const data = new FormData();
-data.append("file", file);
-data.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-
-const response = await fetch(
-`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-{
-method: "POST",
-body: data
-}
-);
-
-const result = await response.json();
-
-if (!response.ok) {
-throw new Error(result.error?.message || "Foto gagal diunggah.");
-}
-
-return result.secure_url;
-}
-
-form.addEventListener("submit", async event => {
-event.preventDefault();
-
-const user = auth.currentUser;
-
-if (!user || user.uid !== ADMIN_UID) {
-showMessage("Akses admin tidak valid.", true);
-return;
-}
-
-const title = titleInput.value.trim();
-const category = categoryInput.value;
-const content = contentInput.value.trim();
-const status = statusInput.value;
-const file = photoInput.files[0];
-
-if (!title || !category || !content) {
-showMessage("Lengkapi judul, kategori, dan isi berita.", true);
-return;
-}
-
-saveBtn.disabled = true;
-saveBtn.textContent = "Sedang menyimpan...";
-
-try {
-let imageUrl = oldImageUrl;
-
-if (file) {
-showMessage("Sedang mengunggah foto...");
-imageUrl = await uploadPhoto(file);
-}
-
-const now = new Date().toISOString();
-
-const articleData = {
-title,
-category,
-content,
-status,
-imageUrl,
-updatedAt: now
+const AD_PRICES={
+ "Beranda":{7:500000,30:1500000},
+ "Sidebar":{7:700000,30:250000},
+ "Halaman berita":{7:800000,30:2000000},
+ "Beberapa halaman":{30:500000}
 };
 
-if (editingId) {
-await updateDoc(doc(db, "roman_yosi_news", editingId), articleData);
-showMessage("Berita berhasil diperbarui.");
-} else {
-articleData.createdAt = now;
-await addDoc(articlesRef, articleData);
-showMessage("Berita berhasil disimpan.");
+function rupiah(value){
+ return new Intl.NumberFormat("id-ID",{
+  style:"currency",currency:"IDR",maximumFractionDigits:0
+ }).format(Number(value)||0);
 }
 
-resetForm();
-await loadArticles();
-
-} catch (error) {
-console.error(error);
-showMessage("Gagal menyimpan: " + error.message, true);
-} finally {
-saveBtn.disabled = false;
-saveBtn.textContent = "Simpan Berita";
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
 }
+
+function showMessage(text,error=false){
+ $("message").style.display="block";
+ $("message").style.background=error?"#ffe5e5":"#e4f5e8";
+ $("message").style.color=error?"#a00000":"#176b32";
+ $("message").textContent=text;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function requireAdmin(){
+ const user=auth.currentUser;
+ if(!user||user.uid!==ADMIN_UID){
+  throw new Error("Akses administrator tidak valid.");
+ }
+}
+
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  location.replace("admin.html");
+  return;
+ }
+ if(user.uid!==ADMIN_UID){
+  signOut(auth).then(()=>location.replace("admin.html"));
+  return;
+ }
+ loadArticles();
+ loadOrders();
+ loadBankSettings();
 });
 
-async function loadArticles() {
-try {
-const snapshot = await getDocs(articlesRef);
-
-const articles = snapshot.docs.map(item => ({
-id: item.id,
-...item.data()
-}));
-
-articles.sort((a,b) =>
-String(b.createdAt || "").localeCompare(String(a.createdAt || ""))
-);
-
-if (articles.length === 0) {
-list.innerHTML = "<p>Belum ada berita.</p>";
-return;
-}
-
-list.innerHTML = articles.map(article => `
-<div class="article">
-<h3>${escapeHTML(article.title || "Tanpa judul")}</h3>
-<p class="status">${escapeHTML(article.category || "Umum")} · ${escapeHTML(article.status || "draft")}</p>
-${article.imageUrl ? `<img src="${escapeHTML(article.imageUrl)}" alt="Foto berita">` : ""}
-<p>${escapeHTML((article.content || "").slice(0,180))}${(article.content || "").length > 180 ? "..." : ""}</p>
-<p class="small">${escapeHTML(article.createdAt || "")}</p>
-<button class="primary" data-edit="${article.id}">Edit</button>
-<button class="danger" data-delete="${article.id}">Hapus</button>
-</div>
-`).join("");
-
-list.querySelectorAll("[data-edit]").forEach(button => {
-button.addEventListener("click", () => editArticle(button.dataset.edit, articles));
+$("logoutBtn").addEventListener("click",async()=>{
+ await signOut(auth);
+ location.replace("admin.html");
 });
 
-list.querySelectorAll("[data-delete]").forEach(button => {
-button.addEventListener("click", () => deleteArticle(button.dataset.delete));
+/* NAVIGASI PANEL */
+document.querySelectorAll(".tab").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(item=>item.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+  $(button.dataset.tab).classList.add("active");
+ });
 });
 
-} catch (error) {
-console.error(error);
-list.textContent = "Gagal memuat berita: " + error.message;
-}
-}
+/* BERITA */
+$("photo").addEventListener("change",()=>{
+ const file=$("photo").files[0];
+ if(!file){
+  $("preview").style.display="none";
+  return;
+ }
+ if(!file.type.startsWith("image/")){
+  showMessage("Pilih berkas gambar yang valid.",true);
+  $("photo").value="";
+  return;
+ }
+ if(file.size>5*1024*1024){
+  showMessage("Ukuran foto maksimal 5 MB.",true);
+  $("photo").value="";
+  return;
+ }
+ $("preview").src=URL.createObjectURL(file);
+ $("preview").style.display="block";
+});
 
-function editArticle(id, articles) {
-const article = articles.find(item => item.id === id);
-if (!article) return;
+async function uploadPhoto(file){
+ const data=new FormData();
+ data.append("file",file);
+ data.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
 
-editingId = id;
-oldImageUrl = article.imageUrl || "";
-
-titleInput.value = article.title || "";
-categoryInput.value = article.category || "";
-contentInput.value = article.content || "";
-statusInput.value = article.status || "draft";
-
-photoInput.value = "";
-
-if (oldImageUrl) {
-preview.src = oldImageUrl;
-preview.style.display = "block";
-} else {
-preview.style.display = "none";
-}
-
-saveBtn.textContent = "Perbarui Berita";
-cancelBtn.style.display = "inline-block";
-
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
-async function deleteArticle(id) {
-if (!confirm("Yakin ingin menghapus berita ini?")) return;
-
-try {
-await deleteDoc(doc(db, "roman_yosi_news", id));
-showMessage("Berita berhasil dihapus.");
-await loadArticles();
-} catch (error) {
-showMessage("Gagal menghapus: " + error.message, true);
-}
+ const response=await fetch(
+  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+  {method:"POST",body:data}
+ );
+ const result=await response.json();
+ if(!response.ok)throw new Error(result.error?.message||"Foto gagal diunggah.");
+ return result.secure_url;
 }
 
-function resetForm() {
-form.reset();
-editingId = null;
-oldImageUrl = "";
-preview.src = "";
-preview.style.display = "none";
-saveBtn.textContent = "Simpan Berita";
-cancelBtn.style.display = "none";
+$("articleForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ try{
+  requireAdmin();
+  const title=$("title").value.trim();
+  const category=$("category").value;
+  const content=$("content").value.trim();
+  const status=$("status").value;
+  const file=$("photo").files[0];
+
+  if(!title||!category||!content)throw new Error("Lengkapi judul, kategori, dan isi berita.");
+
+  $("saveBtn").disabled=true;
+  $("saveBtn").textContent="Menyimpan...";
+
+  let imageUrl=oldImageUrl;
+  if(file){
+   showMessage("Sedang mengunggah foto...");
+   imageUrl=await uploadPhoto(file);
+  }
+
+  const now=new Date().toISOString();
+  const articleData={title,category,content,status,imageUrl,updatedAt:now};
+
+  if(editingId){
+   await updateDoc(doc(db,"roman_yosi_news",editingId),articleData);
+   showMessage("Berita berhasil diperbarui.");
+  }else{
+   articleData.createdAt=now;
+   await addDoc(articlesRef,articleData);
+   showMessage("Berita berhasil disimpan.");
+  }
+
+  resetForm();
+  await loadArticles();
+ }catch(error){
+  showMessage("Gagal menyimpan berita: "+error.message,true);
+ }finally{
+  $("saveBtn").disabled=false;
+  $("saveBtn").textContent=editingId?"Perbarui Berita":"Simpan Berita";
+ }
+});
+
+async function loadArticles(){
+ try{
+  const snapshot=await getDocs(articlesRef);
+  const articles=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+  articles.sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
+
+  if(!articles.length){
+   $("articleList").innerHTML="<p>Belum ada berita.</p>";
+   return;
+  }
+
+  $("articleList").innerHTML=articles.map(article=>`
+   <div class="article">
+    <h3>${escapeHTML(article.title||"Tanpa judul")}</h3>
+    <p class="status">${escapeHTML(article.category||"Umum")} · ${escapeHTML(article.status||"draft")}</p>
+    ${article.imageUrl?`<img src="${escapeHTML(article.imageUrl)}" alt="Foto berita">`:""}
+    <p>${escapeHTML((article.content||"").slice(0,180))}${(article.content||"").length>180?"...":""}</p>
+    <p class="small">${escapeHTML(article.createdAt||"")}</p>
+    <button class="primary" data-edit="${article.id}">Edit</button>
+    <button class="danger" data-delete="${article.id}">Hapus</button>
+   </div>
+  `).join("");
+
+  $("articleList").querySelectorAll("[data-edit]").forEach(button=>{
+   button.addEventListener("click",()=>editArticle(button.dataset.edit,articles));
+  });
+  $("articleList").querySelectorAll("[data-delete]").forEach(button=>{
+   button.addEventListener("click",()=>deleteArticle(button.dataset.delete));
+  });
+ }catch(error){
+  $("articleList").textContent="Gagal memuat berita: "+error.message;
+ }
 }
 
-cancelBtn.addEventListener("click", resetForm);
+function editArticle(id,articles){
+ const article=articles.find(item=>item.id===id);
+ if(!article)return;
 
+ editingId=id;
+ oldImageUrl=article.imageUrl||"";
+ $("title").value=article.title||"";
+ $("category").value=article.category||"";
+ $("content").value=article.content||"";
+ $("status").value=article.status||"draft";
+ $("photo").value="";
+
+ if(oldImageUrl){
+  $("preview").src=oldImageUrl;
+  $("preview").style.display="block";
+ }else{
+  $("preview").style.display="none";
+ }
+
+ $("articleHeading").textContent="Edit Berita";
+ $("saveBtn").textContent="Perbarui Berita";
+ $("cancelBtn").style.display="inline-block";
+ document.querySelector('[data-tab="beritaPanel"]').click();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteArticle(id){
+ if(!confirm("Yakin ingin menghapus berita ini?"))return;
+ try{
+  requireAdmin();
+  await deleteDoc(doc(db,"roman_yosi_news",id));
+  showMessage("Berita berhasil dihapus.");
+  await loadArticles();
+ }catch(error){
+  showMessage("Gagal menghapus berita: "+error.message,true);
+ }
+}
+
+function resetForm(){
+ $("articleForm").reset();
+ editingId=null;
+ oldImageUrl="";
+ $("preview").src="";
+ $("preview").style.display="none";
+ $("articleHeading").textContent="Tulis Berita";
+ $("saveBtn").textContent="Simpan Berita";
+ $("cancelBtn").style.display="none";
+}
+
+$("cancelBtn").addEventListener("click",resetForm);
+
+/* PENGATURAN REKENING */
+async function loadBankSettings(){
+ try{
+  requireAdmin();
+  const ref=doc(db,"ad_settings","payment");
+  const snap=await getDoc(ref);
+  if(snap.exists()){
+   const data=snap.data();
+   $("bankName").value=data.bankName||"";
+   $("bankHolder").value=data.bankHolder||"";
+   $("bankNumber").value=data.bankNumber||"";
+   $("bankInstructions").value=data.instructions||"";
+  }
+ }catch(error){
+  console.error("Pengaturan rekening:",error);
+ }
+}
+
+$("bankForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ try{
+  requireAdmin();
+  $("saveBankBtn").disabled=true;
+  await setDoc(doc(db,"ad_settings","payment"),{
+   bankName:$("bankName").value.trim(),
+   bankHolder:$("bankHolder").value.trim(),
+   bankNumber:$("bankNumber").value.trim(),
+   instructions:$("bankInstructions").value.trim(),
+   updatedAt:serverTimestamp()
+  });
+  showMessage("Pengaturan rekening berhasil disimpan.");
+ }catch(error){
+  showMessage("Gagal menyimpan rekening: "+error.message,true);
+ }finally{
+  $("saveBankBtn").disabled=false;
+ }
+});
+
+/* MANAJEMEN IKLAN */
+async function loadOrders(){
+ $("orderList").textContent="Memuat pesanan iklan...";
+ try{
+  requireAdmin();
+  const snapshot=await getDocs(ordersRef);
+  orders=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+
+  orders.sort((a,b)=>{
+   const da=a.createdAt?.toDate?a.createdAt.toDate():new Date(a.createdAt||0);
+   const dbb=b.createdAt?.toDate?b.createdAt.toDate():new Date(b.createdAt||0);
+   return dbb-da;
+  });
+
+  updateOrderStats();
+
+  if(!orders.length){
+   $("orderList").innerHTML="<p>Belum ada pesanan iklan.</p>";
+   return;
+  }
+
+  $("orderList").innerHTML=orders.map(order=>renderOrder(order)).join("");
+
+  $("orderList").querySelectorAll("[data-save-order]").forEach(button=>{
+   button.addEventListener("click",()=>saveOrder(button.dataset.saveOrder));
+  });
+  $("orderList").querySelectorAll("[data-paid-order]").forEach(button=>{
+   button.addEventListener("click",()=>confirmPaid(button.dataset.paidOrder));
+  });
+  $("orderList").querySelectorAll("[data-reject-order]").forEach(button=>{
+   button.addEventListener("click",()=>rejectOrder(button.dataset.rejectOrder));
+  });
+
+ }catch(error){
+  $("orderList").textContent="Gagal memuat pesanan: "+error.message;
+ }
+}
+
+function updateOrderStats(){
+ $("totalOrders").textContent=orders.length;
+ $("unpaidOrders").textContent=orders.filter(o=>o.paymentStatus!=="paid"&&o.status!=="rejected").length;
+ $("paidOrders").textContent=orders.filter(o=>o.paymentStatus==="paid").length;
+ $("rejectedOrders").textContent=orders.filter(o=>o.status==="rejected").length;
+}
+
+function renderOrder(order){
+ const price=order.price||"";
+ const paymentInfo=order.paymentInfo||"";
+ const created=order.createdAt?.toDate
+  ?order.createdAt.toDate().toLocaleString("id-ID")
+  :String(order.createdAt||"");
+
+ return `
+ <div class="order">
+  <h3>${escapeHTML(order.campaignTitle||"Pesanan iklan")}</h3>
+  <p><b>Pengiklan:</b> ${escapeHTML(order.advertiserName||"-")}</p>
+  <p><b>Usaha:</b> ${escapeHTML(order.businessName||"-")}</p>
+  <p><b>Email:</b> ${escapeHTML(order.email||"-")}</p>
+  <p><b>WhatsApp:</b> ${escapeHTML(order.whatsapp||"-")}</p>
+  <p><b>Posisi:</b> ${escapeHTML(order.placement||"-")}</p>
+  <p><b>Durasi:</b> ${escapeHTML(order.durationDays||"-")} hari</p>
+  <p><b>Status:</b> ${escapeHTML(order.status||"pending")} · ${escapeHTML(order.paymentStatus||"unpaid")}</p>
+  <p><b>Tanggal pesanan:</b> ${escapeHTML(created)}</p>
+  ${order.imageUrl?`<p><a href="${escapeHTML(order.imageUrl)}" target="_blank" rel="noopener">Lihat gambar iklan</a></p>`:""}
+  ${order.targetUrl?`<p><a href="${escapeHTML(order.targetUrl)}" target="_blank" rel="noopener">Buka tujuan iklan</a></p>`:""}
+
+  <hr>
+  <label>Harga iklan (Rupiah)</label>
+  <input type="number" min="1" step="1000" id="price-${order.id}" value="${escapeHTML(price)}" placeholder="Contoh: 500000">
+
+  <label>Instruksi pembayaran untuk pengiklan</label>
+  <textarea id="payment-${order.id}" style="min-height:90px">${escapeHTML(paymentInfo)}</textarea>
+
+  <div class="order-actions">
+   <button class="primary" data-save-order="${order.id}">Simpan Harga dan Instruksi</button>
+   <button class="success" data-paid-order="${order.id}" ${order.paymentStatus==="paid"||order.status==="rejected"?"disabled":""}>Konfirmasi Lunas dan Setujui</button>
+   <button class="danger" data-reject-order="${order.id}" ${order.paymentStatus==="paid"||order.status==="rejected"?"disabled":""}>Tolak Pesanan</button>
+  </div>
+ </div>`;
+}
+
+async function saveOrder(id){
+ try{
+  requireAdmin();
+  const order=orders.find(item=>item.id===id);
+  if(!order)throw new Error("Pesanan tidak ditemukan.");
+  if(order.status==="rejected")throw new Error("Pesanan ini sudah ditolak.");
+
+  const price=Number($("price-"+id).value);
+  const paymentInfo=$("payment-"+id).value.trim();
+
+  if(!Number.isFinite(price)||price<=0)throw new Error("Masukkan harga iklan yang valid.");
+  if(!paymentInfo)throw new Error("Isi instruksi pembayaran.");
+
+  await updateDoc(doc(db,"ad_orders",id),{
+   price,
+   paymentInfo,
+   status:order.paymentStatus==="paid"?"approved":"awaiting_payment",
+   updatedAt:serverTimestamp()
+  });
+
+  showMessage("Harga dan instruksi pembayaran berhasil disimpan.");
+  await loadOrders();
+ }catch(error){
+  showMessage("Gagal menyimpan pesanan: "+error.message,true);
+ }
+}
+
+async function confirmPaid(id){
+ const order=orders.find(item=>item.id===id);
+ if(!order)return;
+
+ if(!confirm("Pastikan uang benar-benar sudah masuk ke rekening. Konfirmasi pembayaran lunas dan setujui iklan ini?"))return;
+
+ try{
+  requireAdmin();
+  const price=Number($("price-"+id).value||order.price||0);
+  if(price<=0)throw new Error("Isi harga iklan sebelum menyetujui.");
+
+  await updateDoc(doc(db,"ad_orders",id),{
+   price,
+   paymentInfo:$("payment-"+id).value.trim(),
+   paymentStatus:"paid",
+   status:"approved",
+   paidAt:serverTimestamp(),
+   updatedAt:serverTimestamp()
+  });
+
+  showMessage("Pembayaran ditandai lunas dan pesanan disetujui.");
+  await loadOrders();
+ }catch(error){
+  showMessage("Gagal mengonfirmasi pembayaran: "+error.message,true);
+ }
+}
+
+async function rejectOrder(id){
+ const order=orders.find(item=>item.id===id);
+ if(!order)return;
+ if(order.paymentStatus==="paid"){
+  showMessage("Pesanan yang sudah lunas tidak dapat ditolak dari tombol ini.",true);
+  return;
+ }
+ if(!confirm("Yakin ingin menolak pesanan iklan ini?"))return;
+
+ try{
+  requireAdmin();
+  await updateDoc(doc(db,"ad_orders",id),{
+   status:"rejected",
+   rejectedAt:serverTimestamp(),
+   updatedAt:serverTimestamp()
+  });
+  showMessage("Pesanan iklan telah ditolak.");
+  await loadOrders();
+ }catch(error){
+  showMessage("Gagal menolak pesanan: "+error.message,true);
+ }
+}
+
+$("refreshOrders").addEventListener("click",loadOrders);
 </script>
+
 </body>
 </html>
-
