@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Manajemen Iklan - Roman Yosi News</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101820;color:#fff;font-family:Arial,sans-serif}
+header{background:#080d13;padding:20px;border-bottom:1px solid #c69e45}
+header h2{margin:0;color:#e4bd62}
+header p{margin:5px 0 0;color:#abb5c0}
+main{max-width:1050px;margin:25px auto;padding:15px}
+.panel,.order{background:#18232e;border:1px solid #344452;border-radius:13px;padding:20px;margin-bottom:18px}
+h3{color:#e4bd62;margin-top:0}
+input,textarea{width:100%;padding:12px;margin:7px 0 14px;background:#101820;color:white;border:1px solid #536170;border-radius:7px}
+textarea{min-height:85px;resize:vertical}
+button{padding:11px 15px;border:0;border-radius:7px;background:#d6ad50;color:#101820;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
+button:disabled{opacity:.5}
+button.secondary{background:#465564;color:white}
+button.danger{background:#a83c42;color:white}
+small,.muted{color:#aeb9c5}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:180px}
+.status{display:inline-block;padding:5px 10px;border-radius:20px;background:#384b5b;font-size:12px;margin:3px 0}
+.good{color:#82e4a3}
+.bad{color:#ff9a9a}
+.order h4{margin:8px 0;color:#fff}
+.order p{overflow-wrap:anywhere}
+#orders{margin-top:15px}
+#message{white-space:pre-wrap;margin:12px 0}
+a{color:#e4bd62}
+@media(max-width:600px){main{padding:10px}.panel,.order{padding:15px}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>RY NEWS — MANAJEMEN IKLAN</h2>
+<p>Panel pengelolaan pesanan dan pembayaran iklan</p>
+</header>
+
+<main>
+<div class="panel">
+<h3>Akses Administrator</h3>
+<p id="authStatus" class="muted">Memeriksa akun...</p>
+<button id="loginButton" style="display:none">Login Admin</button>
+<button id="logoutButton" class="secondary" style="display:none">Keluar</button>
+<div id="message"></div>
+</div>
+
+<div id="adminArea" style="display:none">
+<div class="panel">
+<h3>Ringkasan Pesanan</h3>
+<div class="row">
+<div><strong id="totalOrders">0</strong><br><small>Total pesanan</small></div>
+<div><strong id="unpaidOrders">0</strong><br><small>Belum lunas</small></div>
+<div><strong id="paidOrders">0</strong><br><small>Sudah lunas</small></div>
+</div>
+<button id="refreshButton">Muat Ulang Pesanan</button>
+</div>
+
+<h3>Daftar Pesanan Iklan</h3>
+<div id="orders">Memuat pesanan...</div>
+</div>
+</main>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+ getFirestore,collection,getDocs,doc,updateDoc,
+ serverTimestamp,query,orderBy
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain:"project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId:"project-64e53280-0320-4925-817",
+ storageBucket:"project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId:"96614795621",
+ appId:"1:96614795621:web:566d7d4af13b6ca375798c"
+};
+
+const ADMIN_UID="Rbkr4qSTleR5NrSkV6QRSYKkWu13";
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const $=id=>document.getElementById(id);
+
+function showMessage(text,type=""){
+ $("message").className=type;
+ $("message").textContent=text;
+}
+
+function rupiah(value){
+ return new Intl.NumberFormat("id-ID",{
+  style:"currency",currency:"IDR",maximumFractionDigits:0
+ }).format(Number(value)||0);
+}
+
+function addText(parent,tag,text,className=""){
+ const el=document.createElement(tag);
+ el.textContent=text??"-";
+ if(className)el.className=className;
+ parent.appendChild(el);
+ return el;
+}
+
+function addField(parent,labelText,value,type="text"){
+ const label=addText(parent,"label",labelText);
+ const input=document.createElement("input");
+ input.type=type;
+ input.value=value??"";
+ label.appendChild(input);
+ return input;
+}
+
+function addTextarea(parent,labelText,value){
+ const label=addText(parent,"label",labelText);
+ const area=document.createElement("textarea");
+ area.value=value??"";
+ label.appendChild(area);
+ return area;
+}
+
+function addButton(parent,text,callback,className=""){
+ const button=document.createElement("button");
+ button.textContent=text;
+ if(className)button.className=className;
+ button.addEventListener("click",callback);
+ parent.appendChild(button);
+ return button;
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  $("authStatus").textContent="Belum login. Silakan masuk sebagai administrator.";
+  $("loginButton").style.display="inline-block";
+  $("logoutButton").style.display="none";
+  $("adminArea").style.display="none";
+  return;
+ }
+
+ if(user.uid!==ADMIN_UID){
+  $("authStatus").textContent="Akun ini tidak memiliki izin administrator.";
+  $("adminArea").style.display="none";
+  $("loginButton").style.display="none";
+  $("logoutButton").style.display="inline-block";
+  return;
+ }
+
+ $("authStatus").textContent="Administrator terverifikasi.";
+ $("loginButton").style.display="none";
+ $("logoutButton").style.display="inline-block";
+ $("adminArea").style.display="block";
+ await loadOrders();
+});
+
+$("loginButton").addEventListener("click",async()=>{
+ const email=prompt("Masukkan email admin:");
+ if(!email)return;
+ const password=prompt("Masukkan password admin:");
+ if(!password)return;
+
+ try{
+  await signInWithEmailAndPassword(auth,email.trim(),password);
+ }catch(error){
+  showMessage("Login gagal: "+error.message,"bad");
+ }
+});
+
+$("logoutButton").addEventListener("click",async()=>{
+ await signOut(auth);
+});
+
+$("refreshButton").addEventListener("click",loadOrders);
+
+async function loadOrders(){
+ $("orders").textContent="Memuat pesanan...";
+ try{
+  const q=query(collection(db,"ad_orders"),orderBy("createdAt","desc"));
+  const snapshot=await getDocs(q);
+  const container=$("orders");
+  container.replaceChildren();
+
+  let unpaid=0,paid=0;
+  snapshot.forEach(item=>{
+   if(item.data().paymentStatus==="paid")paid++;
+   else unpaid++;
+  });
+
+  $("totalOrders").textContent=snapshot.size;
+  $("unpaidOrders").textContent=unpaid;
+  $("paidOrders").textContent=paid;
+
+  if(snapshot.empty){
+   addText(container,"p","Belum ada pesanan iklan.");
+   return;
+  }
+
+  snapshot.forEach(item=>renderOrder(container,item.id,item.data()));
+ }catch(error){
+  $("orders").textContent="Gagal mengambil pesanan: "+error.message;
+ }
+}
+
+function renderOrder(container,id,data){
+ const card=document.createElement("section");
+ card.className="order";
+
+ addText(card,"span","ID: "+id,"status");
+ addText(card,"h4",data.campaignTitle);
+ addText(card,"p","Pemasang: "+data.advertiserName);
+ addText(card,"p","Usaha: "+data.businessName);
+ addText(card,"p","Email: "+data.email);
+ addText(card,"p","WhatsApp: "+data.whatsapp);
+ addText(card,"p","Posisi: "+data.placement);
+ addText(card,"p","Durasi: "+data.durationDays+" hari");
+ addText(card,"p","Status pesanan: "+data.status,"status");
+ addText(card,"p","Status pembayaran: "+data.paymentStatus,"status");
+
+ const image=document.createElement("a");
+ image.href=data.imageUrl||"#";
+ image.target="_blank";
+ image.rel="noopener noreferrer";
+ image.textContent="Lihat gambar iklan";
+ card.appendChild(image);
+
+ card.appendChild(document.createElement("hr"));
+
+ const price=addField(card,"Harga pemasangan (Rupiah)",data.price||"","number");
+ price.min="1";
+
+ const paymentInfo=addTextarea(
+  card,
+  "Informasi rekening dan instruksi pembayaran",
+  data.paymentInfo||""
+ );
+
+ addButton(card,"Simpan harga dan instruksi",async button=>{
+  const amount=Number(price.value);
+  if(!Number.isSafeInteger(amount)||amount<=0){
+   alert("Masukkan harga dalam Rupiah yang benar.");
+   return;
+  }
+  if(!paymentInfo.value.trim()){
+   alert("Masukkan informasi rekening dan instruksi pembayaran.");
+   return;
+  }
+
+  button.disabled=true;
+  try{
+   await updateDoc(doc(db,"ad_orders",id),{
+    price:amount,
+    paymentInfo:paymentInfo.value.trim(),
+    status:"awaiting_payment"
+   });
+   alert("Harga dan instruksi pembayaran berhasil disimpan.");
+   await loadOrders();
+  }catch(error){
+   alert("Gagal menyimpan: "+error.message);
+   button.disabled=false;
+  }
+ });
+
+ if(data.paymentStatus!=="paid"){
+  addButton(card,"Konfirmasi Pembayaran Lunas",async button=>{
+   if(!data.price||!data.paymentInfo){
+    alert("Simpan harga dan instruksi pembayaran terlebih dahulu.");
+    return;
+   }
+   if(!confirm("Pastikan uang benar-benar sudah masuk ke rekening. Konfirmasi pembayaran ini?"))return;
+
+   button.disabled=true;
+   try{
+    await updateDoc(doc(db,"ad_orders",id),{
+     paymentStatus:"paid",
+     status:"approved",
+     paidAt:serverTimestamp()
+    });
+    alert("Pembayaran ditandai lunas. Pesanan disetujui.");
+    await loadOrders();
+   }catch(error){
+    alert("Gagal memperbarui pesanan: "+error.message);
+    button.disabled=false;
+   }
+  });
+ }else{
+  addText(card,"p","Pembayaran sudah dikonfirmasi.","good");
+ }
+
+ if(data.status!=="rejected" && data.paymentStatus!=="paid"){
+  addButton(card,"Tolak Pesanan",async button=>{
+   if(!confirm("Yakin ingin menolak pesanan ini?"))return;
+   button.disabled=true;
+   try{
+    await updateDoc(doc(db,"ad_orders",id),{
+     status:"rejected"
+    });
+    await loadOrders();
+   }catch(error){
+    alert("Gagal menolak pesanan: "+error.message);
+    button.disabled=false;
+   }
+  },"danger");
+ }
+
+ container.appendChild(card);
+}
+</script>
+</body>
+</html>
