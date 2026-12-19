@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Daftar penulis dan artikel Roman Yosi News.">
+<meta name="author" content="Roman Yosi News">
+<meta name="robots" content="index, follow">
+
+<title>Penulis - Roman Yosi News</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f4f4f4;
+ color:#222;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#101010;
+ color:white;
+ padding:24px 6%;
+ border-bottom:3px solid #c9a227;
+}
+.logo{
+ font-size:27px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+.logo span{color:#d4af37}
+header p{color:#bbb;margin-bottom:0}
+nav{
+ background:#191919;
+ padding:13px 6%;
+ display:flex;
+ flex-wrap:wrap;
+ gap:22px;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+}
+nav a:hover{color:#d4af37}
+.container{
+ max-width:1150px;
+ margin:30px auto;
+ padding:0 18px;
+}
+.heading{
+ border-left:5px solid #c9a227;
+ padding-left:14px;
+ margin-bottom:25px;
+}
+.heading h1{margin:0 0 8px;font-size:28px}
+.heading p{color:#666;margin:0}
+.author-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.author-card{
+ background:white;
+ border:1px solid #e5e5e5;
+ border-radius:8px;
+ padding:22px;
+ box-shadow:0 3px 12px #00000008;
+}
+.avatar{
+ width:58px;
+ height:58px;
+ border-radius:50%;
+ background:#171717;
+ color:#d4af37;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:24px;
+ font-weight:bold;
+ margin-bottom:14px;
+}
+.author-card h2{font-size:19px;margin:0 0 8px}
+.author-card p{color:#777;font-size:14px}
+.author-card a{
+ display:inline-block;
+ margin-top:8px;
+ color:#9b7612;
+ text-decoration:none;
+ font-weight:bold;
+}
+.article-list{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:18px;
+ margin-top:20px;
+}
+.article{
+ background:white;
+ border-radius:8px;
+ overflow:hidden;
+ border:1px solid #e5e5e5;
+}
+.article img{
+ width:100%;
+ height:175px;
+ object-fit:cover;
+ background:#ddd;
+}
+.article-body{padding:17px}
+.article-body small{color:#a17b16}
+.article-body h3{font-size:18px;line-height:1.4}
+.article-body p{color:#666;font-size:14px;line-height:1.6}
+.article-body a{
+ color:#9b7612;
+ text-decoration:none;
+ font-weight:bold;
+}
+.status{
+ background:white;
+ padding:22px;
+ border-radius:8px;
+ color:#666;
+}
+.back{
+ display:inline-block;
+ margin:0 0 20px;
+ color:#987414;
+ text-decoration:none;
+ font-weight:bold;
+}
+footer{
+ margin-top:55px;
+ background:#101010;
+ color:#aaa;
+ text-align:center;
+ padding:28px 15px;
+ font-size:13px;
+}
+footer strong{color:#d4af37}
+@media(max-width:600px){
+ .logo{font-size:23px}
+ .heading h1{font-size:24px}
+ nav{gap:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ROMAN YOSI <span>NEWS</span></div>
+ <p>Musik • Hiburan • Tokoh • Informasi</p>
+</header>
+
+<nav>
+ <a href="index.html">Beranda</a>
+ <a href="berita.html">Berita</a>
+ <a href="kategori.html">Kategori</a>
+ <a href="pencarian.html">Pencarian</a>
+ <a href="penulis.html">Penulis</a>
+</nav>
+
+<main class="container">
+
+ <section class="heading">
+  <h1 id="pageTitle">Penulis Roman Yosi News</h1>
+  <p id="pageDescription">Kenali penulis dan baca artikel yang mereka terbitkan.</p>
+ </section>
+
+ <a class="back" id="backLink" href="penulis.html" hidden>← Kembali ke daftar penulis</a>
+
+ <div id="content" class="status">Memuat data penulis...</div>
+
+</main>
+
+<footer>
+ <strong>ROMAN YOSI NEWS</strong>
+ <p>Musik • Hiburan • Tokoh • Informasi</p>
+ <p>© <span id="year"></span> Roman Yosi News. Hak cipta dilindungi.</p>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ query,
+ where
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+/* Gunakan konfigurasi Firebase yang sama dengan website Anda. */
+const firebaseConfig = {
+ apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId: "project-64e53280-0320-4925-817",
+ storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId: "96614795621",
+ appId: "1:566d7d4af13b6ca375798c",
+ measurementId: "G-GW0S412H27"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const content = document.getElementById("content");
+const params = new URLSearchParams(location.search);
+const selectedAuthor = params.get("nama");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ })[char]);
+}
+
+function safeImage(url){
+ try{
+  const parsed = new URL(url);
+  return ["https:","http:"].includes(parsed.protocol) ? parsed.href : "";
+ }catch{
+  return "";
+ }
+}
+
+function getDate(value){
+ if(value?.toDate){
+  return value.toDate().toLocaleDateString("id-ID");
+ }
+ if(value instanceof Date){
+  return value.toLocaleDateString("id-ID");
+ }
+ return "";
+}
+
+function getAuthor(article){
+ const author = String(article.author || "").trim();
+ return author || "Redaksi Roman Yosi News";
+}
+
+function articleCard(article){
+ const title = escapeHTML(article.title || "Tanpa judul");
+ const category = escapeHTML(article.category || "Berita");
+ const excerpt = escapeHTML(
+  String(article.content || "").replace(/<[^>]*>/g," ").slice(0,150)
+ );
+ const image = safeImage(article.imageUrl);
+ const date = escapeHTML(getDate(article.createdAt));
+ const id = encodeURIComponent(article.id);
+
+ return `
+ <article class="article">
+  ${image ? `<img src="${escapeHTML(image)}" alt="${title}" loading="lazy">` : ""}
+  <div class="article-body">
+   <small>${category}${date ? " • "+date : ""}</small>
+   <h3>${title}</h3>
+   <p>${excerpt}</p>
+   <a href="detail-berita.html?id=${id}">Baca selengkapnya →</a>
+  </div>
+ </article>`;
+}
+
+async function loadAuthors(){
+ try{
+  const q = query(
+   collection(db,"roman_yosi_news"),
+   where("status","==","published")
+  );
+
+  const snapshot = await getDocs(q);
+  const articles = snapshot.docs.map(doc => ({
+   id:doc.id,
+   ...doc.data()
+  }));
+
+  if(selectedAuthor){
+   showAuthorArticles(articles);
+  }else{
+   showAuthorList(articles);
+  }
+
+ }catch(error){
+  console.error(error);
+  content.innerHTML =
+   '<div class="status">Data penulis belum dapat dimuat. Periksa koneksi Firebase dan aturan Firestore.</div>';
+ }
+}
+
+function showAuthorList(articles){
+ document.getElementById("pageTitle").textContent = "Daftar Penulis";
+ document.getElementById("pageDescription").textContent =
+  "Temukan penulis dan artikel yang diterbitkan di Roman Yosi News.";
+
+ if(!articles.length){
+  content.innerHTML = '<div class="status">Belum ada artikel yang diterbitkan.</div>';
+  return;
+ }
+
+ const authors = {};
+
+ articles.forEach(article=>{
+  const name = getAuthor(article);
+  authors[name] = (authors[name] || 0) + 1;
+ });
+
+ content.innerHTML = `
+  <div class="author-grid">
+   ${Object.entries(authors).sort((a,b)=>a[0].localeCompare(b[0],"id")).map(([name,count])=>`
+    <article class="author-card">
+     <div class="avatar">${escapeHTML(name.charAt(0).toUpperCase())}</div>
+     <h2>${escapeHTML(name)}</h2>
+     <p>${count} artikel diterbitkan</p>
+     <a href="penulis.html?nama=${encodeURIComponent(name)}">Lihat artikel →</a>
+    </article>
+   `).join("")}
+  </div>`;
+}
+
+function showAuthorArticles(articles){
+ const name = selectedAuthor;
+
+ document.getElementById("pageTitle").textContent = "Artikel Penulis";
+ document.getElementById("pageDescription").textContent =
+  "Artikel yang diterbitkan oleh " + name;
+
+ document.getElementById("backLink").hidden = false;
+
+ const filtered = articles.filter(article =>
+  getAuthor(article).toLowerCase() === name.toLowerCase()
+ );
+
+ if(!filtered.length){
+  content.innerHTML = '<div class="status">Belum ada artikel dari penulis ini.</div>';
+  return;
+ }
+
+ filtered.sort((a,b)=>{
+  const dateA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+  const dateB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+  return dateB-dateA;
+ });
+
+ content.innerHTML = `
+  <h2>${escapeHTML(name)}</h2>
+  <p>${filtered.length} artikel diterbitkan</p>
+  <div class="article-list">
+   ${filtered.map(articleCard).join("")}
+  </div>`;
+}
+
+loadAuthors();
+</script>
+
+</body>
+</html>
