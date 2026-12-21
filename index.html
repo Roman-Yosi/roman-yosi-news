@@ -13,10 +13,10 @@
 
 <title>Roman Yosi News | Berita Musik dan Hiburan Indonesia</title>
 
-<meta name="description" content="Roman Yosi News menyajikan berita musik, hiburan, tokoh, karya, budaya, dan informasi Indonesia. Temukan profil Roman Yosi dan informasi terbaru.">
+<meta name="description" content="Roman Yosi News menyajikan berita musik, hiburan, tokoh, karya, budaya, dan informasi Indonesia. Temukan artikel terbaru serta profil Roman Yosi.">
 <meta name="keywords" content="Roman Yosi News, berita musik, berita hiburan, Roman Yosi, berita Indonesia, musik Indonesia">
 <meta name="author" content="Roman Yosi News">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 
 <link rel="canonical" href="https://roman-yosi.github.io/roman-yosi-news/">
 <link rel="manifest" href="/roman-yosi-news/manifest.json">
@@ -25,12 +25,13 @@
 <link rel="apple-touch-icon" href="/roman-yosi-news/icon-192.png">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Roman Yosi News">
-<meta property="og:description" content="Berita musik, hiburan, tokoh, dan informasi Indonesia.">
+<meta property="og:title" content="Roman Yosi News | Berita Musik dan Hiburan">
+<meta property="og:description" content="Berita musik, hiburan, tokoh, karya, budaya, dan informasi Indonesia.">
 <meta property="og:url" content="https://roman-yosi.github.io/roman-yosi-news/">
 <meta property="og:site_name" content="Roman Yosi News">
 <meta property="og:locale" content="id_ID">
 <meta property="og:image" content="https://raw.githubusercontent.com/Roman-Yosi/Poto-roman-yosi/main/final-image%20(4).jpg">
+<meta property="og:image:alt" content="Roman Yosi">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roman Yosi News">
@@ -47,6 +48,7 @@
     "@type": "ImageObject",
     "url": "https://roman-yosi.github.io/roman-yosi-news/icon-512.png"
   },
+  "image": "https://raw.githubusercontent.com/Roman-Yosi/Poto-roman-yosi/main/final-image%20(4).jpg",
   "description": "Portal informasi musik, hiburan, tokoh, karya, budaya, dan informasi Indonesia.",
   "inLanguage": "id-ID",
   "sameAs": [
@@ -61,13 +63,18 @@
 
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:20px;
+}
 
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#f5f6f8;
  color:#20242b;
+ line-height:1.6;
 }
 
 a{transition:.2s}
@@ -78,6 +85,8 @@ input:focus-visible{
  outline:3px solid #d6ad55;
  outline-offset:3px;
 }
+
+button{font-family:inherit}
 
 header{
  background:#101820;
@@ -108,10 +117,6 @@ header{
 nav{
  background:#192630;
  padding:13px 5%;
- display:flex;
- align-items:center;
- gap:19px;
- flex-wrap:wrap;
 }
 
 .nav-inner{
@@ -131,7 +136,10 @@ nav a{
  font-weight:bold;
 }
 
-nav a:hover{color:#e8c36b}
+nav a:hover,
+nav a.profile-nav{
+ color:#e8c36b;
+}
 
 nav a.admin-link{
  color:#e8c36b;
@@ -144,10 +152,6 @@ nav a.admin-link{
 nav a.admin-link:hover{
  background:#d6ad55;
  color:#101820;
-}
-
-nav a.profile-nav{
- color:#e8c36b;
 }
 
 .container{
@@ -167,6 +171,7 @@ nav a.profile-nav{
 
 .hero h1{
  font-size:30px;
+ line-height:1.3;
  margin:0 0 12px;
 }
 
@@ -259,9 +264,7 @@ nav a.profile-nav{
  background:#eee;
 }
 
-.profile-content{
- min-width:0;
-}
+.profile-content{min-width:0}
 
 .profile-label{
  color:#a77b22;
@@ -300,6 +303,8 @@ nav a.profile-nav{
  color:#fff;
 }
 
+/* PENCARIAN */
+
 .search{
  display:flex;
  gap:8px;
@@ -332,7 +337,10 @@ nav a.profile-nav{
  padding-left:12px;
  margin:30px 0 18px;
  font-size:23px;
+ line-height:1.4;
 }
+
+/* KATEGORI */
 
 .categories{
  display:flex;
@@ -356,6 +364,8 @@ nav a.profile-nav{
  color:white;
  border-color:#101820;
 }
+
+/* DAFTAR ARTIKEL */
 
 .grid{
  display:grid;
@@ -440,6 +450,8 @@ nav a.profile-nav{
 
 .retry-button:hover{background:#304554}
 
+/* DETAIL ARTIKEL */
+
 #articleDetail{
  display:none;
  background:white;
@@ -456,6 +468,11 @@ nav a.profile-nav{
  border-radius:8px;
  margin:15px 0;
  background:#f5f5f5;
+}
+
+#detailArticle h1{
+ line-height:1.4;
+ overflow-wrap:anywhere;
 }
 
 #detailContent{
@@ -479,6 +496,8 @@ nav a.profile-nav{
  color:#999;
  margin-bottom:10px;
 }
+
+/* INFORMASI WEBSITE */
 
 .info-section{
  line-height:1.8;
@@ -524,6 +543,8 @@ nav a.profile-nav{
  border-color:#d6ad55;
  background:#fffaf0;
 }
+
+/* MEDIA SOSIAL */
 
 .social-section{
  background:#101820;
@@ -601,6 +622,8 @@ nav a.profile-nav{
  overflow-wrap:anywhere;
 }
 
+/* FOOTER */
+
 footer{
  background:#101820;
  color:#ddd;
@@ -640,6 +663,8 @@ footer a{
  font-size:13px;
 }
 
+/* RESPONSIVE */
+
 @media(max-width:850px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -651,7 +676,6 @@ footer a{
  .social-grid{grid-template-columns:1fr}
  .article img{height:210px}
  .logo{font-size:24px}
- nav{gap:14px}
  .nav-inner{gap:14px}
  nav a{font-size:12px}
  .hero{padding:27px 20px}
@@ -671,8 +695,14 @@ footer a{
   height:115px;
  }
 
- .profile-content h2{
-  font-size:21px;
+ .profile-content h2{font-size:21px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
  }
 }
 </style>
@@ -735,8 +765,6 @@ footer a{
  </div>
 </section>
 
-<!-- PROFIL ROMAN YOSI -->
-
 <section class="profile-card" aria-label="Profil Roman Yosi">
  <img
   class="profile-photo"
@@ -764,36 +792,36 @@ footer a{
  </div>
 </section>
 
-<div class="search" role="search">
+<form class="search" id="searchForm" role="search">
  <input
   type="search"
   id="searchInput"
   placeholder="Cari berita atau artikel..."
   aria-label="Cari berita"
  >
- <button id="searchButton" type="button">Cari</button>
-</div>
+ <button id="searchButton" type="submit">Cari</button>
+</form>
 
 <h2 class="section-title" id="berita">Jelajahi Berita</h2>
 
-<div class="categories" id="categories">
- <button class="active" data-category="Semua" type="button">Semua</button>
- <button data-category="Musik" type="button">Musik</button>
- <button data-category="Hiburan" type="button">Hiburan</button>
- <button data-category="Tokoh" type="button">Tokoh</button>
- <button data-category="Roman Yosi" type="button">Roman Yosi</button>
- <button data-category="Umum" type="button">Umum</button>
+<div class="categories" id="categories" aria-label="Filter kategori">
+ <button class="active" data-category="Semua" type="button" aria-pressed="true">Semua</button>
+ <button data-category="Musik" type="button" aria-pressed="false">Musik</button>
+ <button data-category="Hiburan" type="button" aria-pressed="false">Hiburan</button>
+ <button data-category="Tokoh" type="button" aria-pressed="false">Tokoh</button>
+ <button data-category="Roman Yosi" type="button" aria-pressed="false">Roman Yosi</button>
+ <button data-category="Umum" type="button" aria-pressed="false">Umum</button>
 </div>
 
-<div id="articleGrid" class="grid">
+<div id="articleGrid" class="grid" aria-live="polite">
  <div class="loading">Sedang memuat berita...</div>
 </div>
 
-<div class="empty" id="emptyMessage">
+<div class="empty" id="emptyMessage" role="status">
  Belum ada berita yang diterbitkan atau artikel tidak ditemukan.
 </div>
 
-<section id="articleDetail" aria-live="polite">
+<section id="articleDetail" aria-live="polite" aria-label="Detail artikel">
  <button id="closeDetail" type="button">
   ← Kembali ke daftar berita
  </button>
@@ -898,16 +926,14 @@ footer a{
 
 </main>
 
-<!-- MEDIA SOSIAL RESMI ROMAN YOSI -->
-
-<section class="social-section">
+<section class="social-section" aria-label="Media sosial Roman Yosi">
  <div class="social-container">
 
   <h2>Ikuti Roman Yosi</h2>
 
   <p>
    Temukan karya musik, video, aktivitas, dan informasi terbaru
-   melalui seluruh akun media sosial Roman Yosi.
+   melalui akun media sosial Roman Yosi.
   </p>
 
   <div class="social-grid">
@@ -984,7 +1010,8 @@ footer a{
   <p>Berita Musik, Hiburan, Tokoh, dan Informasi Indonesia.</p>
 
   <div class="footer-links">
-   <a href="index.html">Beranda</a>
+   <a href="./">Beranda</a>
+   <a href="berita.html">Berita</a>
    <a href="tentang-kami.html">Tentang Kami</a>
    <a href="kontak.html">Kontak</a>
    <a href="verifikasi-roman-yosi.html">Profil Roman Yosi</a>
@@ -1035,6 +1062,7 @@ const emptyMessage = document.getElementById("emptyMessage");
 const searchInput = document.getElementById("searchInput");
 const detailSection = document.getElementById("articleDetail");
 const detailArticle = document.getElementById("detailArticle");
+const categoriesContainer = document.getElementById("categories");
 
 document.getElementById("year").textContent =
  new Date().getFullYear();
@@ -1050,7 +1078,10 @@ if ("serviceWorker" in navigator) {
    );
 
    console.log("Service Worker aktif:", registration.scope);
-   registration.update();
+
+   registration.update().catch(error => {
+    console.warn("Pemeriksaan pembaruan gagal:", error);
+   });
 
   } catch(error) {
    console.error("Service Worker gagal:", error);
@@ -1089,9 +1120,7 @@ function updateInstallButton() {
  }
 }
 
-if (isAppInstalled()) {
- updateInstallButton();
-}
+updateInstallButton();
 
 window.addEventListener("beforeinstallprompt", event => {
  event.preventDefault();
@@ -1103,13 +1132,14 @@ installButton.addEventListener("click", async () => {
  if (!deferredInstallPrompt) {
   installGuide.style.display = "block";
   installGuideText.textContent =
-   "Chrome belum menyediakan pemasangan otomatis. " +
-   "Periksa apakah manifest, ikon aplikasi, dan Service Worker sudah benar.";
+   "Browser belum menyediakan pemasangan otomatis. " +
+   "Periksa manifest, ikon aplikasi, Service Worker, dan dukungan browser.";
   return;
  }
 
  const promptEvent = deferredInstallPrompt;
  deferredInstallPrompt = null;
+ installButton.disabled = true;
 
  try {
   await promptEvent.prompt();
@@ -1118,12 +1148,13 @@ installButton.addEventListener("click", async () => {
   if (result.outcome === "accepted") {
    installButton.textContent = "Aplikasi sedang dipasang";
   } else {
-   installButton.style.display = "none";
+   installButton.textContent = "Pasang Aplikasi";
   }
 
  } catch(error) {
   console.error("Kesalahan pemasangan:", error);
  } finally {
+  installButton.disabled = false;
   updateInstallButton();
  }
 });
@@ -1141,7 +1172,7 @@ helpInstallButton.addEventListener("click", () => {
  if (/android/i.test(navigator.userAgent)) {
   installGuideText.textContent =
    "Buka menu titik tiga Chrome (⋮). Jika tersedia, pilih Instal aplikasi " +
-   "atau Tambahkan ke layar utama. Pilihan bergantung pada dukungan browser.";
+   "atau Tambahkan ke layar utama.";
  } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
   installGuideText.textContent =
    "Buka menu Bagikan pada Safari, lalu pilih Tambahkan ke Layar Utama.";
@@ -1173,6 +1204,7 @@ updateConnectionStatus();
 
 let allArticles = [];
 let selectedCategory = "Semua";
+let isLoading = false;
 
 /* AMANKAN TEKS HTML */
 
@@ -1186,16 +1218,20 @@ function escapeHTML(value = "") {
  })[char]);
 }
 
-/* VALIDASI GAMBAR */
+/* VALIDASI GAMBAR HTTPS */
 
 function safeImageURL(value) {
+ if (typeof value !== "string" || !value.trim()) return "";
+
  try {
-  const url = new URL(value);
+  const url = new URL(value.trim());
 
   if (url.protocol === "https:") {
    return url.href;
   }
- } catch(error) {}
+ } catch(error) {
+  return "";
+ }
 
  return "";
 }
@@ -1207,18 +1243,29 @@ function getDateValue(value) {
 
  let date;
 
- if (typeof value.toDate === "function") {
-  date = value.toDate();
- } else if (
-  typeof value === "object" &&
-  typeof value.seconds === "number"
- ) {
-  date = new Date(value.seconds * 1000);
- } else {
-  date = new Date(value);
+ try {
+  if (typeof value.toDate === "function") {
+   date = value.toDate();
+  } else if (
+   typeof value === "object" &&
+   typeof value.seconds === "number"
+  ) {
+   date = new Date(value.seconds * 1000);
+  } else if (
+   typeof value === "object" &&
+   typeof value._seconds === "number"
+  ) {
+   date = new Date(value._seconds * 1000);
+  } else {
+   date = new Date(value);
+  }
+ } catch(error) {
+  return null;
  }
 
- return Number.isNaN(date.getTime()) ? null : date;
+ return date instanceof Date && !Number.isNaN(date.getTime())
+  ? date
+  : null;
 }
 
 /* FORMAT TANGGAL */
@@ -1228,11 +1275,11 @@ function formatDate(value) {
 
  if (!date) return "";
 
- return date.toLocaleDateString("id-ID", {
+ return new Intl.DateTimeFormat("id-ID", {
   day:"numeric",
   month:"long",
   year:"numeric"
- });
+ }).format(date);
 }
 
 function getSortDate(value) {
@@ -1250,7 +1297,7 @@ function makeExcerpt(value, limit = 150) {
   : text;
 }
 
-/* TAMPILKAN ARTIKEL */
+/* FILTER DAN TAMPILKAN ARTIKEL */
 
 function renderArticles() {
  const keyword = searchInput.value.trim().toLowerCase();
@@ -1260,7 +1307,7 @@ function renderArticles() {
 
   const categoryMatch =
    selectedCategory === "Semua" ||
-   category.toLowerCase() === selectedCategory.toLowerCase();
+   String(category).toLowerCase() === selectedCategory.toLowerCase();
 
   const searchText = [
    article.title || "",
@@ -1313,12 +1360,6 @@ function renderArticles() {
    </article>
   `;
  }).join("");
-
- grid.querySelectorAll("[data-open]").forEach(button => {
-  button.addEventListener("click", () => {
-   openArticle(button.dataset.open);
-  });
- });
 }
 
 /* DETAIL ARTIKEL */
@@ -1350,10 +1391,22 @@ function openArticle(id) {
  detailSection.style.display = "block";
 
  detailSection.scrollIntoView({
-  behavior:"smooth",
+  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches
+   ? "auto"
+   : "smooth",
   block:"start"
  });
 }
+
+/* KLIK BACA SELENGKAPNYA */
+
+grid.addEventListener("click", event => {
+ const button = event.target.closest("[data-open]");
+
+ if (!button) return;
+
+ openArticle(button.dataset.open);
+});
 
 /* TOMBOL KEMBALI */
 
@@ -1368,39 +1421,39 @@ document.getElementById("closeDetail").addEventListener("click", () => {
 
 /* FILTER KATEGORI */
 
-document.getElementById("categories").addEventListener("click", event => {
+categoriesContainer.addEventListener("click", event => {
  const button = event.target.closest("button[data-category]");
 
  if (!button) return;
 
  selectedCategory = button.dataset.category;
 
- document.querySelectorAll(".categories button").forEach(item => {
-  item.classList.remove("active");
+ categoriesContainer.querySelectorAll("button[data-category]").forEach(item => {
+  const active = item === button;
+
+  item.classList.toggle("active", active);
+  item.setAttribute("aria-pressed", String(active));
  });
 
- button.classList.add("active");
  renderArticles();
 });
 
 /* PENCARIAN */
 
-document.getElementById("searchButton").addEventListener(
- "click",
- renderArticles
-);
+document.getElementById("searchForm").addEventListener("submit", event => {
+ event.preventDefault();
+ renderArticles();
+});
 
 searchInput.addEventListener("input", renderArticles);
-
-searchInput.addEventListener("keydown", event => {
- if (event.key === "Enter") {
-  renderArticles();
- }
-});
 
 /* AMBIL ARTIKEL FIRESTORE */
 
 async function loadArticles() {
+ if (isLoading) return;
+
+ isLoading = true;
+
  grid.innerHTML = '<div class="loading">Sedang memuat berita...</div>';
  emptyMessage.style.display = "none";
 
@@ -1428,9 +1481,8 @@ async function loadArticles() {
 
   grid.innerHTML = `
    <div class="loading">
-    Berita belum dapat dimuat.
-    Periksa koneksi internet dan aturan Firestore.
-    <br>
+    <strong>Berita belum dapat dimuat.</strong>
+    <p>Periksa koneksi internet, konfigurasi Firebase, dan aturan Firestore.</p>
     <button id="retryLoad" class="retry-button" type="button">
      Coba Muat Kembali
     </button>
@@ -1443,8 +1495,13 @@ async function loadArticles() {
    "click",
    loadArticles
   );
+
+ } finally {
+  isLoading = false;
  }
 }
+
+/* MULAI */
 
 loadArticles();
 
