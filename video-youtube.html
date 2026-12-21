@@ -4,121 +4,381 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101820">
-<meta name="description" content="Galeri video YouTube resmi Roman Yosi di Roman Yosi News.">
-<title>Video YouTube | Roman Yosi News</title>
+<meta name="color-scheme" content="dark">
+
+<title>Video YouTube Roman Yosi | Roman Yosi News</title>
+
+<meta name="description" content="Saksikan video musik, vlog, dan karya terbaru Roman Yosi melalui galeri YouTube resmi Roman Yosi News.">
+
+<meta name="keywords" content="Roman Yosi, YouTube Roman Yosi, video Roman Yosi, musik Roman Yosi, vlog Roman Yosi">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Video YouTube Roman Yosi">
+<meta property="og:description" content="Galeri video musik, vlog, dan karya terbaru Roman Yosi.">
+<meta property="og:url" content="https://roman-yosi.github.io/roman-yosi-news/video.html">
+
+<link rel="canonical" href="https://roman-yosi.github.io/roman-yosi-news/video.html">
 
 <style>
 :root {
   --bg:#101820;
   --panel:#192630;
+  --panel2:#202f3a;
   --gold:#d6b45c;
-  --text:#fff;
+  --gold-light:#f0d98d;
+  --text:#ffffff;
   --muted:#b9c1c7;
+  --border:#66552b;
+  --danger:#ff8585;
 }
-*{box-sizing:border-box}
-body{
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
 }
-header{
-  padding:18px;
-  background:#0b1218;
-  border-bottom:1px solid #66552b;
+
+a {
+  color:inherit;
 }
-.container{
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(11,18,24,.97);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+
+.container {
   width:min(1100px,94%);
   margin:auto;
 }
-.brand{
-  color:#f0d98d;
+
+.nav {
+  min-height:65px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.brand {
+  color:var(--gold-light);
   font-weight:bold;
   text-decoration:none;
+  letter-spacing:1px;
 }
-.hero{
+
+.nav-link {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+}
+
+.nav-link:hover {
+  color:var(--gold);
+}
+
+.hero {
   text-align:center;
-  padding:45px 15px;
+  padding:65px 15px 50px;
+  background:
+    radial-gradient(ellipse at top,rgba(214,180,92,.14),transparent 65%);
 }
-.hero h1{
-  font-size:36px;
+
+.hero h1 {
+  font-size:clamp(30px,5vw,44px);
+  line-height:1.2;
   margin:10px 0;
 }
-.gold{color:var(--gold)}
-.hero p{color:var(--muted)}
-.btn{
-  display:inline-block;
+
+.gold {
+  color:var(--gold);
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:600px;
+  margin:12px auto 22px;
+}
+
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
   background:var(--gold);
   color:#111;
-  padding:11px 17px;
+  padding:11px 18px;
   border-radius:7px;
   text-decoration:none;
   font-weight:bold;
-  border:0;
+  border:1px solid var(--gold);
   cursor:pointer;
+  transition:.2s;
 }
-h2{margin-top:25px}
-#status{color:var(--muted);font-size:14px;margin:15px 0}
-.featured{
+
+.btn:hover {
+  background:var(--gold-light);
+  transform:translateY(-2px);
+}
+
+.btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.btn-outline {
+  background:transparent;
+  color:var(--gold);
+}
+
+.btn-outline:hover {
+  color:#111;
+}
+
+main {
+  padding-bottom:30px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0 18px;
+}
+
+.section-heading h2 {
+  margin:0;
+  font-size:23px;
+}
+
+#status {
+  color:var(--muted);
+  background:var(--panel);
+  padding:13px 15px;
+  border-radius:8px;
+  font-size:14px;
+  margin:15px 0;
+}
+
+#status.error {
+  color:var(--danger);
+}
+
+.featured {
   display:none;
   background:var(--panel);
   padding:15px;
-  border-radius:12px;
-  margin:20px 0;
+  border:1px solid rgba(214,180,92,.3);
+  border-radius:13px;
+  margin:20px 0 30px;
 }
-.player{
+
+.player {
+  width:100%;
   aspect-ratio:16/9;
+  background:#000;
+  border-radius:9px;
+  overflow:hidden;
 }
-.player iframe{
+
+.player iframe {
   width:100%;
   height:100%;
   border:0;
 }
-.grid{
+
+.featured h3 {
+  margin:15px 0 4px;
+}
+
+.featured-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.date {
+  color:var(--muted);
+  font-size:12px;
+  margin:5px 0;
+}
+
+.grid {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:18px;
 }
-.card{
+
+.card {
   background:var(--panel);
-  border-radius:10px;
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:11px;
   overflow:hidden;
+  transition:.2s;
+  min-width:0;
 }
-.card img{
-  width:100%;
+
+.card:hover {
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+
+.thumbnail {
   display:block;
+  width:100%;
   aspect-ratio:16/9;
   object-fit:cover;
+  background:#26333c;
 }
-.card-content{padding:12px}
-.card h3{font-size:15px}
-.date{color:var(--muted);font-size:12px}
-.card button{
-  margin-top:10px;
-  background:transparent;
-  color:var(--gold);
-  border:1px solid var(--gold);
-  padding:8px 12px;
+
+.card-content {
+  padding:13px;
+}
+
+.card h3 {
+  font-size:15px;
+  line-height:1.5;
+  margin:0 0 8px;
+  overflow-wrap:anywhere;
+}
+
+.card-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+
+.card button,
+.card a {
+  font-size:12px;
+  padding:8px 11px;
   border-radius:6px;
+  text-decoration:none;
   cursor:pointer;
 }
-#more{
+
+.play-button {
+  background:var(--gold);
+  color:#111;
+  border:1px solid var(--gold);
+  font-weight:bold;
+}
+
+.youtube-button {
+  color:var(--gold);
+  border:1px solid var(--gold);
+  background:transparent;
+}
+
+.empty {
   display:none;
-  margin:25px auto;
-}
-footer{
   text-align:center;
-  padding:25px;
+  padding:35px 15px;
+  background:var(--panel);
+  border-radius:10px;
   color:var(--muted);
-  border-top:1px solid #66552b;
-  margin-top:40px;
 }
-@media(max-width:750px){
-  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .hero h1{font-size:29px}
+
+.load-wrap {
+  text-align:center;
+  margin:30px 0;
 }
-@media(max-width:420px){
-  .grid{grid-template-columns:1fr}
+
+#more {
+  display:none;
+}
+
+footer {
+  text-align:center;
+  padding:28px 15px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  margin-top:35px;
+  font-size:13px;
+}
+
+footer a {
+  color:var(--gold);
+  text-decoration:none;
+}
+
+@media(max-width:750px) {
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .hero {
+    padding:45px 15px;
+  }
+}
+
+@media(max-width:480px) {
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .card {
+    display:grid;
+    grid-template-columns:42% 1fr;
+  }
+
+  .thumbnail {
+    height:100%;
+    min-height:115px;
+    aspect-ratio:auto;
+  }
+
+  .card-content {
+    padding:10px;
+  }
+
+  .card h3 {
+    font-size:13px;
+  }
+
+  .card-actions {
+    gap:5px;
+  }
+
+  .card button,
+  .card a {
+    padding:7px 8px;
+    font-size:11px;
+  }
+
+  .section-heading h2 {
+    font-size:20px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  * {
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -126,217 +386,533 @@ footer{
 <body>
 
 <header>
-  <div class="container">
+  <div class="container nav">
     <a class="brand" href="index.html">ROMAN YOSI NEWS</a>
+    <a class="nav-link" href="index.html">Kembali ke Beranda</a>
   </div>
 </header>
 
 <section class="hero">
   <div class="container">
     <h1>Video <span class="gold">YouTube</span></h1>
-    <p>Video musik, vlog, dan karya terbaru Roman Yosi.</p>
-    <a class="btn" href="https://www.youtube.com/@romanyosi"
-       target="_blank" rel="noopener">Kunjungi Channel</a>
+
+    <p>
+      Saksikan video musik, vlog, perjalanan,
+      dan berbagai karya terbaru Roman Yosi.
+    </p>
+
+    <a class="btn"
+       href="https://www.youtube.com/@romanyosi"
+       target="_blank"
+       rel="noopener noreferrer">
+       ▶ Kunjungi Channel
+    </a>
   </div>
 </section>
 
 <main class="container">
-  <h2>Video Terbaru Roman Yosi</h2>
-  <div id="status">Menghubungkan ke YouTube...</div>
+
+  <div class="section-heading">
+    <h2>Video Terbaru Roman Yosi</h2>
+  </div>
+
+  <div id="status" role="status" aria-live="polite">
+    Menghubungkan ke YouTube...
+  </div>
 
   <section class="featured" id="featured">
     <div class="player" id="player"></div>
+
     <h3 id="videoTitle"></h3>
     <p id="videoDate" class="date"></p>
+
+    <div class="featured-actions">
+      <a id="originalVideo"
+         class="btn"
+         href="#"
+         target="_blank"
+         rel="noopener noreferrer">
+         Buka di YouTube
+      </a>
+
+      <button class="btn btn-outline"
+              type="button"
+              id="closePlayer">
+        Tutup Pemutar
+      </button>
+    </div>
   </section>
 
   <div class="grid" id="videoGrid"></div>
 
-  <button class="btn" id="more">Muat Video Lainnya</button>
+  <div class="empty" id="empty">
+    Belum ada video yang dapat ditampilkan.
+  </div>
+
+  <div class="load-wrap">
+    <button class="btn"
+            id="more"
+            type="button">
+      Muat Video Lainnya
+    </button>
+  </div>
 
 </main>
 
 <footer>
-  Roman Yosi News © <span id="year"></span>
+  <p>
+    Roman Yosi News © <span id="year"></span>
+  </p>
+
+  <p>
+    Musik, hiburan, dan informasi Roman Yosi.
+  </p>
+
+  <a href="index.html">Beranda</a>
+  ·
+  <a href="https://www.youtube.com/@romanyosi"
+     target="_blank"
+     rel="noopener noreferrer">
+    YouTube
+  </a>
 </footer>
 
 <script>
-/* GANTI DENGAN API KEY YOUTUBE DATA API V3 */
+"use strict";
+
+/* =====================================
+   KONFIGURASI YOUTUBE
+===================================== */
+
 const API_KEY = "MASUKKAN_API_KEY_ANDA";
 const CHANNEL_HANDLE = "@romanyosi";
+
+const MAX_RESULTS = 9;
+
+/* =====================================
+   ELEMEN HALAMAN
+===================================== */
 
 const grid = document.getElementById("videoGrid");
 const statusBox = document.getElementById("status");
 const moreButton = document.getElementById("more");
+const featured = document.getElementById("featured");
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* =====================================
+   VARIABEL
+===================================== */
 
 let playlistId = "";
 let nextPageToken = "";
 let loading = false;
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+const displayedVideos = new Set();
 
-async function youtubeAPI(endpoint, params={}) {
+/* =====================================
+   STATUS
+===================================== */
+
+function setStatus(message,type="normal") {
+  statusBox.textContent = message;
+  statusBox.className = type === "error" ? "error" : "";
+}
+
+/* =====================================
+   YOUTUBE API
+===================================== */
+
+async function youtubeAPI(endpoint,params={}) {
+
   const url = new URL(
     "https://www.googleapis.com/youtube/v3/" + endpoint
   );
 
-  Object.entries({
+  const query = {
     ...params,
-    key: API_KEY
-  }).forEach(([key,value]) => {
-    if(value) url.searchParams.set(key,value);
+    key:API_KEY
+  };
+
+  Object.entries(query).forEach(([key,value]) => {
+    if(value !== undefined && value !== null && value !== "") {
+      url.searchParams.set(key,value);
+    }
   });
 
-  const response = await fetch(url);
-  const data = await response.json();
+  const response = await fetch(url.toString());
 
-  if(!response.ok){
-    throw new Error(data.error?.message || "API gagal");
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Respons YouTube tidak dapat dibaca.");
+  }
+
+  if(!response.ok) {
+    const reason = data.error?.errors?.[0]?.reason;
+
+    if(reason === "quotaExceeded") {
+      throw new Error(
+        "Kuota YouTube API hari ini telah habis. Silakan coba kembali nanti."
+      );
+    }
+
+    if(reason === "keyInvalid") {
+      throw new Error(
+        "API Key tidak valid. Periksa kembali API Key Anda."
+      );
+    }
+
+    if(reason === "accessNotConfigured") {
+      throw new Error(
+        "YouTube Data API v3 belum diaktifkan di Google Cloud."
+      );
+    }
+
+    throw new Error(
+      data.error?.message || "Gagal menghubungi YouTube."
+    );
   }
 
   return data;
 }
 
-function formatDate(date){
-  return new Date(date).toLocaleDateString("id-ID",{
+/* =====================================
+   FORMAT TANGGAL
+===================================== */
+
+function formatDate(date) {
+
+  const parsed = new Date(date);
+
+  if(Number.isNaN(parsed.getTime())) {
+    return "Tanggal tidak tersedia";
+  }
+
+  return parsed.toLocaleDateString("id-ID",{
     day:"numeric",
     month:"long",
     year:"numeric"
   });
 }
 
-function playVideo(id,title,date){
-  const featured = document.getElementById("featured");
+/* =====================================
+   THUMBNAIL CADANGAN
+===================================== */
+
+function thumbnailFallback(id) {
+  return "https://i.ytimg.com/vi/" +
+    encodeURIComponent(id) +
+    "/hqdefault.jpg";
+}
+
+/* =====================================
+   PEMUTAR VIDEO
+===================================== */
+
+function playVideo(id,title,date) {
+
   const player = document.getElementById("player");
 
-  featured.style.display = "block";
-  player.innerHTML = "";
+  player.replaceChildren();
 
   const iframe = document.createElement("iframe");
+
   iframe.src =
     "https://www.youtube-nocookie.com/embed/" +
-    encodeURIComponent(id);
+    encodeURIComponent(id) +
+    "?rel=0";
+
   iframe.title = title;
   iframe.loading = "lazy";
+
   iframe.allow =
-    "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
   iframe.allowFullscreen = true;
 
   player.appendChild(iframe);
 
   document.getElementById("videoTitle").textContent = title;
+
   document.getElementById("videoDate").textContent =
-    formatDate(date);
+    "Dipublikasikan: " + formatDate(date);
 
-  featured.scrollIntoView({behavior:"smooth"});
-}
+  document.getElementById("originalVideo").href =
+    "https://www.youtube.com/watch?v=" +
+    encodeURIComponent(id);
 
-function renderVideos(items){
-  items.forEach(item => {
-    const video = item.contentDetails?.videoId;
-    if(!video) return;
+  featured.style.display = "block";
 
-    const title = item.snippet.title;
-    const date = item.snippet.publishedAt;
-    const image =
-      item.snippet.thumbnails.high?.url ||
-      item.snippet.thumbnails.medium?.url ||
-      item.snippet.thumbnails.default?.url;
-
-    const card = document.createElement("article");
-    card.className = "card";
-
-    const img = document.createElement("img");
-    img.src = image;
-    img.alt = title;
-    img.loading = "lazy";
-
-    const content = document.createElement("div");
-    content.className = "card-content";
-
-    const heading = document.createElement("h3");
-    heading.textContent = title;
-
-    const time = document.createElement("p");
-    time.className = "date";
-    time.textContent = formatDate(date);
-
-    const button = document.createElement("button");
-    button.textContent = "Putar Video";
-    button.addEventListener("click", () => {
-      playVideo(video,title,date);
-    });
-
-    content.append(heading,time,button);
-    card.append(img,content);
-    grid.appendChild(card);
+  featured.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
   });
 }
 
-async function loadVideos(){
-  if(loading || !playlistId) return;
+/* =====================================
+   TUTUP PEMUTAR
+===================================== */
 
-  loading = true;
-  moreButton.disabled = true;
-  statusBox.textContent = "Memuat video...";
+document.getElementById("closePlayer")
+  .addEventListener("click",() => {
 
-  try{
-    const data = await youtubeAPI("playlistItems",{
-      part:"snippet,contentDetails",
-      playlistId:playlistId,
-      maxResults:9,
-      pageToken:nextPageToken
+    document.getElementById("player").replaceChildren();
+
+    featured.style.display = "none";
+  });
+
+/* =====================================
+   TAMPILKAN VIDEO
+===================================== */
+
+function renderVideos(items) {
+
+  let added = 0;
+
+  items.forEach(item => {
+
+    const id = item.contentDetails?.videoId;
+
+    if(!id || displayedVideos.has(id)) {
+      return;
+    }
+
+    displayedVideos.add(id);
+
+    const snippet = item.snippet || {};
+
+    const title = snippet.title || "Video Roman Yosi";
+
+    const date = snippet.publishedAt || "";
+
+    const thumbnails = snippet.thumbnails || {};
+
+    const image =
+      thumbnails.maxres?.url ||
+      thumbnails.high?.url ||
+      thumbnails.medium?.url ||
+      thumbnailFallback(id);
+
+    const card = document.createElement("article");
+
+    card.className = "card";
+
+    const img = document.createElement("img");
+
+    img.className = "thumbnail";
+    img.src = image;
+    img.alt = "Thumbnail " + title;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    img.onerror = () => {
+      const fallback = thumbnailFallback(id);
+
+      if(img.src !== fallback) {
+        img.src = fallback;
+      }
+    };
+
+    const content = document.createElement("div");
+
+    content.className = "card-content";
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = title;
+
+    const time = document.createElement("p");
+
+    time.className = "date";
+    time.textContent = formatDate(date);
+
+    const actions = document.createElement("div");
+
+    actions.className = "card-actions";
+
+    const playButton = document.createElement("button");
+
+    playButton.className = "play-button";
+    playButton.type = "button";
+    playButton.textContent = "▶ Putar Video";
+
+    playButton.addEventListener("click",() => {
+      playVideo(id,title,date);
     });
 
-    renderVideos(data.items || []);
-    nextPageToken = data.nextPageToken || "";
+    const youtubeLink = document.createElement("a");
 
-    moreButton.style.display =
-      nextPageToken ? "block" : "none";
+    youtubeLink.className = "youtube-button";
+    youtubeLink.textContent = "YouTube";
+    youtubeLink.href =
+      "https://www.youtube.com/watch?v=" +
+      encodeURIComponent(id);
 
-    statusBox.textContent = "Video berhasil dimuat.";
-  }catch(error){
-    statusBox.textContent =
-      "Gagal memuat video: " + error.message;
-  }finally{
-    loading = false;
-    moreButton.disabled = false;
-  }
+    youtubeLink.target = "_blank";
+    youtubeLink.rel = "noopener noreferrer";
+
+    actions.append(playButton,youtubeLink);
+
+    content.append(heading,time,actions);
+
+    card.append(img,content);
+
+    grid.appendChild(card);
+
+    added++;
+  });
+
+  return added;
 }
 
-async function init(){
-  if(!API_KEY ||
-     API_KEY === "MASUKKAN_API_KEY_ANDA"){
-    statusBox.textContent =
-      "Silakan masukkan API Key YouTube Data API v3 terlebih dahulu.";
+/* =====================================
+   MUAT VIDEO
+===================================== */
+
+async function loadVideos() {
+
+  if(loading || !playlistId) {
     return;
   }
 
-  try{
+  loading = true;
+
+  moreButton.disabled = true;
+
+  moreButton.textContent = "Memuat...";
+
+  setStatus("Sedang mengambil video terbaru...");
+
+  try {
+
+    const params = {
+      part:"snippet,contentDetails",
+      playlistId:playlistId,
+      maxResults:MAX_RESULTS
+    };
+
+    if(nextPageToken) {
+      params.pageToken = nextPageToken;
+    }
+
+    const data = await youtubeAPI(
+      "playlistItems",
+      params
+    );
+
+    const items = data.items || [];
+
+    const added = renderVideos(items);
+
+    nextPageToken = data.nextPageToken || "";
+
+    if(displayedVideos.size === 0) {
+
+      document.getElementById("empty").style.display = "block";
+
+      setStatus("Belum ada video yang tersedia.");
+
+    } else {
+
+      document.getElementById("empty").style.display = "none";
+
+      setStatus(
+        "Berhasil menampilkan " +
+        displayedVideos.size +
+        " video Roman Yosi."
+      );
+    }
+
+    moreButton.style.display =
+      nextPageToken && added > 0 ? "inline-flex" : "none";
+
+    if(nextPageToken && added === 0) {
+      setStatus("Tidak ada video baru pada halaman ini.");
+      moreButton.style.display = "inline-flex";
+    }
+
+  } catch(error) {
+
+    setStatus(
+      "Gagal memuat video: " + error.message,
+      "error"
+    );
+
+  } finally {
+
+    loading = false;
+
+    moreButton.disabled = false;
+
+    moreButton.textContent = "Muat Video Lainnya";
+  }
+}
+
+/* =====================================
+   INISIALISASI
+===================================== */
+
+async function init() {
+
+  if(
+    !API_KEY ||
+    API_KEY === "MASUKKAN_API_KEY_ANDA"
+  ) {
+
+    setStatus(
+      "Silakan masukkan API Key YouTube Data API v3 pada kode HTML.",
+      "error"
+    );
+
+    return;
+  }
+
+  try {
+
+    setStatus("Mencari channel YouTube Roman Yosi...");
+
     const data = await youtubeAPI("channels",{
       part:"contentDetails",
       forHandle:CHANNEL_HANDLE
     });
 
-    if(!data.items?.length){
-      throw new Error("Channel tidak ditemukan.");
+    if(!data.items || !data.items.length) {
+      throw new Error("Channel YouTube tidak ditemukan.");
     }
 
     playlistId =
       data.items[0].contentDetails.relatedPlaylists.uploads;
 
+    if(!playlistId) {
+      throw new Error("Playlist video channel tidak ditemukan.");
+    }
+
     await loadVideos();
 
-  }catch(error){
-    statusBox.textContent =
-      "Terjadi kesalahan: " + error.message;
+  } catch(error) {
+
+    setStatus(
+      "Terjadi kesalahan: " + error.message,
+      "error"
+    );
   }
 }
 
+/* =====================================
+   EVENT
+===================================== */
+
 moreButton.addEventListener("click",loadVideos);
+
 init();
+
 </script>
 
 </body>
 </html>
+```
