@@ -796,10 +796,10 @@ async function youtubeAPI(endpoint,params={}) {
     }
 
     if(response.status === 400) {
-      throw new Error(
-        "Permintaan YouTube API tidak valid."
-      );
-    }
+  throw new Error(
+    message || "Permintaan YouTube API tidak valid."
+  );
+}
 
     throw new Error(
       message || "YouTube API gagal memuat data."
