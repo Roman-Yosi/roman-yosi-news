@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Login TikTok - Roman Yosi Official</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #101820;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      padding: 35px 25px;
+      text-align: center;
+      background: #1b2732;
+      border: 1px solid #354453;
+      border-radius: 18px;
+    }
+
+    .logo {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #c5ced6;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .status {
+      margin: 25px 0;
+      padding: 15px;
+      border-radius: 10px;
+      background: #263744;
+      color: #f5d88b;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      background: #d4af37;
+      color: #101820;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 25px;
+      color: #82909c;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+    <div class="logo">♪</div>
+
+    <h1>Roman Yosi Official</h1>
+
+    <p>Halaman pengalihan Login TikTok</p>
+
+    <div class="status" id="status">
+      Memeriksa respons dari TikTok...
+    </div>
+
+    <p id="message">
+      Mohon tunggu sebentar.
+    </p>
+
+    <a class="button"
+       href="https://roman-yosi.github.io/roman-yosi-news/">
+       Kembali ke Beranda
+    </a>
+
+    <footer>
+      Roman Yosi News &copy; 2026
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(
+        window.location.search
+      );
+
+      const code = params.get("code");
+      const state = params.get("state");
+      const error = params.get("error");
+      const status = document.getElementById("status");
+      const message = document.getElementById("message");
+
+      if (error) {
+        status.textContent = "Login TikTok tidak berhasil.";
+        message.textContent =
+          "TikTok mengembalikan respons kesalahan. Silakan kembali dan coba lagi.";
+        return;
+      }
+
+      if (code && state) {
+        status.textContent =
+          "Respons otorisasi TikTok berhasil diterima.";
+
+        message.textContent =
+          "Kode otorisasi telah diterima. Proses login belum selesai. Server aplikasi harus memvalidasi state dan menukar kode tersebut dengan token secara aman.";
+        return;
+      }
+
+      status.textContent =
+        "Menunggu proses login TikTok.";
+
+      message.textContent =
+        "Halaman ini akan menerima pengalihan setelah pengguna menyetujui akses melalui TikTok.";
+    })();
+  </script>
+
+</body>
+</html>
