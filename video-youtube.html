@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="Galeri video YouTube resmi Roman Yosi di Roman Yosi News.">
+<title>Video YouTube | Roman Yosi News</title>
+
+<style>
+:root {
+  --bg:#101820;
+  --panel:#192630;
+  --gold:#d6b45c;
+  --text:#fff;
+  --muted:#b9c1c7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:18px;
+  background:#0b1218;
+  border-bottom:1px solid #66552b;
+}
+.container{
+  width:min(1100px,94%);
+  margin:auto;
+}
+.brand{
+  color:#f0d98d;
+  font-weight:bold;
+  text-decoration:none;
+}
+.hero{
+  text-align:center;
+  padding:45px 15px;
+}
+.hero h1{
+  font-size:36px;
+  margin:10px 0;
+}
+.gold{color:var(--gold)}
+.hero p{color:var(--muted)}
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:#111;
+  padding:11px 17px;
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
+}
+h2{margin-top:25px}
+#status{color:var(--muted);font-size:14px;margin:15px 0}
+.featured{
+  display:none;
+  background:var(--panel);
+  padding:15px;
+  border-radius:12px;
+  margin:20px 0;
+}
+.player{
+  aspect-ratio:16/9;
+}
+.player iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:var(--panel);
+  border-radius:10px;
+  overflow:hidden;
+}
+.card img{
+  width:100%;
+  display:block;
+  aspect-ratio:16/9;
+  object-fit:cover;
+}
+.card-content{padding:12px}
+.card h3{font-size:15px}
+.date{color:var(--muted);font-size:12px}
+.card button{
+  margin-top:10px;
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+}
+#more{
+  display:none;
+  margin:25px auto;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  border-top:1px solid #66552b;
+  margin-top:40px;
+}
+@media(max-width:750px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .hero h1{font-size:29px}
+}
+@media(max-width:420px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <a class="brand" href="index.html">ROMAN YOSI NEWS</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Video <span class="gold">YouTube</span></h1>
+    <p>Video musik, vlog, dan karya terbaru Roman Yosi.</p>
+    <a class="btn" href="https://www.youtube.com/@romanyosi"
+       target="_blank" rel="noopener">Kunjungi Channel</a>
+  </div>
+</section>
+
+<main class="container">
+  <h2>Video Terbaru Roman Yosi</h2>
+  <div id="status">Menghubungkan ke YouTube...</div>
+
+  <section class="featured" id="featured">
+    <div class="player" id="player"></div>
+    <h3 id="videoTitle"></h3>
+    <p id="videoDate" class="date"></p>
+  </section>
+
+  <div class="grid" id="videoGrid"></div>
+
+  <button class="btn" id="more">Muat Video Lainnya</button>
+
+</main>
+
+<footer>
+  Roman Yosi News © <span id="year"></span>
+</footer>
+
+<script>
+/* GANTI DENGAN API KEY YOUTUBE DATA API V3 */
+const API_KEY = "MASUKKAN_API_KEY_ANDA";
+const CHANNEL_HANDLE = "@romanyosi";
+
+const grid = document.getElementById("videoGrid");
+const statusBox = document.getElementById("status");
+const moreButton = document.getElementById("more");
+
+let playlistId = "";
+let nextPageToken = "";
+let loading = false;
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+async function youtubeAPI(endpoint, params={}) {
+  const url = new URL(
+    "https://www.googleapis.com/youtube/v3/" + endpoint
+  );
+
+  Object.entries({
+    ...params,
+    key: API_KEY
+  }).forEach(([key,value]) => {
+    if(value) url.searchParams.set(key,value);
+  });
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if(!response.ok){
+    throw new Error(data.error?.message || "API gagal");
+  }
+
+  return data;
+}
+
+function formatDate(date){
+  return new Date(date).toLocaleDateString("id-ID",{
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+function playVideo(id,title,date){
+  const featured = document.getElementById("featured");
+  const player = document.getElementById("player");
+
+  featured.style.display = "block";
+  player.innerHTML = "";
+
+  const iframe = document.createElement("iframe");
+  iframe.src =
+    "https://www.youtube-nocookie.com/embed/" +
+    encodeURIComponent(id);
+  iframe.title = title;
+  iframe.loading = "lazy";
+  iframe.allow =
+    "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen = true;
+
+  player.appendChild(iframe);
+
+  document.getElementById("videoTitle").textContent = title;
+  document.getElementById("videoDate").textContent =
+    formatDate(date);
+
+  featured.scrollIntoView({behavior:"smooth"});
+}
+
+function renderVideos(items){
+  items.forEach(item => {
+    const video = item.contentDetails?.videoId;
+    if(!video) return;
+
+    const title = item.snippet.title;
+    const date = item.snippet.publishedAt;
+    const image =
+      item.snippet.thumbnails.high?.url ||
+      item.snippet.thumbnails.medium?.url ||
+      item.snippet.thumbnails.default?.url;
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = image;
+    img.alt = title;
+    img.loading = "lazy";
+
+    const content = document.createElement("div");
+    content.className = "card-content";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const time = document.createElement("p");
+    time.className = "date";
+    time.textContent = formatDate(date);
+
+    const button = document.createElement("button");
+    button.textContent = "Putar Video";
+    button.addEventListener("click", () => {
+      playVideo(video,title,date);
+    });
+
+    content.append(heading,time,button);
+    card.append(img,content);
+    grid.appendChild(card);
+  });
+}
+
+async function loadVideos(){
+  if(loading || !playlistId) return;
+
+  loading = true;
+  moreButton.disabled = true;
+  statusBox.textContent = "Memuat video...";
+
+  try{
+    const data = await youtubeAPI("playlistItems",{
+      part:"snippet,contentDetails",
+      playlistId:playlistId,
+      maxResults:9,
+      pageToken:nextPageToken
+    });
+
+    renderVideos(data.items || []);
+    nextPageToken = data.nextPageToken || "";
+
+    moreButton.style.display =
+      nextPageToken ? "block" : "none";
+
+    statusBox.textContent = "Video berhasil dimuat.";
+  }catch(error){
+    statusBox.textContent =
+      "Gagal memuat video: " + error.message;
+  }finally{
+    loading = false;
+    moreButton.disabled = false;
+  }
+}
+
+async function init(){
+  if(!API_KEY ||
+     API_KEY === "MASUKKAN_API_KEY_ANDA"){
+    statusBox.textContent =
+      "Silakan masukkan API Key YouTube Data API v3 terlebih dahulu.";
+    return;
+  }
+
+  try{
+    const data = await youtubeAPI("channels",{
+      part:"contentDetails",
+      forHandle:CHANNEL_HANDLE
+    });
+
+    if(!data.items?.length){
+      throw new Error("Channel tidak ditemukan.");
+    }
+
+    playlistId =
+      data.items[0].contentDetails.relatedPlaylists.uploads;
+
+    await loadVideos();
+
+  }catch(error){
+    statusBox.textContent =
+      "Terjadi kesalahan: " + error.message;
+  }
+}
+
+moreButton.addEventListener("click",loadVideos);
+init();
+</script>
+
+</body>
+</html>
