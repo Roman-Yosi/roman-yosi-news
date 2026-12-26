@@ -355,6 +355,25 @@ nav a.admin-link:hover{
  line-height:1.4;
 }
 
+/* JUMLAH BERITA */
+
+.news-counter{
+ background:#fff;
+ border:1px solid #eee;
+ border-left:4px solid #d6ad55;
+ border-radius:8px;
+ padding:12px 16px;
+ margin:15px 0;
+ font-size:14px;
+ color:#555;
+}
+
+.news-counter strong{
+ color:#101820;
+ font-size:20px;
+ margin-right:5px;
+}
+
 /* KATEGORI */
 
 .categories{
@@ -510,6 +529,74 @@ nav a.admin-link:hover{
  font-size:11px;
  color:#999;
  margin-bottom:10px;
+}
+
+/* TOMBOL BERBAGI ARTIKEL */
+
+.share-section{
+ margin-top:25px;
+ padding-top:18px;
+ border-top:1px solid #eee;
+}
+
+.share-section h3{
+ font-size:17px;
+ margin:0 0 12px;
+ color:#101820;
+}
+
+.share-buttons{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+}
+
+.share-button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ padding:11px 15px;
+ border:0;
+ border-radius:7px;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.share-whatsapp{
+ background:#168b50;
+ color:white;
+}
+
+.share-facebook{
+ background:#1877f2;
+ color:white;
+}
+
+.share-copy{
+ background:#101820;
+ color:#e8c36b;
+}
+
+.share-native{
+ background:#f0f0f0;
+ color:#20242b;
+}
+
+.share-button:hover{
+ opacity:.88;
+ transform:translateY(-1px);
+}
+
+.share-status{
+ display:block;
+ margin-top:10px;
+ font-size:12px;
+ color:#168b50;
+ min-height:18px;
+ overflow-wrap:anywhere;
 }
 
 /* INFORMASI WEBSITE */
@@ -702,6 +789,15 @@ footer a{
  }
 
  .profile-content h2{font-size:21px}
+
+ .share-buttons{
+  display:grid;
+  grid-template-columns:1fr;
+ }
+
+ .share-button{
+  width:100%;
+ }
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -811,6 +907,11 @@ footer a{
 </form>
 
 <h2 class="section-title" id="berita">Jelajahi Berita</h2>
+
+<div class="news-counter" aria-live="polite">
+ <strong id="totalNews">0</strong>
+ berita telah diterbitkan
+</div>
 
 <div class="categories" id="categories" aria-label="Filter kategori">
  <button class="active" data-category="Semua" type="button" aria-pressed="true">Semua</button>
@@ -1067,7 +1168,7 @@ import {
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0Z0Mel_CfJcDh8vFQ",
  authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
  projectId: "project-64e53280-0320-4925-817",
  storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
@@ -1087,6 +1188,16 @@ const searchInput = document.getElementById("searchInput");
 const detailSection = document.getElementById("articleDetail");
 const detailArticle = document.getElementById("detailArticle");
 const categoriesContainer = document.getElementById("categories");
+const totalNewsElement = document.getElementById("totalNews");
+
+const defaultPageTitle =
+ "Roman Yosi News | Berita Musik, Hiburan dan Informasi Indonesia";
+
+const defaultDescription =
+ "Roman Yosi News menyajikan berita musik, hiburan, tokoh, karya, budaya, dan informasi Indonesia. Temukan artikel terbaru serta profil Roman Yosi.";
+
+const defaultCanonical =
+ "https://roman-yosi.github.io/roman-yosi-news/";
 
 document.getElementById("year").textContent =
  new Date().getFullYear();
@@ -1321,9 +1432,30 @@ function makeExcerpt(value, limit = 150) {
   : text;
 }
 
+/* BUAT TAUTAN LANGSUNG ARTIKEL */
+
+function getArticleURL(articleId) {
+ const url = new URL(defaultCanonical);
+
+ url.searchParams.set("berita", articleId);
+
+ return url.href;
+}
+
+/* PERBARUI JUMLAH BERITA */
+
+function updateNewsCount() {
+ if (!totalNewsElement) return;
+
+ totalNewsElement.textContent =
+  new Intl.NumberFormat("id-ID").format(allArticles.length);
+}
+
 /* FILTER DAN TAMPILKAN ARTIKEL */
 
 function renderArticles() {
+ updateNewsCount();
+
  const keyword = searchInput.value.trim().toLowerCase();
 
  const filtered = allArticles.filter(article => {
@@ -1357,6 +1489,7 @@ function renderArticles() {
   const excerpt = escapeHTML(makeExcerpt(article.content));
   const imageURL = safeImageURL(article.imageUrl || "");
   const date = formatDate(article.createdAt);
+  const articleURL = getArticleURL(article.id);
 
   const author = article.author
    ? `<div class="date">Penulis: ${escapeHTML(article.author)}</div>`
@@ -1378,7 +1511,11 @@ function renderArticles() {
      ${date ? `<div class="date">${escapeHTML(date)}</div>` : ""}
      ${author}
      <p>${excerpt}</p>
-     <button type="button" data-open="${escapeHTML(article.id)}">
+     <button
+      type="button"
+      data-open="${escapeHTML(article.id)}"
+      aria-label="Baca berita ${title}"
+     >
       Baca selengkapnya →
      </button>
     </div>
@@ -1387,9 +1524,142 @@ function renderArticles() {
  }).join("");
 }
 
-/* DETAIL ARTIKEL */
+/* PERBARUI METADATA HALAMAN */
 
-function openArticle(id) {
+function updateArticleMetadata(article) {
+ const title = article.title || "Berita Roman Yosi News";
+ const description = makeExcerpt(
+  article.content || title,
+  155
+ );
+
+ document.title = title + " | Roman Yosi News";
+
+ const descriptionMeta =
+  document.querySelector('meta[name="description"]');
+
+ if (descriptionMeta) {
+  descriptionMeta.setAttribute("content", description);
+ }
+
+ const canonical =
+  document.querySelector('link[rel="canonical"]');
+
+ if (canonical) {
+  canonical.href = getArticleURL(article.id);
+ }
+
+ const ogTitle =
+  document.querySelector('meta[property="og:title"]');
+
+ const ogDescription =
+  document.querySelector('meta[property="og:description"]');
+
+ const ogURL =
+  document.querySelector('meta[property="og:url"]');
+
+ const ogImage =
+  document.querySelector('meta[property="og:image"]');
+
+ const twitterTitle =
+  document.querySelector('meta[name="twitter:title"]');
+
+ const twitterDescription =
+  document.querySelector('meta[name="twitter:description"]');
+
+ const twitterImage =
+  document.querySelector('meta[name="twitter:image"]');
+
+ const imageURL = safeImageURL(article.imageUrl || "");
+
+ if (ogTitle) ogTitle.content = title;
+ if (ogDescription) ogDescription.content = description;
+ if (ogURL) ogURL.content = getArticleURL(article.id);
+
+ if (ogImage && imageURL) {
+  ogImage.content = imageURL;
+ }
+
+ if (twitterTitle) twitterTitle.content = title;
+ if (twitterDescription) twitterDescription.content = description;
+
+ if (twitterImage && imageURL) {
+  twitterImage.content = imageURL;
+ }
+}
+
+/* KEMBALIKAN METADATA HALAMAN UTAMA */
+
+function restoreDefaultMetadata() {
+ document.title = defaultPageTitle;
+
+ const descriptionMeta =
+  document.querySelector('meta[name="description"]');
+
+ if (descriptionMeta) {
+  descriptionMeta.setAttribute("content", defaultDescription);
+ }
+
+ const canonical =
+  document.querySelector('link[rel="canonical"]');
+
+ if (canonical) {
+  canonical.href = defaultCanonical;
+ }
+
+ const ogTitle =
+  document.querySelector('meta[property="og:title"]');
+
+ const ogDescription =
+  document.querySelector('meta[property="og:description"]');
+
+ const ogURL =
+  document.querySelector('meta[property="og:url"]');
+
+ const ogImage =
+  document.querySelector('meta[property="og:image"]');
+
+ const twitterTitle =
+  document.querySelector('meta[name="twitter:title"]');
+
+ const twitterDescription =
+  document.querySelector('meta[name="twitter:description"]');
+
+ const twitterImage =
+  document.querySelector('meta[name="twitter:image"]');
+
+ if (ogTitle) {
+  ogTitle.content = "Roman Yosi News | Berita Musik dan Hiburan";
+ }
+
+ if (ogDescription) {
+  ogDescription.content =
+   "Berita musik, hiburan, tokoh, karya, budaya, dan informasi Indonesia.";
+ }
+
+ if (ogURL) ogURL.content = defaultCanonical;
+
+ if (ogImage) {
+  ogImage.content =
+   "https://raw.githubusercontent.com/Roman-Yosi/Poto-roman-yosi/main/final-image%20(4).jpg";
+ }
+
+ if (twitterTitle) twitterTitle.content = "Roman Yosi News";
+
+ if (twitterDescription) {
+  twitterDescription.content =
+   "Berita musik, hiburan, tokoh, dan informasi Indonesia.";
+ }
+
+ if (twitterImage) {
+  twitterImage.content =
+   "https://raw.githubusercontent.com/Roman-Yosi/Poto-roman-yosi/main/final-image%20(4).jpg";
+ }
+}
+
+/* DETAIL ARTIKEL DAN TAUTAN LANGSUNG */
+
+function openArticle(id, updateURL = true, shouldScroll = true) {
  const article = allArticles.find(item => item.id === id);
 
  if (!article) return;
@@ -1402,26 +1672,209 @@ function openArticle(id) {
       decoding="async">`
   : "";
 
+ const articleURL = getArticleURL(article.id);
+ const shareTitle = article.title || "Berita Roman Yosi News";
+
+ const whatsappURL =
+  "https://wa.me/?text=" +
+  encodeURIComponent(
+   shareTitle + "\n\nBaca selengkapnya:\n" + articleURL
+  );
+
+ const facebookURL =
+  "https://www.facebook.com/sharer/sharer.php?u=" +
+  encodeURIComponent(articleURL);
+
  detailArticle.innerHTML = `
-  <div class="category">${escapeHTML(article.category || "Umum")}</div>
-  <h1>${escapeHTML(article.title || "Tanpa judul")}</h1>
-  <div class="date">${escapeHTML(formatDate(article.createdAt))}</div>
+  <div class="category">
+   ${escapeHTML(article.category || "Umum")}
+  </div>
+
+  <h1>${escapeHTML(shareTitle)}</h1>
+
+  <div class="date">
+   ${escapeHTML(formatDate(article.createdAt))}
+  </div>
+
   ${article.author
    ? `<div class="date">Penulis: ${escapeHTML(article.author)}</div>`
    : ""}
+
   ${image}
-  <div id="detailContent">${escapeHTML(article.content || "")}</div>
+
+  <div id="detailContent">
+   ${escapeHTML(article.content || "")}
+  </div>
+
+  <div class="share-section">
+   <h3>Bagikan Berita Ini</h3>
+
+   <div class="share-buttons">
+
+    <a
+     class="share-button share-whatsapp"
+     href="${escapeHTML(whatsappURL)}"
+     target="_blank"
+     rel="noopener noreferrer"
+    >
+     Bagikan WhatsApp
+    </a>
+
+    <a
+     class="share-button share-facebook"
+     href="${escapeHTML(facebookURL)}"
+     target="_blank"
+     rel="noopener noreferrer"
+    >
+     Bagikan Facebook
+    </a>
+
+    <button
+     class="share-button share-copy"
+     type="button"
+     id="copyArticleLink"
+    >
+     Salin Tautan Berita
+    </button>
+
+    <button
+     class="share-button share-native"
+     type="button"
+     id="nativeShareArticle"
+    >
+     Bagikan Lainnya
+    </button>
+
+   </div>
+
+   <span
+    class="share-status"
+    id="shareStatus"
+    aria-live="polite"
+   ></span>
+  </div>
  `;
 
  detailSection.style.display = "block";
 
- detailSection.scrollIntoView({
-  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches
-   ? "auto"
-   : "smooth",
-  block:"start"
- });
+ /* PERBARUI ALAMAT ARTIKEL */
+
+ if (updateURL) {
+  const currentId =
+   new URL(window.location.href).searchParams.get("berita");
+
+  if (currentId !== article.id) {
+   history.pushState(
+    {articleId:article.id},
+    "",
+    articleURL
+   );
+  }
+ }
+
+ updateArticleMetadata(article);
+
+ if (shouldScroll) {
+  detailSection.scrollIntoView({
+   behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth",
+   block:"start"
+  });
+ }
 }
+
+/* SALIN TAUTAN DAN BAGIKAN MELALUI MENU PERANGKAT */
+
+detailArticle.addEventListener("click", async event => {
+
+ const copyButton = event.target.closest("#copyArticleLink");
+ const nativeButton = event.target.closest("#nativeShareArticle");
+
+ if (!copyButton && !nativeButton) return;
+
+ const articleId =
+  new URL(window.location.href).searchParams.get("berita");
+
+ const article = allArticles.find(item => item.id === articleId);
+
+ const status = document.getElementById("shareStatus");
+
+ if (!article) {
+  if (status) {
+   status.textContent = "Tautan artikel tidak ditemukan.";
+  }
+  return;
+ }
+
+ const shareURL = getArticleURL(article.id);
+ const shareTitle = article.title || "Berita Roman Yosi News";
+
+ if (nativeButton) {
+  if (navigator.share) {
+   try {
+    await navigator.share({
+     title:shareTitle,
+     text:makeExcerpt(article.content || shareTitle, 180),
+     url:shareURL
+    });
+
+    if (status) {
+     status.textContent = "Menu berbagi telah dibuka.";
+    }
+   } catch(error) {
+    if (error.name !== "AbortError") {
+     if (status) {
+      status.textContent = "Berbagi tidak dapat dilakukan.";
+     }
+    }
+   }
+  } else {
+   if (status) {
+    status.textContent =
+     "Browser tidak mendukung menu berbagi. Gunakan tombol WhatsApp atau Facebook.";
+   }
+  }
+
+  return;
+ }
+
+ if (copyButton) {
+  try {
+   await navigator.clipboard.writeText(shareURL);
+
+   if (status) {
+    status.textContent = "Tautan berita berhasil disalin.";
+   }
+  } catch(error) {
+   try {
+    const temporaryInput = document.createElement("textarea");
+
+    temporaryInput.value = shareURL;
+    temporaryInput.style.position = "fixed";
+    temporaryInput.style.opacity = "0";
+
+    document.body.appendChild(temporaryInput);
+    temporaryInput.select();
+
+    const copied = document.execCommand("copy");
+
+    temporaryInput.remove();
+
+    if (status) {
+     status.textContent = copied
+      ? "Tautan berita berhasil disalin."
+      : "Salin alamat berita dari bilah alamat browser.";
+    }
+   } catch(copyError) {
+    if (status) {
+     status.textContent =
+      "Tidak dapat menyalin otomatis. Salin alamat dari browser.";
+    }
+   }
+  }
+ }
+});
 
 /* KLIK BACA SELENGKAPNYA */
 
@@ -1433,15 +1886,62 @@ grid.addEventListener("click", event => {
  openArticle(button.dataset.open);
 });
 
-/* TOMBOL KEMBALI */
+/* TUTUP DETAIL ARTIKEL */
 
-document.getElementById("closeDetail").addEventListener("click", () => {
+function closeArticleDetail(removeURL = true, shouldScroll = true) {
  detailSection.style.display = "none";
  detailArticle.innerHTML = "";
 
- document.getElementById("berita").scrollIntoView({
-  behavior:"smooth"
- });
+ if (removeURL) {
+  const currentURL = new URL(window.location.href);
+
+  if (currentURL.searchParams.has("berita")) {
+   currentURL.searchParams.delete("berita");
+
+   history.replaceState(
+    {},
+    "",
+    currentURL.pathname + currentURL.search + currentURL.hash
+   );
+  }
+ }
+
+ restoreDefaultMetadata();
+
+ if (shouldScroll) {
+  document.getElementById("berita").scrollIntoView({
+   behavior:window.matchMedia("(prefers-reduced-motion, reduce)").matches
+    ? "auto"
+    : "smooth"
+  });
+ }
+}
+
+/* TOMBOL KEMBALI */
+
+document.getElementById("closeDetail").addEventListener("click", () => {
+ closeArticleDetail(true, true);
+});
+
+/* DUKUNGAN TOMBOL BACK BROWSER */
+
+window.addEventListener("popstate", () => {
+ const params = new URLSearchParams(window.location.search);
+ const articleId = params.get("berita");
+
+ if (articleId) {
+  const articleExists = allArticles.some(
+   article => article.id === articleId
+  );
+
+  if (articleExists) {
+   openArticle(articleId, false, false);
+  } else {
+   closeArticleDetail(false, false);
+  }
+ } else {
+  closeArticleDetail(false, false);
+ }
 });
 
 /* FILTER KATEGORI */
@@ -1501,6 +2001,32 @@ async function loadArticles() {
   );
 
   renderArticles();
+
+  /* BUKA ARTIKEL DARI TAUTAN LANGSUNG */
+
+  const params = new URLSearchParams(window.location.search);
+  const articleId = params.get("berita");
+
+  if (articleId) {
+   const articleExists = allArticles.some(
+    article => article.id === articleId
+   );
+
+   if (articleExists) {
+    openArticle(articleId, false, true);
+   } else {
+    detailSection.style.display = "none";
+
+    grid.innerHTML = `
+     <div class="loading">
+      Artikel tidak ditemukan atau belum tersedia.
+      <p>
+       Silakan kembali ke daftar berita untuk membaca artikel lainnya.
+      </p>
+     </div>
+    `;
+   }
+  }
 
  } catch(error) {
   console.error("Kesalahan memuat berita:",error);
