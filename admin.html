@@ -84,6 +84,19 @@ textarea{min-height:140px;resize:vertical}
 .small{font-size:12px;color:#68727b;line-height:1.6}
 #message{padding:12px;border-radius:8px;margin:12px 0;display:none;line-height:1.5}
 
+/* TOMBOL DRAFT DAN PUBLISH */
+#saveBtn{
+ background:#ffc943;
+ color:#382700;
+ border:1px solid #e9ae21;
+}
+#saveBtn.is-publish{
+ background:#1769d2;
+ color:#fff;
+ border:1px solid #1258b5;
+}
+#saveBtn:hover{filter:brightness(.96)}
+
 /* DAFTAR BERITA */
 .article,.order{
  border:1px solid #e0e4e8;padding:16px;border-radius:10px;
@@ -102,8 +115,12 @@ textarea{min-height:140px;resize:vertical}
  font-size:12px;font-weight:900;letter-spacing:.3px;
  white-space:nowrap
 }
-.status.draft{background:#ffc943;color:#382700;border:1px solid #e9ae21}
-.status.published{background:#16a34a;color:#fff;border:1px solid #12833d}
+.status.draft{
+ background:#ffc943;color:#382700;border:1px solid #e9ae21
+}
+.status.published{
+ background:#1769d2;color:#fff;border:1px solid #1258b5
+}
 .status-legend{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
  gap:12px;margin:14px 0 18px;padding:15px;
@@ -111,24 +128,24 @@ textarea{min-height:140px;resize:vertical}
 }
 .legend-item{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .legend-item p{margin:5px 0 0;color:#475569;font-size:12px;line-height:1.6}
-.article-filter{
- display:flex;flex-wrap:wrap;gap:8px;margin:14px 0
-}
+.article-filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .filter-btn{
  background:#edf0f3;color:#263541;border:1px solid #d5dce3;
  padding:9px 13px;font-size:12px
 }
 .filter-btn.active{background:#17232e;color:#fff;border-color:#17232e}
-.article-count{
- font-size:12px;color:#68727b;margin:8px 0 12px
-}
+.article-count{font-size:12px;color:#68727b;margin:8px 0 12px}
 .article-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .article-actions button{margin:0}
 .article-actions .edit-btn{background:#1769d2;color:#fff}
 .article-actions .delete-btn{background:#b83232;color:#fff}
 .article-actions .view-btn{background:#e7ebef;color:#263541}
-.article-actions .publish-btn{background:#187744;color:#fff}
-.article-actions .draft-btn{background:#ffc943;color:#382700}
+.article-actions .publish-btn{
+ background:#1769d2;color:#fff;border:1px solid #1258b5
+}
+.article-actions .draft-btn{
+ background:#ffc943;color:#382700;border:1px solid #e9ae21
+}
 #preview{max-width:100%;max-height:200px;display:none;margin-top:10px;border-radius:8px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .stat{background:#f2f4f6;border-radius:10px;padding:15px}
@@ -148,6 +165,7 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
 .ad-banner{background:#17232e;color:#fff;padding:20px;border-radius:10px;text-align:center}
 .ad-banner strong{color:#d6b45b;font-size:20px}
 .empty{padding:20px;background:#f3f5f7;border-radius:9px;color:#68727b}
+
 @media(max-width:650px){
  main{padding:10px}
  .card{padding:16px}
@@ -202,7 +220,6 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
 
 <!-- PANEL ADMINISTRATOR -->
 <div id="adminApp">
-
 <header>
  <div class="topbar">
   <div>
@@ -215,7 +232,6 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
 
 <main>
 
-<!-- NAVIGASI -->
 <nav class="tabs">
  <button type="button" class="tab active" data-tab="dashboardPanel">Dashboard</button>
  <button type="button" class="tab" data-tab="beritaPanel">Berita</button>
@@ -254,7 +270,7 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
   <div class="notice">
    <b>Petunjuk status berita:</b><br>
    Draft berwarna kuning berarti artikel belum ditampilkan di website.
-   Published berwarna hijau berarti artikel sudah diterbitkan.
+   Published berwarna biru berarti artikel sudah diterbitkan.
   </div>
  </div>
 </section>
@@ -297,7 +313,7 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
    </div>
 
    <br>
-   <button class="primary" type="submit" id="saveBtn">Simpan sebagai Draft</button>
+   <button class="draft-btn" type="submit" id="saveBtn">Simpan sebagai Draft</button>
    <button class="muted" type="button" id="cancelBtn" style="display:none">Batal Edit</button>
   </form>
 
@@ -543,17 +559,27 @@ function openLogin(){
  $("loginScreen").style.display="flex";
 }
 
+/* TANGGAL: MENDUKUNG FIRESTORE TIMESTAMP DAN TEKS */
+function dateToMillis(value){
+ if(!value)return 0;
+
+ if(value?.toDate){
+  return value.toDate().getTime();
+ }
+
+ if(value instanceof Date){
+  return value.getTime();
+ }
+
+ const date=new Date(value);
+ return Number.isNaN(date.getTime())?0:date.getTime();
+}
+
 function formatDate(value){
- if(!value)return "-";
+ const time=dateToMillis(value);
+ if(!time)return "-";
 
- let date;
- if(value?.toDate)date=value.toDate();
- else if(typeof value==="string"||typeof value==="number")date=new Date(value);
- else return "-";
-
- if(Number.isNaN(date.getTime()))return String(value);
-
- return date.toLocaleString("id-ID",{
+ return new Date(time).toLocaleString("id-ID",{
   day:"2-digit",month:"short",year:"numeric",
   hour:"2-digit",minute:"2-digit"
  });
@@ -588,14 +614,14 @@ $("loginForm").addEventListener("submit",async event=>{
 
   showLoginMessage("Login berhasil.",false);
  }catch(error){
-  let text=error.message||"Login gagal.";
+  let message=error.message||"Login gagal.";
 
-  if(error.code==="auth/invalid-credential")text="Email atau password salah.";
-  else if(error.code==="auth/too-many-requests")text="Terlalu banyak percobaan. Coba lagi nanti.";
-  else if(error.code==="auth/network-request-failed")text="Koneksi internet bermasalah.";
-  else if(error.code==="auth/user-disabled")text="Akun admin dinonaktifkan.";
+  if(error.code==="auth/invalid-credential")message="Email atau password salah.";
+  else if(error.code==="auth/too-many-requests")message="Terlalu banyak percobaan. Coba lagi nanti.";
+  else if(error.code==="auth/network-request-failed")message="Koneksi internet bermasalah.";
+  else if(error.code==="auth/user-disabled")message="Akun admin dinonaktifkan.";
 
-  showLoginMessage(text,true);
+  showLoginMessage(message,true);
  }finally{
   button.disabled=false;
   button.textContent="LOGIN ADMIN";
@@ -617,6 +643,7 @@ onAuthStateChanged(auth,async user=>{
  }
 
  openAdmin();
+
  await Promise.all([
   loadArticles(),
   loadOrders(),
@@ -642,20 +669,28 @@ document.querySelectorAll(".tab").forEach(button=>{
  });
 });
 
-/* PETUNJUK STATUS PADA FORM */
+/* PETUNJUK DAN WARNA TOMBOL STATUS */
 function updateStatusHint(){
  const status=$("status").value;
 
  if(status==="published"){
   $("formStatusHint").textContent="✓ PUBLISHED: artikel akan diterbitkan dan dapat ditampilkan di website.";
-  $("formStatusHint").style.background="#e4f5e8";
-  $("formStatusHint").style.color="#176b32";
-  $("saveBtn").textContent=editingId?"Perbarui dan Terbitkan":"Terbitkan Berita";
+  $("formStatusHint").style.background="#e8f1ff";
+  $("formStatusHint").style.color="#174f9b";
+
+  $("saveBtn").classList.add("is-publish");
+  $("saveBtn").textContent=editingId
+   ?"Perbarui dan Terbitkan"
+   :"Terbitkan Berita";
  }else{
   $("formStatusHint").textContent="◷ DRAFT: artikel disimpan sebagai draf dan belum ditampilkan di website.";
   $("formStatusHint").style.background="#fff7df";
   $("formStatusHint").style.color="#74520b";
-  $("saveBtn").textContent=editingId?"Simpan Perubahan Draft":"Simpan sebagai Draft";
+
+  $("saveBtn").classList.remove("is-publish");
+  $("saveBtn").textContent=editingId
+   ?"Simpan Perubahan Draft"
+   :"Simpan sebagai Draft";
  }
 }
 
@@ -753,18 +788,24 @@ $("articleForm").addEventListener("submit",async event=>{
 
   const now=new Date().toISOString();
   const articleData={
-   title,category,content,status,imageUrl,
+   title,
+   category,
+   content,
+   status,
+   imageUrl,
    updatedAt:now
   };
 
   if(editingId){
    await updateDoc(doc(db,"roman_yosi_news",editingId),articleData);
+
    showMessage(status==="published"
     ?"Berita berhasil diperbarui dan diterbitkan."
     :"Perubahan berita berhasil disimpan sebagai draft.");
   }else{
    articleData.createdAt=now;
    await addDoc(articlesRef,articleData);
+
    showMessage(status==="published"
     ?"Berita berhasil diterbitkan."
     :"Berita berhasil disimpan sebagai draft.");
@@ -790,16 +831,14 @@ async function loadArticles(){
 
   const snapshot=await getDocs(articlesRef);
 
-  /* ID dokumen diletakkan terakhir agar tidak tertimpa field data */
   articlesCache=snapshot.docs.map(item=>({
    ...item.data(),
    id:item.id
   }));
 
   articlesCache.sort((a,b)=>{
-   const da=new Date(a.createdAt||a.updatedAt||0).getTime();
-   const dbb=new Date(b.createdAt||b.updatedAt||0).getTime();
-   return dbb-da;
+   return dateToMillis(b.createdAt||b.updatedAt)-
+          dateToMillis(a.createdAt||a.updatedAt);
   });
 
   const published=articlesCache.filter(a=>a.status==="published").length;
@@ -925,7 +964,7 @@ function editArticle(id){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* UBAH STATUS LANGSUNG DARI DAFTAR */
+/* UBAH STATUS BERITA */
 async function changeArticleStatus(id,newStatus){
  if(!["draft","published"].includes(newStatus))return;
 
@@ -958,13 +997,16 @@ async function changeArticleStatus(id,newStatus){
 /* HAPUS BERITA */
 async function deleteArticle(id){
  const article=articlesCache.find(item=>item.id===id);
+
  if(!confirm(`Yakin ingin menghapus berita "${article?.title||"ini"}"?`))return;
 
  try{
   requireAdmin();
   await deleteDoc(doc(db,"roman_yosi_news",id));
+
   showMessage("Berita berhasil dihapus.");
   await loadArticles();
+
  }catch(error){
   showMessage("Gagal menghapus berita: "+error.message,true);
  }
@@ -972,12 +1014,16 @@ async function deleteArticle(id){
 
 function resetForm(){
  $("articleForm").reset();
+
  editingId=null;
  oldImageUrl="";
+
  $("preview").removeAttribute("src");
  $("preview").style.display="none";
+
  $("articleHeading").textContent="Tulis Berita";
  $("cancelBtn").style.display="none";
+
  updateStatusHint();
 }
 
@@ -993,6 +1039,7 @@ async function loadBankSettings(){
 
   if(snap.exists()){
    const data=snap.data();
+
    $("bankName").value=data.bankName||"";
    $("bankHolder").value=data.bankHolder||"";
    $("bankNumber").value=data.bankNumber||"";
@@ -1035,15 +1082,14 @@ async function loadOrders(){
   requireAdmin();
 
   const snapshot=await getDocs(ordersRef);
+
   orders=snapshot.docs.map(item=>({
    ...item.data(),
    id:item.id
   }));
 
   orders.sort((a,b)=>{
-   const da=a.createdAt?.toDate?a.createdAt.toDate():new Date(a.createdAt||0);
-   const dbb=b.createdAt?.toDate?b.createdAt.toDate():new Date(b.createdAt||0);
-   return dbb-da;
+   return dateToMillis(b.createdAt)-dateToMillis(a.createdAt);
   });
 
   updateOrderStats();
@@ -1090,9 +1136,7 @@ function updateOrderStats(){
 function renderOrder(order){
  const price=order.price||"";
  const paymentInfo=order.paymentInfo||"";
- const created=order.createdAt?.toDate
-  ?order.createdAt.toDate().toLocaleString("id-ID")
-  :String(order.createdAt||"");
+ const created=formatDate(order.createdAt);
 
  return `
  <div class="order">
