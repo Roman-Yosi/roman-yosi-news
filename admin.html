@@ -84,12 +84,35 @@ textarea{min-height:140px;resize:vertical}
 .form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .form-actions button{min-width:170px}
 
-/* TOMBOL STATUS BERITA */
-.status-actions{display:flex;gap:10px;flex-wrap:wrap}
-.status-actions button{flex:1;min-width:140px;min-height:46px;font-size:13px}
-.status-actions .draft-action{background:#e7ebef;color:#263541;border:1px solid #cbd3dc}
-.status-actions .publish-action{background:#138b48;color:#fff;border:1px solid #10783e}
-.status-actions button:disabled{opacity:.6;cursor:not-allowed}
+/* TOMBOL STATUS DRAFT DAN PUBLISHED */
+.status-buttons{
+ display:flex;
+ gap:10px;
+ margin-top:8px;
+}
+.status-choice{
+ flex:1;
+ min-height:48px;
+ border:2px solid transparent;
+ border-radius:9px;
+ font-weight:900;
+ font-size:14px;
+ transition:all .2s ease;
+}
+.draft-choice{
+ background:#ffc943;
+ color:#382700;
+}
+.published-choice{
+ background:#138b48;
+ color:#fff;
+}
+.status-choice.active{
+ border-color:#17212d;
+ box-shadow:0 0 0 2px #d6b45b;
+ transform:translateY(-1px);
+}
+.status-choice:disabled{opacity:.6;cursor:not-allowed}
 
 /* DAFTAR BERITA */
 .status-legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:13px;background:#f1f3f8;border:1px solid #dce2ea;border-radius:10px;margin-bottom:18px}
@@ -183,8 +206,8 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
  .new-article-btn{width:100%}
  .form-grid,.grid2{grid-template-columns:1fr}
  .form-actions button{width:100%}
- .status-actions{flex-direction:column}
- .status-actions button{width:100%}
+ .status-buttons{flex-direction:row}
+ .status-choice{min-width:0;padding:10px 7px;font-size:12px}
  .stats{grid-template-columns:repeat(2,1fr)}
  .card{padding:15px}
  .price-table{font-size:11px}
@@ -310,39 +333,40 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
        </select>
       </div>
      </div>
+
      <label for="content">Isi Berita</label>
      <textarea id="content" placeholder="Tulis isi berita di sini..." required></textarea>
+
      <div class="form-grid">
       <div>
        <label for="photo">Foto Berita</label>
        <input id="photo" type="file" accept="image/*">
        <img id="preview" alt="Pratinjau foto">
       </div>
+
       <div>
        <label>Status Berita</label>
 
-       <!-- STATUS DISIMPAN DI INPUT TERSEMBUNYI -->
        <input type="hidden" id="status" value="draft">
 
-       <!-- DUA TOMBOL LANGSUNG TAMPIL -->
-       <div class="status-actions">
-        <button type="button" id="saveDraftBtn" class="draft-action">
-         Simpan sebagai Draft
+       <div class="status-buttons">
+        <button type="button" id="chooseDraft" class="status-choice draft-choice active">
+         ◷ DRAFT
         </button>
-        <button type="button" id="publishBtn" class="publish-action">
-         Terbitkan Berita
+        <button type="button" id="choosePublished" class="status-choice published-choice">
+         ✓ PUBLISHED
         </button>
        </div>
 
        <div id="formStatusHint" class="notice" style="margin-top:12px">
-        Status Draft: artikel disimpan dan belum ditampilkan di website.
+        ◷ DRAFT: artikel disimpan sebagai draf dan belum ditampilkan di website.
        </div>
       </div>
      </div>
 
      <div class="form-actions">
+      <button type="submit" id="saveBtn">Simpan sebagai Draft</button>
       <button type="button" class="muted" id="cancelBtn">Batal</button>
-      <button type="submit" id="saveBtn" style="display:none">Simpan Berita</button>
      </div>
     </form>
     <p class="small">Foto berita diunggah ke Cloudinary. Artikel disimpan di Firestore.</p>
@@ -602,8 +626,13 @@ $("newArticleBtn").addEventListener("click",()=>{
  $("articleHeading").textContent="Tulis Berita Baru";
  $("articleEditorCard").scrollIntoView({behavior:"smooth",block:"start"});
 });
+
 function updateStatusHint(){
  const status=$("status").value;
+
+ $("chooseDraft").classList.toggle("active",status==="draft");
+ $("choosePublished").classList.toggle("active",status==="published");
+
  if(status==="published"){
   $("formStatusHint").textContent="✓ PUBLISHED: artikel akan diterbitkan dan dapat ditampilkan di website.";
   $("formStatusHint").style.background="#e8f1ff";
@@ -619,17 +648,15 @@ function updateStatusHint(){
  }
 }
 
-/* TOMBOL STATUS BERITA */
-$("saveDraftBtn").addEventListener("click",()=>{
+/* PILIH STATUS BERITA */
+$("chooseDraft").addEventListener("click",()=>{
  $("status").value="draft";
  updateStatusHint();
- $("articleForm").requestSubmit();
 });
 
-$("publishBtn").addEventListener("click",()=>{
+$("choosePublished").addEventListener("click",()=>{
  $("status").value="published";
  updateStatusHint();
- $("articleForm").requestSubmit();
 });
 
 document.querySelectorAll("[data-filter]").forEach(button=>{
@@ -668,16 +695,20 @@ async function uploadPhoto(file){
 
 $("articleForm").addEventListener("submit",async event=>{
  event.preventDefault();
+
  const saveButton=$("saveBtn");
- const draftButton=$("saveDraftBtn");
- const publishButton=$("publishBtn");
+ const draftButton=$("chooseDraft");
+ const publishButton=$("choosePublished");
+
  try{
   requireAdmin();
+
   const title=$("title").value.trim();
   const category=$("category").value;
   const content=$("content").value.trim();
   const status=$("status").value;
   const file=$("photo").files[0];
+
   if(!title||!category||!content)throw new Error("Lengkapi judul, kategori, dan isi berita.");
   if(!["draft","published"].includes(status))throw new Error("Status berita tidak valid.");
 
@@ -690,7 +721,11 @@ $("articleForm").addEventListener("submit",async event=>{
   }
 
   let imageUrl=oldImageUrl;
-  if(file){showMessage("Sedang mengunggah foto...");imageUrl=await uploadPhoto(file);}
+  if(file){
+   showMessage("Sedang mengunggah foto...");
+   imageUrl=await uploadPhoto(file);
+  }
+
   const now=new Date().toISOString();
   const articleData={title,category,content,status,imageUrl,updatedAt:now};
 
@@ -702,9 +737,11 @@ $("articleForm").addEventListener("submit",async event=>{
    await addDoc(articlesRef,articleData);
    showMessage(status==="published"?"Berita berhasil diterbitkan.":"Berita berhasil disimpan sebagai draft.");
   }
+
   resetForm();
   $("articleEditorCard").style.display="none";
   await loadArticles();
+
  }catch(error){
   showMessage("Gagal menyimpan berita: "+error.message,true);
  }finally{
@@ -720,34 +757,43 @@ async function loadArticles(){
  try{
   requireAdmin();
   $("articleTableBody").innerHTML="<tr><td colspan='7'>Memuat berita...</td></tr>";
+
   const snapshot=await getDocs(articlesRef);
   articlesCache=snapshot.docs.map(item=>({...item.data(),id:item.id}));
   articlesCache.sort((a,b)=>dateToMillis(b.createdAt||b.updatedAt)-dateToMillis(a.createdAt||a.updatedAt));
+
   $("dashboardArticles").textContent=articlesCache.length;
   $("dashboardPublished").textContent=articlesCache.filter(a=>a.status==="published").length;
   $("dashboardDraft").textContent=articlesCache.filter(a=>a.status!=="published").length;
+
   renderArticles();
+
  }catch(error){
   $("articleTableBody").innerHTML=`<tr><td colspan="7">Gagal memuat berita: ${escapeHTML(error.message)}</td></tr>`;
   $("articleCount").textContent="Data berita tidak dapat dimuat.";
  }
 }
+
 function renderArticles(){
  let filtered=articlesCache.filter(article=>{
   const matchesFilter=articleFilter==="all"||(articleFilter==="published"?article.status==="published":article.status!=="published");
   const matchesSearch=(article.title||"").toLowerCase().includes(articleSearch);
   return matchesFilter&&matchesSearch;
  });
+
  $("articleCount").textContent=`Menampilkan ${filtered.length} dari ${articlesCache.length} berita`;
+
  if(!filtered.length){
   $("articleTableBody").innerHTML=`<tr><td colspan="7"><div class="empty">${articlesCache.length?"Tidak ada berita yang cocok dengan pencarian atau filter.":"Belum ada berita. Klik Tulis Berita Baru untuk membuat artikel."}</div></td></tr>`;
   return;
  }
+
  $("articleTableBody").innerHTML=filtered.map((article,index)=>{
   const published=article.status==="published";
   const statusBadge=published?'<span class="status published">✓ PUBLISHED</span>':'<span class="status draft">◷ DRAFT</span>';
   const categoryClass=article.category==="Teknologi"?"category-teknologi":article.category==="Umum"?"category-umum":"";
   const image=article.imageUrl?`<img class="article-thumb" src="${escapeHTML(article.imageUrl)}" alt="Foto berita" loading="lazy">`:'<div class="no-image">Tanpa foto</div>';
+
   return `<tr>
    <td class="article-number">${index+1}</td>
    <td>${image}</td>
@@ -767,61 +813,90 @@ function renderArticles(){
  $("articleTableBody").querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteArticle(button.dataset.delete)));
  $("articleTableBody").querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>viewArticle(button.dataset.view)));
 }
+
 function viewArticle(id){
  const article=articlesCache.find(item=>item.id===id);
  if(!article)return;
+
  const detail=`Judul: ${article.title||"-"}\nKategori: ${article.category||"-"}\nStatus: ${article.status==="published"?"PUBLISHED":"DRAFT"}\nTanggal: ${formatDate(article.createdAt||article.updatedAt)}\n\n${article.content||""}`;
  alert(detail);
 }
+
 function editArticle(id){
  const article=articlesCache.find(item=>item.id===id);
  if(!article)return;
+
  editingId=id;
  oldImageUrl=article.imageUrl||"";
+
  $("title").value=article.title||"";
  $("category").value=article.category||"";
  $("content").value=article.content||"";
  $("status").value=article.status==="published"?"published":"draft";
  $("photo").value="";
- if(oldImageUrl){$("preview").src=oldImageUrl;$("preview").style.display="block";}
- else{$("preview").removeAttribute("src");$("preview").style.display="none";}
+
+ if(oldImageUrl){
+  $("preview").src=oldImageUrl;
+  $("preview").style.display="block";
+ }else{
+  $("preview").removeAttribute("src");
+  $("preview").style.display="none";
+ }
+
  $("articleHeading").textContent="Edit Berita";
  $("articleEditorCard").style.display="block";
+
  updateStatusHint();
+
  $("articleEditorCard").scrollIntoView({behavior:"smooth",block:"start"});
 }
+
 async function changeArticleStatus(id,newStatus){
  if(!["draft","published"].includes(newStatus))return;
+
  const article=articlesCache.find(item=>item.id===id);
  if(!article)return;
+
  const action=newStatus==="published"?"menerbitkan":"mengubah menjadi draft";
+
  if(!confirm(`Yakin ingin ${action} artikel "${article.title||"Tanpa judul"}"?`))return;
+
  try{
   requireAdmin();
   await updateDoc(doc(db,"roman_yosi_news",id),{status:newStatus,updatedAt:new Date().toISOString()});
   showMessage(newStatus==="published"?"Artikel berhasil diterbitkan.":"Artikel berhasil diubah menjadi draft.");
   await loadArticles();
- }catch(error){showMessage("Gagal mengubah status: "+error.message,true);}
+ }catch(error){
+  showMessage("Gagal mengubah status: "+error.message,true);
+ }
 }
+
 async function deleteArticle(id){
  const article=articlesCache.find(item=>item.id===id);
+
  if(!confirm(`Yakin ingin menghapus berita "${article?.title||"ini"}"?`))return;
+
  try{
   requireAdmin();
   await deleteDoc(doc(db,"roman_yosi_news",id));
   showMessage("Berita berhasil dihapus.");
   await loadArticles();
- }catch(error){showMessage("Gagal menghapus berita: "+error.message,true);}
+ }catch(error){
+  showMessage("Gagal menghapus berita: "+error.message,true);
+ }
 }
+
 function resetForm(){
  $("articleForm").reset();
- editingId=null;oldImageUrl="";
+ editingId=null;
+ oldImageUrl="";
  $("status").value="draft";
  $("preview").removeAttribute("src");
  $("preview").style.display="none";
  $("articleHeading").textContent="Tulis Berita";
  updateStatusHint();
 }
+
 $("cancelBtn").addEventListener("click",()=>{
  resetForm();
  $("articleEditorCard").style.display="none";
@@ -831,7 +906,9 @@ $("cancelBtn").addEventListener("click",()=>{
 async function loadBankSettings(){
  try{
   requireAdmin();
+
   const snap=await getDoc(doc(db,"ad_settings","payment"));
+
   if(snap.exists()){
    const data=snap.data();
    $("bankName").value=data.bankName||"";
@@ -839,13 +916,18 @@ async function loadBankSettings(){
    $("bankNumber").value=data.bankNumber||"";
    $("bankInstructions").value=data.instructions||"";
   }
- }catch(error){console.error("Pengaturan rekening:",error);}
+ }catch(error){
+  console.error("Pengaturan rekening:",error);
+ }
 }
+
 $("bankForm").addEventListener("submit",async event=>{
  event.preventDefault();
+
  try{
   requireAdmin();
   $("saveBankBtn").disabled=true;
+
   await setDoc(doc(db,"ad_settings","payment"),{
    bankName:$("bankName").value.trim(),
    bankHolder:$("bankHolder").value.trim(),
@@ -853,32 +935,51 @@ $("bankForm").addEventListener("submit",async event=>{
    instructions:$("bankInstructions").value.trim(),
    updatedAt:serverTimestamp()
   });
+
   showMessage("Pengaturan rekening berhasil disimpan.");
- }catch(error){showMessage("Gagal menyimpan rekening: "+error.message,true);}
- finally{$("saveBankBtn").disabled=false;}
+
+ }catch(error){
+  showMessage("Gagal menyimpan rekening: "+error.message,true);
+ }finally{
+  $("saveBankBtn").disabled=false;
+ }
 });
 
 /* MANAJEMEN IKLAN */
 async function loadOrders(){
  $("orderList").textContent="Memuat pesanan iklan...";
+
  try{
   requireAdmin();
+
   const snapshot=await getDocs(ordersRef);
   orders=snapshot.docs.map(item=>({...item.data(),id:item.id}));
   orders.sort((a,b)=>dateToMillis(b.createdAt)-dateToMillis(a.createdAt));
+
   updateOrderStats();
-  if(!orders.length){$("orderList").innerHTML="<div class='empty'>Belum ada pesanan iklan.</div>";return;}
+
+  if(!orders.length){
+   $("orderList").innerHTML="<div class='empty'>Belum ada pesanan iklan.</div>";
+   return;
+  }
+
   $("orderList").innerHTML=orders.map(order=>renderOrder(order)).join("");
+
   $("orderList").querySelectorAll("[data-save-order]").forEach(button=>button.addEventListener("click",()=>saveOrder(button.dataset.saveOrder)));
   $("orderList").querySelectorAll("[data-paid-order]").forEach(button=>button.addEventListener("click",()=>confirmPaid(button.dataset.paidOrder)));
   $("orderList").querySelectorAll("[data-reject-order]").forEach(button=>button.addEventListener("click",()=>rejectOrder(button.dataset.rejectOrder)));
- }catch(error){$("orderList").textContent="Gagal memuat pesanan: "+error.message;}
+
+ }catch(error){
+  $("orderList").textContent="Gagal memuat pesanan: "+error.message;
+ }
 }
+
 function updateOrderStats(){
  const total=orders.length;
  const unpaid=orders.filter(o=>o.paymentStatus!=="paid"&&o.status!=="rejected").length;
  const paid=orders.filter(o=>o.paymentStatus==="paid").length;
  const rejected=orders.filter(o=>o.status==="rejected").length;
+
  $("totalOrders").textContent=total;
  $("unpaidOrders").textContent=unpaid;
  $("paidOrders").textContent=paid;
@@ -886,8 +987,10 @@ function updateOrderStats(){
  $("dashboardOrders").textContent=total;
  $("dashboardPaid").textContent=paid;
 }
+
 function renderOrder(order){
  const id=escapeHTML(order.id);
+
  return `<div class="order">
   <h3>${escapeHTML(order.campaignTitle||"Pesanan iklan")}</h3>
   <p><b>Pengiklan:</b> ${escapeHTML(order.advertiserName||"-")}</p>
@@ -912,53 +1015,96 @@ function renderOrder(order){
   </div>
  </div>`;
 }
+
 async function saveOrder(id){
  try{
   requireAdmin();
+
   const order=orders.find(item=>item.id===id);
   if(!order)throw new Error("Pesanan tidak ditemukan.");
   if(order.status==="rejected")throw new Error("Pesanan ini sudah ditolak.");
+
   const price=Number($("price-"+id).value);
   const paymentInfo=$("payment-"+id).value.trim();
+
   if(!Number.isFinite(price)||price<=0)throw new Error("Masukkan harga iklan yang valid.");
   if(!paymentInfo)throw new Error("Isi instruksi pembayaran.");
-  await updateDoc(doc(db,"ad_orders",id),{price,paymentInfo,status:order.paymentStatus==="paid"?"approved":"awaiting_payment",updatedAt:serverTimestamp()});
+
+  await updateDoc(doc(db,"ad_orders",id),{
+   price,
+   paymentInfo,
+   status:order.paymentStatus==="paid"?"approved":"awaiting_payment",
+   updatedAt:serverTimestamp()
+  });
+
   showMessage("Harga dan instruksi pembayaran berhasil disimpan.");
   await loadOrders();
- }catch(error){showMessage("Gagal menyimpan pesanan: "+error.message,true);}
+
+ }catch(error){
+  showMessage("Gagal menyimpan pesanan: "+error.message,true);
+ }
 }
+
 async function confirmPaid(id){
  const order=orders.find(item=>item.id===id);
  if(!order)return;
+
  if(!confirm("Pastikan uang benar-benar sudah masuk ke rekening. Konfirmasi pembayaran lunas dan setujui iklan ini?"))return;
+
  try{
   requireAdmin();
+
   const price=Number($("price-"+id).value||order.price||0);
   if(price<=0)throw new Error("Isi harga iklan sebelum menyetujui.");
+
   await updateDoc(doc(db,"ad_orders",id),{
-   price,paymentInfo:$("payment-"+id).value.trim(),
-   paymentStatus:"paid",status:"approved",
-   paidAt:serverTimestamp(),updatedAt:serverTimestamp()
+   price,
+   paymentInfo:$("payment-"+id).value.trim(),
+   paymentStatus:"paid",
+   status:"approved",
+   paidAt:serverTimestamp(),
+   updatedAt:serverTimestamp()
   });
+
   showMessage("Pembayaran ditandai lunas dan pesanan disetujui.");
   await loadOrders();
- }catch(error){showMessage("Gagal mengonfirmasi pembayaran: "+error.message,true);}
+
+ }catch(error){
+  showMessage("Gagal mengonfirmasi pembayaran: "+error.message,true);
+ }
 }
+
 async function rejectOrder(id){
  const order=orders.find(item=>item.id===id);
  if(!order)return;
- if(order.paymentStatus==="paid"){showMessage("Pesanan yang sudah lunas tidak dapat ditolak dari tombol ini.",true);return;}
+
+ if(order.paymentStatus==="paid"){
+  showMessage("Pesanan yang sudah lunas tidak dapat ditolak dari tombol ini.",true);
+  return;
+ }
+
  if(!confirm("Yakin ingin menolak pesanan iklan ini?"))return;
+
  try{
   requireAdmin();
-  await updateDoc(doc(db,"ad_orders",id),{status:"rejected",rejectedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+
+  await updateDoc(doc(db,"ad_orders",id),{
+   status:"rejected",
+   rejectedAt:serverTimestamp(),
+   updatedAt:serverTimestamp()
+  });
+
   showMessage("Pesanan iklan telah ditolak.");
   await loadOrders();
- }catch(error){showMessage("Gagal menolak pesanan: "+error.message,true);}
+
+ }catch(error){
+  showMessage("Gagal menolak pesanan: "+error.message,true);
+ }
 }
 
 /* MUAT ULANG */
 $("refreshOrders").addEventListener("click",loadOrders);
+
 $("refreshDashboard").addEventListener("click",async()=>{
  await loadArticles();
  await loadOrders();
