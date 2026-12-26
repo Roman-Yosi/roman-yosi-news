@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Roman Yosi News</title>
+  <link>https://roman-yosi.github.io/roman-yosi-news/</link>
+  <description>Musik, Hiburan, Tokoh, dan Informasi.</description>
+  <language>id-ID</language>
+  <copyright>Roman Yosi News</copyright>
+  <managingEditor>Kontak Roman Yosi News</managingEditor>
+  <webMaster>Roman Yosi News</webMaster>
+
+  <!-- Artikel terbaru akan ditambahkan melalui integrasi berita. -->
+
+</channel>
+</rss>
