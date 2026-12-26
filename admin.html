@@ -3,497 +3,445 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#101c29">
 <meta name="description" content="Panel administrator Roman Yosi News.">
 <meta name="robots" content="noindex,nofollow">
 <title>Administrator | Roman Yosi News</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101820;color:#202832;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+body{margin:0;background:#f3f5fa;color:#17212d;font-family:'Plus Jakarta Sans',Arial,sans-serif}
 button,input,textarea,select{font:inherit}
-button{border:0;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight:800;margin:4px 3px 4px 0}
+button{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:800}
 button:disabled{opacity:.55;cursor:not-allowed}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d6b45b;outline-offset:2px}
 
 /* LOGIN */
-#loginScreen{
- min-height:100vh;display:flex;align-items:center;
- justify-content:center;padding:20px;
- background:radial-gradient(circle at top,#292216 0%,transparent 45%),#111
-}
-.login-box{
- width:100%;max-width:420px;padding:32px 25px;
- background:#1c1c1c;border:1px solid #b99445;
- border-radius:16px;box-shadow:0 10px 35px #0008;color:#fff
-}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#292216 0%,transparent 45%),#111}
+.login-box{width:100%;max-width:420px;padding:32px 25px;background:#1c1c1c;border:1px solid #b99445;border-radius:16px;box-shadow:0 10px 35px #0008;color:#fff}
 .logo{text-align:center;color:#d7b45a;font-size:27px;font-weight:800;margin-bottom:8px}
 .subtitle{text-align:center;color:#bbb;margin-bottom:28px;font-size:14px}
 .login-box label{display:block;margin:15px 0 7px;color:#ddd;font-size:14px}
-.login-box input{
- width:100%;padding:14px;border:1px solid #555;border-radius:8px;
- background:#292929;color:#fff;font-size:16px
-}
-.login-box input:focus{outline:2px solid #d7b45a}
+.login-box input{width:100%;padding:14px;border:1px solid #555;border-radius:8px;background:#292929;color:#fff;font-size:16px}
 .password-wrap{position:relative}
 .password-wrap input{padding-right:90px}
-.toggle-password{
- position:absolute;right:5px;top:50%;transform:translateY(-50%);
- background:transparent;color:#d7b45a;font-size:12px
-}
+.toggle-password{position:absolute;right:5px;top:50%;transform:translateY(-50%);background:transparent;color:#d7b45a;font-size:12px}
 .login-submit{width:100%;padding:14px;margin-top:22px;background:#d7b45a;color:#111}
 #loginMessage{margin-top:15px;text-align:center;color:#ff9b9b;font-size:14px;line-height:1.5}
 .security{margin-top:24px;padding-top:17px;border-top:1px solid #383838;text-align:center;color:#888;font-size:12px;line-height:1.6}
 
-/* PANEL ADMIN */
-#adminApp{display:none}
-header{
- background:#17232e;color:#fff;padding:20px;
- border-bottom:1px solid #394653
-}
-header h2{margin:0;color:#d6b45b}
-header p{margin:6px 0 0;color:#b9c3cc;font-size:13px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-main{max-width:1150px;margin:24px auto;padding:15px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab{
- border:1px solid #48545f;background:#202d38;color:#fff;
- padding:12px 17px;border-radius:9px;font-weight:700;cursor:pointer
-}
-.tab.active{background:#d6b45b;color:#101820;border-color:#d6b45b}
+/* KERANGKA ADMIN */
+#adminApp{display:none;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:298px;background:#101c29;color:#fff;display:flex;flex-direction:column;z-index:20}
+.brand{padding:27px 30px 30px;border-bottom:1px solid #394653}
+.brand h2{margin:0;color:#e7c35d;font-size:25px;font-weight:800;white-space:nowrap}
+.brand p{margin:4px 0 0;font-size:17px;font-weight:700;letter-spacing:.5px}
+.side-nav{padding:20px 7px;display:flex;flex-direction:column;gap:7px}
+.tab{width:100%;display:flex;align-items:center;gap:18px;text-align:left;padding:17px 24px;background:transparent;color:#f5f7fa;border-radius:9px;font-size:17px;font-weight:700}
+.tab .nav-icon{width:24px;text-align:center;font-size:23px}
+.tab.active{background:#e8c35d;color:#17212d}
+.side-bottom{margin:auto 20px 28px;padding-top:18px;border-top:1px solid #52606d}
+.side-bottom button{width:100%;background:transparent;color:#fff;text-align:left;padding:15px;font-size:16px}
+.main-area{margin-left:298px;min-height:100vh}
+.topbar{height:84px;background:#101c29;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding:0 32px;gap:20px}
+.admin-greeting{font-weight:700}
+.topbar button{background:transparent;color:#fff;font-size:20px}
+main{max-width:1600px;margin:0 auto;padding:28px 32px 45px}
 .panel{display:none}
 .panel.active{display:block}
-.card{
- background:#fff;padding:21px;border-radius:13px;
- margin-bottom:18px;box-shadow:0 3px 15px #0002
-}
-h3{margin:0 0 15px}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #e0e4eb}
+.page-heading h1{font-size:35px;margin:0;color:#111d2a}
+.page-heading .heading-icon{font-size:35px;margin-right:12px}
+.heading-title{display:flex;align-items:center}
+.card{background:#fff;padding:22px;border-radius:12px;margin-bottom:20px;border:1px solid #e0e4eb;box-shadow:0 2px 8px #1825360a}
+.card h3{margin:0 0 15px}
 label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
-input,textarea,select{
- width:100%;padding:12px;border:1px solid #ccd1d6;
- border-radius:8px;font-size:14px;background:#fff;color:#202832
-}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd1d6;border-radius:8px;font-size:14px;background:#fff;color:#202832}
 textarea{min-height:140px;resize:vertical}
-.primary{background:#d6b45b;color:#101820}
+.primary{background:#1769d2;color:#fff}
 .dark{background:#263541;color:#fff}
-.danger{background:#b83232;color:#fff}
-.success{background:#187744;color:#fff}
+.danger{background:#c93636;color:#fff}
+.success{background:#138b48;color:#fff}
 .muted{background:#e7ebef;color:#263541}
 .small{font-size:12px;color:#68727b;line-height:1.6}
 #message{padding:12px;border-radius:8px;margin:12px 0;display:none;line-height:1.5}
+.notice{background:#fff7df;color:#74520b;padding:12px;border-radius:8px;font-size:13px;line-height:1.6}
+.empty{padding:20px;background:#f3f5f7;border-radius:9px;color:#68727b}
 
-/* TOMBOL DRAFT DAN PUBLISH */
-#saveBtn{
- background:#ffc943;
- color:#382700;
- border:1px solid #e9ae21;
-}
-#saveBtn.is-publish{
- background:#1769d2;
- color:#fff;
- border:1px solid #1258b5;
-}
-#saveBtn:hover{filter:brightness(.96)}
+/* DASHBOARD */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#f2f4f6;border-radius:10px;padding:17px}
+.stat strong{display:block;font-size:25px;color:#17232e}
+.stat span{font-size:12px;color:#68727b}
+
+/* FORM BERITA */
+#articleEditorCard{display:none}
+#saveBtn{background:#ffc943;color:#382700;border:1px solid #e9ae21}
+#saveBtn.is-publish{background:#1769d2;color:#fff;border-color:#1258b5}
+#preview{max-width:100%;max-height:200px;display:none;margin-top:10px;border-radius:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.form-actions button{min-width:170px}
 
 /* DAFTAR BERITA */
-.article,.order{
- border:1px solid #e0e4e8;padding:16px;border-radius:10px;
- margin:12px 0;overflow-wrap:anywhere;background:#fff
-}
+.status-legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:13px;background:#f1f3f8;border:1px solid #dce2ea;border-radius:10px;margin-bottom:18px}
+.legend-item{display:flex;align-items:center;gap:12px}
+.legend-item p{margin:0;font-size:13px;line-height:1.5}
+.status{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border-radius:24px;font-size:12px;font-weight:900;white-space:nowrap}
+.status.draft{background:#ffc943;color:#302300}
+.status.published{background:#139b50;color:#fff}
+.list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:15px 0}
+.search-box{max-width:470px;position:relative;flex:1}
+.search-box input{padding:13px 15px 13px 45px;border:2px solid #dce1e8;border-radius:10px;font-size:14px}
+.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:20px}
+.new-article-btn{background:#0865df;color:#fff;padding:15px 20px;font-size:16px;white-space:nowrap}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid #d9dee7;border-radius:10px}
+.article-table{width:100%;border-collapse:collapse;min-width:950px;background:#fff}
+.article-table th{background:#edf0f8;text-align:left;padding:15px 12px;font-size:14px;white-space:nowrap}
+.article-table td{padding:12px;border-top:1px solid #e0e4eb;vertical-align:middle;font-size:14px}
+.article-table tr:hover td{background:#fafbfe}
+.article-number{font-weight:800}
+.article-thumb{width:132px;height:88px;object-fit:cover;border-radius:9px;display:block;background:#e8edf3}
+.no-image{width:132px;height:88px;border-radius:9px;background:#edf0f3;display:flex;align-items:center;justify-content:center;color:#89939d;font-size:12px}
+.article-title-cell{font-weight:700;line-height:1.5;min-width:210px}
+.article-category{display:inline-block;background:#e7f0ff;color:#1760b8;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:800}
+.category-umum{background:#e9edf2;color:#273342}
+.category-teknologi{background:#eee5ff;color:#5a35a0}
+.article-date{white-space:nowrap;line-height:1.7;font-size:13px}
+.row-actions{display:flex;gap:5px;align-items:center}
+.row-actions button{padding:9px 10px;font-size:12px;white-space:nowrap}
+.edit-btn{background:#0865df;color:#fff}
+.delete-btn{background:#c93636;color:#fff}
+.view-btn{background:#e8edf3;color:#202b38}
+.article-count{font-size:13px;color:#68727b;margin:13px 0}
+.pagination{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:15px}
+.pagination button{background:#fff;border:1px solid #d9dee7;color:#263541}
+.pagination button.current{background:#101c29;color:#fff}
+.pagination button:disabled{opacity:.4}
+
+/* IKLAN DAN PEMBAYARAN */
+.article,.order{border:1px solid #e0e4e8;padding:16px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere;background:#fff}
 .article img{width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-top:10px}
-.article h3{line-height:1.5;margin-bottom:8px}
 .article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
-.article-category{
- display:inline-block;background:#e8eef5;color:#263541;
- padding:6px 11px;border-radius:20px;font-size:12px;font-weight:800
-}
-.status{
- display:inline-flex;align-items:center;justify-content:center;
- gap:6px;padding:8px 14px;border-radius:30px;
- font-size:12px;font-weight:900;letter-spacing:.3px;
- white-space:nowrap
-}
-.status.draft{
- background:#ffc943;color:#382700;border:1px solid #e9ae21
-}
-.status.published{
- background:#1769d2;color:#fff;border:1px solid #1258b5
-}
-.status-legend{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;margin:14px 0 18px;padding:15px;
- background:#f5f7fa;border:1px solid #dce2ea;border-radius:12px
-}
-.legend-item{display:flex;align-items:flex-start;gap:10px;min-width:0}
-.legend-item p{margin:5px 0 0;color:#475569;font-size:12px;line-height:1.6}
-.article-filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.filter-btn{
- background:#edf0f3;color:#263541;border:1px solid #d5dce3;
- padding:9px 13px;font-size:12px
-}
-.filter-btn.active{background:#17232e;color:#fff;border-color:#17232e}
-.article-count{font-size:12px;color:#68727b;margin:8px 0 12px}
 .article-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .article-actions button{margin:0}
 .article-actions .edit-btn{background:#1769d2;color:#fff}
 .article-actions .delete-btn{background:#b83232;color:#fff}
 .article-actions .view-btn{background:#e7ebef;color:#263541}
-.article-actions .publish-btn{
- background:#1769d2;color:#fff;border:1px solid #1258b5
-}
-.article-actions .draft-btn{
- background:#ffc943;color:#382700;border:1px solid #e9ae21
-}
-#preview{max-width:100%;max-height:200px;display:none;margin-top:10px;border-radius:8px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
-.stat{background:#f2f4f6;border-radius:10px;padding:15px}
-.stat strong{display:block;font-size:23px;color:#17232e}
-.stat span{font-size:12px;color:#68727b}
+.article-actions .publish-btn{background:#1769d2;color:#fff}
+.article-actions .draft-btn{background:#ffc943;color:#382700}
 .price-table{width:100%;border-collapse:collapse;font-size:13px}
 .price-table th,.price-table td{padding:10px;border:1px solid #e0e4e8;text-align:left}
 .price-table th{background:#f2f4f6}
 .order-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .order-actions button{flex:1}
 hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
-.notice{background:#fff7df;color:#74520b;padding:12px;border-radius:8px;font-size:13px;line-height:1.6}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .preview-ad{border:1px solid #ddd;border-radius:10px;padding:15px;background:#fafafa;margin:12px 0}
 .preview-ad img{width:100%;max-height:180px;object-fit:cover;border-radius:8px}
 .ad-label{font-size:10px;color:#777;letter-spacing:1px;margin-bottom:8px}
 .ad-banner{background:#17232e;color:#fff;padding:20px;border-radius:10px;text-align:center}
 .ad-banner strong{color:#d6b45b;font-size:20px}
-.empty{padding:20px;background:#f3f5f7;border-radius:9px;color:#68727b}
 
-@media(max-width:650px){
- main{padding:10px}
- .card{padding:16px}
+@media(max-width:900px){
+ .sidebar{width:230px}
+ .main-area{margin-left:230px}
+ .brand{padding:22px 18px}
+ .brand h2{font-size:20px}
+ .tab{font-size:14px;padding:15px}
+ main{padding:22px 18px}
+ .page-heading h1{font-size:28px}
  .stats{grid-template-columns:repeat(2,1fr)}
- .grid2{grid-template-columns:1fr}
- .tab{flex:1 1 45%}
- .order-actions button{flex:1 1 100%}
- .logo{font-size:23px}
+}
+@media(max-width:650px){
+ .sidebar{position:relative;width:100%;bottom:auto}
+ .brand{padding:15px 18px}
+ .brand h2{font-size:20px}
+ .brand p{font-size:13px}
+ .side-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:6px}
+ .tab{padding:11px 9px;gap:8px;font-size:12px;justify-content:flex-start}
+ .tab .nav-icon{font-size:18px;width:20px}
+ .side-bottom{margin:0 10px 10px;padding-top:5px}
+ .side-bottom button{padding:9px;font-size:13px}
+ .main-area{margin-left:0}
+ .topbar{height:52px;padding:0 15px}
+ main{padding:15px 10px}
+ .page-heading{align-items:flex-start}
+ .page-heading h1{font-size:23px}
+ .page-heading .heading-icon{font-size:25px}
  .status-legend{grid-template-columns:1fr}
- .article-actions button{flex:1 1 100%}
+ .list-toolbar{align-items:stretch;flex-direction:column}
+ .search-box{max-width:none}
+ .new-article-btn{width:100%}
+ .form-grid,.grid2{grid-template-columns:1fr}
+ .form-actions button{width:100%}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .card{padding:15px}
  .price-table{font-size:11px}
  .price-table th,.price-table td{padding:7px}
+ .order-actions button{flex:1 1 100%}
 }
 </style>
 </head>
 
 <body>
 
-<!-- HALAMAN LOGIN -->
+<!-- LOGIN -->
 <section id="loginScreen">
  <div class="login-box">
   <div class="logo">ROMAN YOSI NEWS</div>
   <div class="subtitle">PANEL ADMINISTRATOR</div>
-
   <form id="loginForm">
    <label for="email">Email Admin</label>
-   <input id="email" type="email" placeholder="Masukkan email admin"
-    autocomplete="username" autocapitalize="none" required>
-
+   <input id="email" type="email" placeholder="Masukkan email admin" autocomplete="username" autocapitalize="none" required>
    <label for="password">Password</label>
    <div class="password-wrap">
-    <input id="password" type="password" placeholder="Masukkan password"
-     autocomplete="current-password" required>
+    <input id="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
     <button type="button" class="toggle-password" id="togglePassword">LIHAT</button>
    </div>
-
    <button type="submit" class="login-submit" id="loginButton">LOGIN ADMIN</button>
   </form>
-
   <div id="loginMessage" role="status" aria-live="polite"></div>
-
-  <a href="index.html" style="display:block;text-align:center;margin-top:22px;color:#d7b45a;text-decoration:none;font-size:14px">
-   ← Kembali ke halaman utama
-  </a>
-
-  <div class="security">
-   Area khusus administrator.<br>
-   Akses hanya diberikan kepada akun yang terdaftar.
-  </div>
+  <a href="index.html" style="display:block;text-align:center;margin-top:22px;color:#d7b45a;text-decoration:none;font-size:14px">← Kembali ke halaman utama</a>
+  <div class="security">Area khusus administrator.<br>Akses hanya diberikan kepada akun yang terdaftar.</div>
  </div>
 </section>
 
-<!-- PANEL ADMINISTRATOR -->
+<!-- PANEL ADMIN -->
 <div id="adminApp">
-<header>
+
+<aside class="sidebar">
+ <div class="brand">
+  <h2>ROMAN YOSI NEWS</h2>
+  <p>PANEL ADMINISTRATOR</p>
+ </div>
+
+ <nav class="side-nav">
+  <button type="button" class="tab" data-tab="dashboardPanel"><span class="nav-icon">⌂</span>Dashboard</button>
+  <button type="button" class="tab active" data-tab="beritaPanel"><span class="nav-icon">▤</span>Berita</button>
+  <button type="button" class="tab" data-tab="iklanPanel"><span class="nav-icon">⚑</span>Manajemen Iklan</button>
+  <button type="button" class="tab" data-tab="mediaKitPanel"><span class="nav-icon">▣</span>Media Kit</button>
+  <button type="button" class="tab" data-tab="demoPanel"><span class="nav-icon">▶</span>Demo Iklan</button>
+  <button type="button" class="tab" data-tab="pembayaranPanel"><span class="nav-icon">▣</span>Pembayaran</button>
+ </nav>
+
+ <div class="side-bottom">
+  <button type="button" id="logoutBtn">⇥ &nbsp; Keluar</button>
+ </div>
+</aside>
+
+<div class="main-area">
  <div class="topbar">
-  <div>
-   <h2>ROMAN YOSI NEWS</h2>
-   <p>PANEL ADMINISTRATOR</p>
-  </div>
-  <button class="dark" id="logoutBtn">Keluar</button>
- </div>
-</header>
-
-<main>
-
-<nav class="tabs">
- <button type="button" class="tab active" data-tab="dashboardPanel">Dashboard</button>
- <button type="button" class="tab" data-tab="beritaPanel">Berita</button>
- <button type="button" class="tab" data-tab="iklanPanel">Manajemen Iklan</button>
- <button type="button" class="tab" data-tab="mediaKitPanel">Media Kit</button>
- <button type="button" class="tab" data-tab="demoPanel">Demo Iklan</button>
- <button type="button" class="tab" data-tab="pembayaranPanel">Pembayaran</button>
-</nav>
-
-<div id="message" role="status" aria-live="polite"></div>
-
-<!-- DASHBOARD -->
-<section class="panel active" id="dashboardPanel">
- <div class="card">
-  <h3>Dashboard Administrator</h3>
-  <p class="small">Ringkasan aktivitas Roman Yosi News.</p>
-
-  <div class="stats">
-   <div class="stat"><strong id="dashboardArticles">0</strong><span>Total berita</span></div>
-   <div class="stat"><strong id="dashboardPublished">0</strong><span>Berita terbit</span></div>
-   <div class="stat"><strong id="dashboardDraft">0</strong><span>Berita draft</span></div>
-   <div class="stat"><strong id="dashboardOrders">0</strong><span>Pesanan iklan</span></div>
-  </div>
-
-  <div class="stats">
-   <div class="stat"><strong id="dashboardPaid">0</strong><span>Pesanan lunas</span></div>
-  </div>
-
-  <button type="button" class="primary" id="refreshDashboard">Muat Ulang Data</button>
+  <span>●</span>
+  <span class="admin-greeting">Halo, Administrator</span>
+  <span style="color:#7c8792">│</span>
+  <button type="button" id="logoutTop" aria-label="Keluar">⇥</button>
  </div>
 
- <div class="card">
-  <h3>Selamat Datang</h3>
-  <p>Anda berada di panel administrator Roman Yosi News.</p>
-  <p class="small">Gunakan menu di atas untuk mengelola berita, pesanan iklan, Media Kit, contoh iklan, dan pembayaran.</p>
-  <div class="notice">
-   <b>Petunjuk status berita:</b><br>
-   Draft berwarna kuning berarti artikel belum ditampilkan di website.
-   Published berwarna biru berarti artikel sudah diterbitkan.
-  </div>
- </div>
-</section>
+ <main>
+  <div id="message" role="status" aria-live="polite"></div>
 
-<!-- BERITA -->
-<section class="panel" id="beritaPanel">
- <div class="card">
-  <h3 id="articleHeading">Tulis Berita</h3>
-
-  <form id="articleForm">
-   <label for="title">Judul Berita</label>
-   <input id="title" type="text" placeholder="Masukkan judul berita" required>
-
-   <label for="category">Kategori</label>
-   <select id="category" required>
-    <option value="">Pilih kategori</option>
-    <option>Musik</option>
-    <option>Hiburan</option>
-    <option>Tokoh</option>
-    <option>Teknologi</option>
-    <option>Nasional</option>
-    <option>Umum</option>
-   </select>
-
-   <label for="content">Isi Berita</label>
-   <textarea id="content" placeholder="Tulis isi berita di sini..." required></textarea>
-
-   <label for="photo">Foto Berita</label>
-   <input id="photo" type="file" accept="image/*">
-   <img id="preview" alt="Pratinjau foto">
-
-   <label for="status">Status Berita</label>
-   <select id="status">
-    <option value="draft">Draft — belum tampil di website</option>
-    <option value="published">Published — terbit di website</option>
-   </select>
-
-   <div id="formStatusHint" class="notice" style="margin-top:12px">
-    Status Draft: artikel disimpan dan belum ditampilkan di website.
+  <!-- DASHBOARD -->
+  <section class="panel" id="dashboardPanel">
+   <div class="page-heading"><div class="heading-title"><span class="heading-icon">▦</span><h1>Dashboard</h1></div></div>
+   <div class="card">
+    <h3>Dashboard Administrator</h3>
+    <p class="small">Ringkasan aktivitas Roman Yosi News.</p>
+    <div class="stats">
+     <div class="stat"><strong id="dashboardArticles">0</strong><span>Total berita</span></div>
+     <div class="stat"><strong id="dashboardPublished">0</strong><span>Berita terbit</span></div>
+     <div class="stat"><strong id="dashboardDraft">0</strong><span>Berita draft</span></div>
+     <div class="stat"><strong id="dashboardOrders">0</strong><span>Pesanan iklan</span></div>
+    </div>
+    <div class="stats">
+     <div class="stat"><strong id="dashboardPaid">0</strong><span>Pesanan lunas</span></div>
+    </div>
+    <button type="button" class="primary" id="refreshDashboard">Muat Ulang Data</button>
    </div>
+   <div class="card">
+    <h3>Selamat Datang</h3>
+    <p>Anda berada di panel administrator Roman Yosi News.</p>
+    <div class="notice"><b>Petunjuk status berita:</b><br>Draft berwarna kuning berarti artikel belum ditampilkan di website. Published berwarna hijau berarti artikel sudah diterbitkan.</div>
+   </div>
+  </section>
 
-   <br>
-   <button class="draft-btn" type="submit" id="saveBtn">Simpan sebagai Draft</button>
-   <button class="muted" type="button" id="cancelBtn" style="display:none">Batal Edit</button>
-  </form>
-
-  <p class="small">Foto berita diunggah ke Cloudinary. Artikel disimpan di Firestore.</p>
- </div>
-
- <div class="card">
-  <h3>Daftar Berita</h3>
-
-  <div class="status-legend">
-   <div class="legend-item">
-    <div>
-     <span class="status draft">◷ DRAFT</span>
-     <p>Artikel masih berupa draf dan belum ditampilkan di website.</p>
+  <!-- BERITA -->
+  <section class="panel active" id="beritaPanel">
+   <div class="page-heading">
+    <div class="heading-title"><span class="heading-icon">▤</span><h1>Daftar Berita</h1></div>
+    <div class="status-legend" style="margin:0;min-width:360px">
+     <div class="legend-item"><span class="status draft">DRAFT</span><p>Artikel masih draft<br>(belum ditampilkan di website)</p></div>
+     <div class="legend-item"><span class="status published">PUBLISHED</span><p>Artikel sudah terbit<br>(ditampilkan di website)</p></div>
     </div>
    </div>
-   <div class="legend-item">
-    <div>
-     <span class="status published">✓ PUBLISHED</span>
-     <p>Artikel sudah diterbitkan dan dapat ditampilkan di website.</p>
+
+   <div class="list-toolbar">
+    <button type="button" class="new-article-btn" id="newArticleBtn">＋ Tulis Berita Baru</button>
+    <div class="search-box">
+     <span class="search-icon">⌕</span>
+     <input type="search" id="articleSearch" placeholder="Cari judul berita...">
     </div>
    </div>
-  </div>
 
-  <div class="article-filter">
-   <button type="button" class="filter-btn active" data-filter="all">Semua Berita</button>
-   <button type="button" class="filter-btn" data-filter="published">✓ Published</button>
-   <button type="button" class="filter-btn" data-filter="draft">◷ Draft</button>
-  </div>
-
-  <p id="articleCount" class="article-count">Memuat daftar berita...</p>
-  <div id="articleList">Memuat berita...</div>
- </div>
-</section>
-
-<!-- MANAJEMEN IKLAN -->
-<section class="panel" id="iklanPanel">
- <div class="card">
-  <h3>Ringkasan Pesanan Iklan</h3>
-  <div class="stats">
-   <div class="stat"><strong id="totalOrders">0</strong><span>Total pesanan</span></div>
-   <div class="stat"><strong id="unpaidOrders">0</strong><span>Belum lunas</span></div>
-   <div class="stat"><strong id="paidOrders">0</strong><span>Sudah lunas</span></div>
-   <div class="stat"><strong id="rejectedOrders">0</strong><span>Ditolak</span></div>
-  </div>
-  <button type="button" class="primary" id="refreshOrders">Muat Ulang Pesanan</button>
- </div>
-
- <div class="card">
-  <h3>Daftar Pesanan Iklan</h3>
-  <p class="small">Pesanan yang tersimpan di koleksi ad_orders akan tampil di sini.</p>
-  <div id="orderList">Memuat pesanan iklan...</div>
- </div>
-</section>
-
-<!-- MEDIA KIT -->
-<section class="panel" id="mediaKitPanel">
- <div class="card">
-  <h3>Media Kit Roman Yosi News</h3>
-  <p>Roman Yosi News menyediakan ruang pemasangan iklan untuk bisnis, produk, dan layanan yang ingin menjangkau pembaca.</p>
-
-  <h3>Daftar Harga Iklan</h3>
-  <table class="price-table">
-   <thead><tr><th>Posisi</th><th>Durasi</th><th>Harga</th></tr></thead>
-   <tbody>
-    <tr><td>Beranda</td><td>7 hari</td><td>Rp500.000</td></tr>
-    <tr><td>Beranda</td><td>30 hari</td><td>Rp1.500.000</td></tr>
-    <tr><td>Sidebar</td><td>7 hari</td><td>Rp700.000</td></tr>
-    <tr><td>Sidebar</td><td>30 hari</td><td>Rp250.000</td></tr>
-    <tr><td>Halaman berita</td><td>7 hari</td><td>Rp800.000</td></tr>
-    <tr><td>Halaman berita</td><td>30 hari</td><td>Rp2.000.000</td></tr>
-    <tr><td>Beberapa halaman</td><td>30 hari</td><td>Rp500.000</td></tr>
-   </tbody>
-  </table>
-
-  <hr>
-  <h3>Lokasi Penempatan Iklan</h3>
-  <ul>
-   <li>Beranda: ruang iklan pada halaman utama.</li>
-   <li>Sidebar: ruang iklan di bagian samping halaman.</li>
-   <li>Halaman berita: ruang iklan pada halaman artikel.</li>
-   <li>Beberapa halaman: penempatan sesuai kesepakatan.</li>
-  </ul>
-
-  <h3>Ketentuan Pemasangan</h3>
-  <ol>
-   <li>Pengiklan memberikan materi gambar dan tautan tujuan iklan.</li>
-   <li>Admin memeriksa materi iklan sebelum menyetujuinya.</li>
-   <li>Harga dan durasi dikonfirmasi sebelum pembayaran.</li>
-   <li>Iklan ditayangkan setelah pembayaran diverifikasi dan disetujui.</li>
-  </ol>
-
-  <div class="notice">
-   Harga yang tercantum merupakan acuan penawaran. Kesepakatan akhir dilakukan dengan administrator Roman Yosi News.
-  </div>
- </div>
-</section>
-
-<!-- DEMO IKLAN -->
-<section class="panel" id="demoPanel">
- <div class="card">
-  <h3>Demo Tampilan Iklan</h3>
-  <p class="small">Contoh ilustrasi penempatan iklan. Ini hanya pratinjau, bukan iklan aktif.</p>
-
-  <h3>1. Iklan Beranda</h3>
-  <div class="preview-ad">
-   <div class="ad-label">IKLAN</div>
-   <div class="ad-banner">
-    <strong>RUANG IKLAN BERANDA</strong>
-    <p>Tempat promosi bisnis, produk, dan layanan Anda.</p>
+   <div id="articleEditorCard" class="card">
+    <h3 id="articleHeading">Tulis Berita</h3>
+    <form id="articleForm">
+     <div class="form-grid">
+      <div>
+       <label for="title">Judul Berita</label>
+       <input id="title" type="text" placeholder="Masukkan judul berita" required>
+      </div>
+      <div>
+       <label for="category">Kategori</label>
+       <select id="category" required>
+        <option value="">Pilih kategori</option>
+        <option>Musik</option><option>Hiburan</option><option>Tokoh</option>
+        <option>Teknologi</option><option>Nasional</option><option>Umum</option>
+       </select>
+      </div>
+     </div>
+     <label for="content">Isi Berita</label>
+     <textarea id="content" placeholder="Tulis isi berita di sini..." required></textarea>
+     <div class="form-grid">
+      <div>
+       <label for="photo">Foto Berita</label>
+       <input id="photo" type="file" accept="image/*">
+       <img id="preview" alt="Pratinjau foto">
+      </div>
+      <div>
+       <label for="status">Status Berita</label>
+       <select id="status">
+        <option value="draft">Draft — belum tampil di website</option>
+        <option value="published">Published — terbit di website</option>
+       </select>
+       <div id="formStatusHint" class="notice" style="margin-top:12px">Status Draft: artikel disimpan dan belum ditampilkan di website.</div>
+      </div>
+     </div>
+     <div class="form-actions">
+      <button type="submit" id="saveBtn">Simpan sebagai Draft</button>
+      <button type="button" class="muted" id="cancelBtn">Batal</button>
+     </div>
+    </form>
+    <p class="small">Foto berita diunggah ke Cloudinary. Artikel disimpan di Firestore.</p>
    </div>
-  </div>
 
-  <h3>2. Iklan Sidebar</h3>
-  <div class="preview-ad" style="max-width:350px">
-   <div class="ad-label">IKLAN</div>
-   <div class="ad-banner">
-    <strong>IKLAN SIDEBAR</strong>
-    <p>Contoh ruang promosi pada bagian samping halaman.</p>
+   <div class="card">
+    <div class="list-toolbar" style="margin-top:0">
+     <div>
+      <h3 style="margin:0">Daftar Artikel</h3>
+      <p id="articleCount" class="article-count">Memuat daftar berita...</p>
+     </div>
+     <div class="article-filter">
+      <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+      <button type="button" class="filter-btn" data-filter="published">Published</button>
+      <button type="button" class="filter-btn" data-filter="draft">Draft</button>
+     </div>
+    </div>
+    <div class="table-wrap">
+     <table class="article-table">
+      <thead>
+       <tr>
+        <th>No</th><th>Gambar</th><th>Judul Berita</th><th>Kategori</th><th>Status</th><th>Tanggal</th><th>Aksi</th>
+       </tr>
+      </thead>
+      <tbody id="articleTableBody">
+       <tr><td colspan="7">Memuat berita...</td></tr>
+      </tbody>
+     </table>
+    </div>
    </div>
-  </div>
+  </section>
 
-  <h3>3. Iklan Halaman Berita</h3>
-  <div class="preview-ad">
-   <div class="ad-label">IKLAN</div>
-   <div style="padding:18px;background:#f0f2f4;border-radius:8px;text-align:center">
-    <strong>RUANG IKLAN DALAM BERITA</strong>
-    <p class="small">Contoh iklan di antara bagian artikel.</p>
+  <!-- MANAJEMEN IKLAN -->
+  <section class="panel" id="iklanPanel">
+   <div class="page-heading"><div class="heading-title"><span class="heading-icon">⚑</span><h1>Manajemen Iklan</h1></div></div>
+   <div class="card">
+    <h3>Ringkasan Pesanan Iklan</h3>
+    <div class="stats">
+     <div class="stat"><strong id="totalOrders">0</strong><span>Total pesanan</span></div>
+     <div class="stat"><strong id="unpaidOrders">0</strong><span>Belum lunas</span></div>
+     <div class="stat"><strong id="paidOrders">0</strong><span>Sudah lunas</span></div>
+     <div class="stat"><strong id="rejectedOrders">0</strong><span>Ditolak</span></div>
+    </div>
+    <button type="button" class="primary" id="refreshOrders">Muat Ulang Pesanan</button>
    </div>
-  </div>
+   <div class="card">
+    <h3>Daftar Pesanan Iklan</h3>
+    <p class="small">Pesanan yang tersimpan di koleksi ad_orders akan tampil di sini.</p>
+    <div id="orderList">Memuat pesanan iklan...</div>
+   </div>
+  </section>
 
-  <div class="notice">
-   Demo ini belum mengaktifkan penayangan otomatis di halaman publik. Penayangan iklan di situs memerlukan integrasi pada halaman beranda dan halaman berita.
-  </div>
- </div>
-</section>
+  <!-- MEDIA KIT -->
+  <section class="panel" id="mediaKitPanel">
+   <div class="page-heading"><div class="heading-title"><span class="heading-icon">▣</span><h1>Media Kit</h1></div></div>
+   <div class="card">
+    <h3>Media Kit Roman Yosi News</h3>
+    <p>Roman Yosi News menyediakan ruang pemasangan iklan untuk bisnis, produk, dan layanan yang ingin menjangkau pembaca.</p>
+    <h3>Daftar Harga Iklan</h3>
+    <table class="price-table">
+     <thead><tr><th>Posisi</th><th>Durasi</th><th>Harga</th></tr></thead>
+     <tbody>
+      <tr><td>Beranda</td><td>7 hari</td><td>Rp500.000</td></tr>
+      <tr><td>Beranda</td><td>30 hari</td><td>Rp1.500.000</td></tr>
+      <tr><td>Sidebar</td><td>7 hari</td><td>Rp700.000</td></tr>
+      <tr><td>Sidebar</td><td>30 hari</td><td>Rp250.000</td></tr>
+      <tr><td>Halaman berita</td><td>7 hari</td><td>Rp800.000</td></tr>
+      <tr><td>Halaman berita</td><td>30 hari</td><td>Rp2.000.000</td></tr>
+      <tr><td>Beberapa halaman</td><td>30 hari</td><td>Rp500.000</td></tr>
+     </tbody>
+    </table>
+    <hr>
+    <h3>Lokasi Penempatan Iklan</h3>
+    <ul><li>Beranda: ruang iklan pada halaman utama.</li><li>Sidebar: ruang iklan di bagian samping halaman.</li><li>Halaman berita: ruang iklan pada halaman artikel.</li><li>Beberapa halaman: penempatan sesuai kesepakatan.</li></ul>
+    <h3>Ketentuan Pemasangan</h3>
+    <ol><li>Pengiklan memberikan materi gambar dan tautan tujuan iklan.</li><li>Admin memeriksa materi iklan sebelum menyetujuinya.</li><li>Harga dan durasi dikonfirmasi sebelum pembayaran.</li><li>Iklan ditayangkan setelah pembayaran diverifikasi dan disetujui.</li></ol>
+    <div class="notice">Harga yang tercantum merupakan acuan penawaran. Kesepakatan akhir dilakukan dengan administrator Roman Yosi News.</div>
+   </div>
+  </section>
 
-<!-- PEMBAYARAN -->
-<section class="panel" id="pembayaranPanel">
- <div class="card">
-  <h3>Pengaturan Rekening Pembayaran</h3>
+  <!-- DEMO IKLAN -->
+  <section class="panel" id="demoPanel">
+   <div class="page-heading"><div class="heading-title"><span class="heading-icon">▶</span><h1>Demo Iklan</h1></div></div>
+   <div class="card">
+    <h3>Demo Tampilan Iklan</h3>
+    <p class="small">Contoh ilustrasi penempatan iklan. Ini hanya pratinjau, bukan iklan aktif.</p>
+    <h3>1. Iklan Beranda</h3>
+    <div class="preview-ad"><div class="ad-label">IKLAN</div><div class="ad-banner"><strong>RUANG IKLAN BERANDA</strong><p>Tempat promosi bisnis, produk, dan layanan Anda.</p></div></div>
+    <h3>2. Iklan Sidebar</h3>
+    <div class="preview-ad" style="max-width:350px"><div class="ad-label">IKLAN</div><div class="ad-banner"><strong>IKLAN SIDEBAR</strong><p>Contoh ruang promosi pada bagian samping halaman.</p></div></div>
+    <h3>3. Iklan Halaman Berita</h3>
+    <div class="preview-ad"><div class="ad-label">IKLAN</div><div style="padding:18px;background:#f0f2f4;border-radius:8px;text-align:center"><strong>RUANG IKLAN DALAM BERITA</strong><p class="small">Contoh iklan di antara bagian artikel.</p></div></div>
+    <div class="notice">Demo ini belum mengaktifkan penayangan otomatis di halaman publik. Penayangan iklan di situs memerlukan integrasi pada halaman beranda dan halaman berita.</div>
+   </div>
+  </section>
 
-  <div class="notice">
-   Informasi rekening disimpan di Firestore. Pastikan Firestore Rules membatasi pembacaan data rekening hanya untuk administrator. Jangan masukkan PIN, OTP, atau kata sandi perbankan.
-  </div>
+  <!-- PEMBAYARAN -->
+  <section class="panel" id="pembayaranPanel">
+   <div class="page-heading"><div class="heading-title"><span class="heading-icon">▣</span><h1>Pembayaran</h1></div></div>
+   <div class="card">
+    <h3>Pengaturan Rekening Pembayaran</h3>
+    <div class="notice">Informasi rekening disimpan di Firestore. Pastikan Firestore Rules membatasi pembacaan data rekening hanya untuk administrator. Jangan masukkan PIN, OTP, atau kata sandi perbankan.</div>
+    <form id="bankForm">
+     <label for="bankName">Nama Bank</label><input id="bankName" placeholder="Contoh: BCA" required>
+     <label for="bankHolder">Nama Pemilik Rekening</label><input id="bankHolder" placeholder="Nama pemilik rekening" required>
+     <label for="bankNumber">Nomor Rekening</label><input id="bankNumber" type="text" inputmode="numeric" placeholder="Masukkan nomor rekening" required>
+     <label for="bankInstructions">Instruksi Pembayaran</label><textarea id="bankInstructions" required></textarea>
+     <button class="primary" type="submit" id="saveBankBtn">Simpan Pengaturan Rekening</button>
+    </form>
+    <p class="small">Pengaturan disimpan di Firestore: ad_settings/payment.</p>
+   </div>
+  </section>
 
-  <form id="bankForm">
-   <label for="bankName">Nama Bank</label>
-   <input id="bankName" placeholder="Contoh: BCA" required>
-
-   <label for="bankHolder">Nama Pemilik Rekening</label>
-   <input id="bankHolder" placeholder="Nama pemilik rekening" required>
-
-   <label for="bankNumber">Nomor Rekening</label>
-   <input id="bankNumber" type="text" inputmode="numeric" placeholder="Masukkan nomor rekening" required>
-
-   <label for="bankInstructions">Instruksi Pembayaran</label>
-   <textarea id="bankInstructions" required></textarea>
-
-   <button class="primary" type="submit" id="saveBankBtn">Simpan Pengaturan Rekening</button>
-  </form>
-
-  <p class="small">Pengaturan disimpan di Firestore: ad_settings/payment.</p>
- </div>
-</section>
-
-</main>
+ </main>
+</div>
 </div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-
-import {
- getAuth,onAuthStateChanged,signOut,signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-import {
- getFirestore,collection,addDoc,getDocs,doc,updateDoc,deleteDoc,
- getDoc,setDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signOut,signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,doc,updateDoc,deleteDoc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
@@ -512,10 +460,8 @@ const CLOUDINARY_UPLOAD_PRESET="roman_yosi_news";
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-
 const articlesRef=collection(db,"roman_yosi_news");
 const ordersRef=collection(db,"ad_orders");
-
 const $=id=>document.getElementById(id);
 
 let editingId=null;
@@ -523,66 +469,44 @@ let oldImageUrl="";
 let orders=[];
 let articlesCache=[];
 let articleFilter="all";
+let articleSearch="";
 
 function escapeHTML(value=""){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[char]);
+ return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
 }
-
 function showMessage(text,error=false){
  $("message").style.display="block";
  $("message").style.background=error?"#ffe5e5":"#e4f5e8";
  $("message").style.color=error?"#a00000":"#176b32";
  $("message").textContent=text;
 }
-
 function showLoginMessage(text,error=true){
  $("loginMessage").style.color=error?"#ff9b9b":"#8ee6a1";
  $("loginMessage").textContent=text;
 }
-
 function requireAdmin(){
  const user=auth.currentUser;
- if(!user||user.uid!==ADMIN_UID){
-  throw new Error("Akses administrator tidak valid.");
- }
+ if(!user||user.uid!==ADMIN_UID)throw new Error("Akses administrator tidak valid.");
 }
-
 function openAdmin(){
  $("loginScreen").style.display="none";
  $("adminApp").style.display="block";
 }
-
 function openLogin(){
  $("adminApp").style.display="none";
  $("loginScreen").style.display="flex";
 }
-
-/* TANGGAL: MENDUKUNG FIRESTORE TIMESTAMP DAN TEKS */
 function dateToMillis(value){
  if(!value)return 0;
-
- if(value?.toDate){
-  return value.toDate().getTime();
- }
-
- if(value instanceof Date){
-  return value.getTime();
- }
-
+ if(value?.toDate)return value.toDate().getTime();
+ if(value instanceof Date)return value.getTime();
  const date=new Date(value);
  return Number.isNaN(date.getTime())?0:date.getTime();
 }
-
 function formatDate(value){
  const time=dateToMillis(value);
  if(!time)return "-";
-
- return new Date(time).toLocaleString("id-ID",{
-  day:"2-digit",month:"short",year:"numeric",
-  hour:"2-digit",minute:"2-digit"
- });
+ return new Date(time).toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
 }
 
 /* LOGIN */
@@ -592,35 +516,25 @@ $("togglePassword").addEventListener("click",()=>{
  input.type=hidden?"text":"password";
  $("togglePassword").textContent=hidden?"SEMBUNYIKAN":"LIHAT";
 });
-
 $("loginForm").addEventListener("submit",async event=>{
  event.preventDefault();
-
  const button=$("loginButton");
  button.disabled=true;
  button.textContent="MEMERIKSA...";
  showLoginMessage("");
-
  try{
-  const email=$("email").value.trim();
-  const password=$("password").value;
-
-  const result=await signInWithEmailAndPassword(auth,email,password);
-
+  const result=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
   if(result.user.uid!==ADMIN_UID){
    await signOut(auth);
    throw new Error("Akun ini tidak memiliki akses administrator.");
   }
-
   showLoginMessage("Login berhasil.",false);
  }catch(error){
   let message=error.message||"Login gagal.";
-
   if(error.code==="auth/invalid-credential")message="Email atau password salah.";
   else if(error.code==="auth/too-many-requests")message="Terlalu banyak percobaan. Coba lagi nanti.";
   else if(error.code==="auth/network-request-failed")message="Koneksi internet bermasalah.";
   else if(error.code==="auth/user-disabled")message="Akun admin dinonaktifkan.";
-
   showLoginMessage(message,true);
  }finally{
   button.disabled=false;
@@ -628,192 +542,125 @@ $("loginForm").addEventListener("submit",async event=>{
  }
 });
 
-/* PEMERIKSAAN SESI */
+/* SESI ADMIN */
 onAuthStateChanged(auth,async user=>{
- if(!user){
-  openLogin();
-  return;
- }
-
+ if(!user){openLogin();return;}
  if(user.uid!==ADMIN_UID){
   await signOut(auth);
   openLogin();
   showLoginMessage("Akun ini bukan administrator.");
   return;
  }
-
  openAdmin();
-
- await Promise.all([
-  loadArticles(),
-  loadOrders(),
-  loadBankSettings()
- ]);
+ await Promise.all([loadArticles(),loadOrders(),loadBankSettings()]);
 });
-
-$("logoutBtn").addEventListener("click",async()=>{
+async function logout(){
  await signOut(auth);
  openLogin();
  $("loginForm").reset();
  showLoginMessage("Anda telah keluar.",false);
-});
+}
+$("logoutBtn").addEventListener("click",logout);
+$("logoutTop").addEventListener("click",logout);
 
 /* NAVIGASI */
 document.querySelectorAll(".tab").forEach(button=>{
  button.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(item=>item.classList.remove("active"));
   document.querySelectorAll(".panel").forEach(item=>item.classList.remove("active"));
-
   button.classList.add("active");
   $(button.dataset.tab).classList.add("active");
  });
 });
 
-/* PETUNJUK DAN WARNA TOMBOL STATUS */
+/* FORM BERITA */
+$("newArticleBtn").addEventListener("click",()=>{
+ resetForm();
+ $("articleEditorCard").style.display="block";
+ $("articleHeading").textContent="Tulis Berita Baru";
+ $("articleEditorCard").scrollIntoView({behavior:"smooth",block:"start"});
+});
 function updateStatusHint(){
  const status=$("status").value;
-
  if(status==="published"){
   $("formStatusHint").textContent="✓ PUBLISHED: artikel akan diterbitkan dan dapat ditampilkan di website.";
   $("formStatusHint").style.background="#e8f1ff";
   $("formStatusHint").style.color="#174f9b";
-
   $("saveBtn").classList.add("is-publish");
-  $("saveBtn").textContent=editingId
-   ?"Perbarui dan Terbitkan"
-   :"Terbitkan Berita";
+  $("saveBtn").textContent=editingId?"Perbarui dan Terbitkan":"Terbitkan Berita";
  }else{
   $("formStatusHint").textContent="◷ DRAFT: artikel disimpan sebagai draf dan belum ditampilkan di website.";
   $("formStatusHint").style.background="#fff7df";
   $("formStatusHint").style.color="#74520b";
-
   $("saveBtn").classList.remove("is-publish");
-  $("saveBtn").textContent=editingId
-   ?"Simpan Perubahan Draft"
-   :"Simpan sebagai Draft";
+  $("saveBtn").textContent=editingId?"Simpan Perubahan Draft":"Simpan sebagai Draft";
  }
 }
-
 $("status").addEventListener("change",updateStatusHint);
 
-/* FILTER BERITA */
 document.querySelectorAll("[data-filter]").forEach(button=>{
  button.addEventListener("click",()=>{
   articleFilter=button.dataset.filter;
-
-  document.querySelectorAll("[data-filter]").forEach(item=>{
-   item.classList.toggle("active",item===button);
-  });
-
+  document.querySelectorAll("[data-filter]").forEach(item=>item.classList.toggle("active",item===button));
   renderArticles();
  });
 });
+$("articleSearch").addEventListener("input",()=>{
+ articleSearch=$("articleSearch").value.trim().toLowerCase();
+ renderArticles();
+});
 
-/* FOTO BERITA */
 $("photo").addEventListener("change",()=>{
  const file=$("photo").files[0];
-
- if(!file){
-  if(!oldImageUrl)$("preview").style.display="none";
-  return;
- }
-
+ if(!file){if(!oldImageUrl)$("preview").style.display="none";return;}
  if(!file.type.startsWith("image/")){
-  showMessage("Pilih berkas gambar yang valid.",true);
-  $("photo").value="";
-  return;
+  showMessage("Pilih berkas gambar yang valid.",true);$("photo").value="";return;
  }
-
  if(file.size>5*1024*1024){
-  showMessage("Ukuran foto maksimal 5 MB.",true);
-  $("photo").value="";
-  return;
+  showMessage("Ukuran foto maksimal 5 MB.",true);$("photo").value="";return;
  }
-
  $("preview").src=URL.createObjectURL(file);
  $("preview").style.display="block";
 });
-
 async function uploadPhoto(file){
  const data=new FormData();
  data.append("file",file);
  data.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
-
- const response=await fetch(
-  `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-  {method:"POST",body:data}
- );
-
+ const response=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:"POST",body:data});
  const result=await response.json();
-
- if(!response.ok){
-  throw new Error(result.error?.message||"Foto gagal diunggah.");
- }
-
+ if(!response.ok)throw new Error(result.error?.message||"Foto gagal diunggah.");
  return result.secure_url;
 }
 
-/* SIMPAN BERITA */
 $("articleForm").addEventListener("submit",async event=>{
  event.preventDefault();
-
  const saveButton=$("saveBtn");
-
  try{
   requireAdmin();
-
   const title=$("title").value.trim();
   const category=$("category").value;
   const content=$("content").value.trim();
   const status=$("status").value;
   const file=$("photo").files[0];
-
-  if(!title||!category||!content){
-   throw new Error("Lengkapi judul, kategori, dan isi berita.");
-  }
-
-  if(!["draft","published"].includes(status)){
-   throw new Error("Status berita tidak valid.");
-  }
-
+  if(!title||!category||!content)throw new Error("Lengkapi judul, kategori, dan isi berita.");
+  if(!["draft","published"].includes(status))throw new Error("Status berita tidak valid.");
   saveButton.disabled=true;
   saveButton.textContent="Menyimpan...";
-
   let imageUrl=oldImageUrl;
-
-  if(file){
-   showMessage("Sedang mengunggah foto...");
-   imageUrl=await uploadPhoto(file);
-  }
-
+  if(file){showMessage("Sedang mengunggah foto...");imageUrl=await uploadPhoto(file);}
   const now=new Date().toISOString();
-  const articleData={
-   title,
-   category,
-   content,
-   status,
-   imageUrl,
-   updatedAt:now
-  };
-
+  const articleData={title,category,content,status,imageUrl,updatedAt:now};
   if(editingId){
    await updateDoc(doc(db,"roman_yosi_news",editingId),articleData);
-
-   showMessage(status==="published"
-    ?"Berita berhasil diperbarui dan diterbitkan."
-    :"Perubahan berita berhasil disimpan sebagai draft.");
+   showMessage(status==="published"?"Berita berhasil diperbarui dan diterbitkan.":"Perubahan berita berhasil disimpan sebagai draft.");
   }else{
    articleData.createdAt=now;
    await addDoc(articlesRef,articleData);
-
-   showMessage(status==="published"
-    ?"Berita berhasil diterbitkan."
-    :"Berita berhasil disimpan sebagai draft.");
+   showMessage(status==="published"?"Berita berhasil diterbitkan.":"Berita berhasil disimpan sebagai draft.");
   }
-
   resetForm();
+  $("articleEditorCard").style.display="none";
   await loadArticles();
-
  }catch(error){
   showMessage("Gagal menyimpan berita: "+error.message,true);
  }finally{
@@ -822,241 +669,136 @@ $("articleForm").addEventListener("submit",async event=>{
  }
 });
 
-/* DAFTAR BERITA */
+/* MEMUAT DAN MENAMPILKAN BERITA */
 async function loadArticles(){
  try{
   requireAdmin();
-
-  $("articleList").textContent="Memuat berita...";
-
+  $("articleTableBody").innerHTML="<tr><td colspan='7'>Memuat berita...</td></tr>";
   const snapshot=await getDocs(articlesRef);
-
-  articlesCache=snapshot.docs.map(item=>({
-   ...item.data(),
-   id:item.id
-  }));
-
-  articlesCache.sort((a,b)=>{
-   return dateToMillis(b.createdAt||b.updatedAt)-
-          dateToMillis(a.createdAt||a.updatedAt);
-  });
-
-  const published=articlesCache.filter(a=>a.status==="published").length;
-  const drafts=articlesCache.filter(a=>a.status!=="published").length;
-
+  articlesCache=snapshot.docs.map(item=>({...item.data(),id:item.id}));
+  articlesCache.sort((a,b)=>dateToMillis(b.createdAt||b.updatedAt)-dateToMillis(a.createdAt||a.updatedAt));
   $("dashboardArticles").textContent=articlesCache.length;
-  $("dashboardPublished").textContent=published;
-  $("dashboardDraft").textContent=drafts;
-
+  $("dashboardPublished").textContent=articlesCache.filter(a=>a.status==="published").length;
+  $("dashboardDraft").textContent=articlesCache.filter(a=>a.status!=="published").length;
   renderArticles();
-
  }catch(error){
-  $("articleList").textContent="Gagal memuat berita: "+error.message;
+  $("articleTableBody").innerHTML=`<tr><td colspan="7">Gagal memuat berita: ${escapeHTML(error.message)}</td></tr>`;
   $("articleCount").textContent="Data berita tidak dapat dimuat.";
  }
 }
-
 function renderArticles(){
- const filtered=articlesCache.filter(article=>{
-  if(articleFilter==="published")return article.status==="published";
-  if(articleFilter==="draft")return article.status!=="published";
-  return true;
+ let filtered=articlesCache.filter(article=>{
+  const matchesFilter=articleFilter==="all"||(articleFilter==="published"?article.status==="published":article.status!=="published");
+  const matchesSearch=(article.title||"").toLowerCase().includes(articleSearch);
+  return matchesFilter&&matchesSearch;
  });
-
- $("articleCount").textContent=
-  `Menampilkan ${filtered.length} dari ${articlesCache.length} berita`;
-
+ $("articleCount").textContent=`Menampilkan ${filtered.length} dari ${articlesCache.length} berita`;
  if(!filtered.length){
-  $("articleList").innerHTML=`
-   <div class="empty">
-    ${articlesCache.length
-     ?"Tidak ada berita pada filter ini."
-     :"Belum ada berita. Silakan buat berita baru."}
-   </div>`;
+  $("articleTableBody").innerHTML=`<tr><td colspan="7"><div class="empty">${articlesCache.length?"Tidak ada berita yang cocok dengan pencarian atau filter.":"Belum ada berita. Klik Tulis Berita Baru untuk membuat artikel."}</div></td></tr>`;
   return;
  }
-
- $("articleList").innerHTML=filtered.map(article=>{
-  const isPublished=article.status==="published";
-  const statusClass=isPublished?"published":"draft";
-  const statusLabel=isPublished?"✓ PUBLISHED":"◷ DRAFT";
-  const statusDescription=isPublished
-   ?"Artikel sudah terbit dan dapat ditampilkan di website."
-   :"Artikel masih draft dan belum ditampilkan di website.";
-
-  return `
-   <div class="article">
-    <h3>${escapeHTML(article.title||"Tanpa judul")}</h3>
-
-    <div class="article-meta">
-     <span class="article-category">${escapeHTML(article.category||"Umum")}</span>
-     <span class="status ${statusClass}">${statusLabel}</span>
-    </div>
-
-    <p class="small">${statusDescription}</p>
-
-    ${article.imageUrl
-     ?`<img src="${escapeHTML(article.imageUrl)}" alt="Foto berita" loading="lazy">`
-     :""}
-
-    <p>${escapeHTML((article.content||"").slice(0,180))}${(article.content||"").length>180?"...":""}</p>
-
-    <p class="small">Tanggal: ${escapeHTML(formatDate(article.createdAt||article.updatedAt))}</p>
-
-    <div class="article-actions">
-     <button type="button" class="edit-btn" data-edit="${escapeHTML(article.id)}">Edit</button>
-
-     ${isPublished
-      ?`<button type="button" class="draft-btn" data-change-status="${escapeHTML(article.id)}" data-status="draft">Jadikan Draft</button>`
-      :`<button type="button" class="publish-btn" data-change-status="${escapeHTML(article.id)}" data-status="published">✓ Terbitkan</button>`}
-
-     <button type="button" class="delete-btn" data-delete="${escapeHTML(article.id)}">Hapus</button>
-    </div>
-   </div>`;
+ $("articleTableBody").innerHTML=filtered.map((article,index)=>{
+  const published=article.status==="published";
+  const statusBadge=published?'<span class="status published">✓ PUBLISHED</span>':'<span class="status draft">◷ DRAFT</span>';
+  const categoryClass=article.category==="Teknologi"?"category-teknologi":article.category==="Umum"?"category-umum":"";
+  const image=article.imageUrl?`<img class="article-thumb" src="${escapeHTML(article.imageUrl)}" alt="Foto berita" loading="lazy">`:'<div class="no-image">Tanpa foto</div>';
+  return `<tr>
+   <td class="article-number">${index+1}</td>
+   <td>${image}</td>
+   <td class="article-title-cell">${escapeHTML(article.title||"Tanpa judul")}</td>
+   <td><span class="article-category ${categoryClass}">${escapeHTML(article.category||"Umum")}</span></td>
+   <td>${statusBadge}</td>
+   <td class="article-date">${escapeHTML(formatDate(article.createdAt||article.updatedAt))}</td>
+   <td><div class="row-actions">
+    <button type="button" class="edit-btn" data-edit="${escapeHTML(article.id)}">✎ Edit</button>
+    <button type="button" class="delete-btn" data-delete="${escapeHTML(article.id)}">▤ Hapus</button>
+    <button type="button" class="view-btn" data-view="${escapeHTML(article.id)}">◉ Lihat</button>
+   </div></td>
+  </tr>`;
  }).join("");
 
- $("articleList").querySelectorAll("[data-edit]").forEach(button=>{
-  button.addEventListener("click",()=>{
-   editArticle(button.dataset.edit);
-  });
- });
-
- $("articleList").querySelectorAll("[data-delete]").forEach(button=>{
-  button.addEventListener("click",()=>{
-   deleteArticle(button.dataset.delete);
-  });
- });
-
- $("articleList").querySelectorAll("[data-change-status]").forEach(button=>{
-  button.addEventListener("click",()=>{
-   changeArticleStatus(button.dataset.changeStatus,button.dataset.status);
-  });
- });
+ $("articleTableBody").querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",()=>editArticle(button.dataset.edit)));
+ $("articleTableBody").querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteArticle(button.dataset.delete)));
+ $("articleTableBody").querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>viewArticle(button.dataset.view)));
 }
-
-/* EDIT BERITA */
+function viewArticle(id){
+ const article=articlesCache.find(item=>item.id===id);
+ if(!article)return;
+ const detail=`Judul: ${article.title||"-"}\nKategori: ${article.category||"-"}\nStatus: ${article.status==="published"?"PUBLISHED":"DRAFT"}\nTanggal: ${formatDate(article.createdAt||article.updatedAt)}\n\n${article.content||""}`;
+ alert(detail);
+}
 function editArticle(id){
  const article=articlesCache.find(item=>item.id===id);
  if(!article)return;
-
  editingId=id;
  oldImageUrl=article.imageUrl||"";
-
  $("title").value=article.title||"";
  $("category").value=article.category||"";
  $("content").value=article.content||"";
  $("status").value=article.status==="published"?"published":"draft";
  $("photo").value="";
-
- if(oldImageUrl){
-  $("preview").src=oldImageUrl;
-  $("preview").style.display="block";
- }else{
-  $("preview").removeAttribute("src");
-  $("preview").style.display="none";
- }
-
+ if(oldImageUrl){$("preview").src=oldImageUrl;$("preview").style.display="block";}
+ else{$("preview").removeAttribute("src");$("preview").style.display="none";}
  $("articleHeading").textContent="Edit Berita";
- $("cancelBtn").style.display="inline-block";
+ $("articleEditorCard").style.display="block";
  updateStatusHint();
-
- document.querySelector('[data-tab="beritaPanel"]').click();
- window.scrollTo({top:0,behavior:"smooth"});
+ $("articleEditorCard").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
-/* UBAH STATUS BERITA */
 async function changeArticleStatus(id,newStatus){
  if(!["draft","published"].includes(newStatus))return;
-
  const article=articlesCache.find(item=>item.id===id);
  if(!article)return;
-
  const action=newStatus==="published"?"menerbitkan":"mengubah menjadi draft";
-
  if(!confirm(`Yakin ingin ${action} artikel "${article.title||"Tanpa judul"}"?`))return;
-
  try{
   requireAdmin();
-
-  await updateDoc(doc(db,"roman_yosi_news",id),{
-   status:newStatus,
-   updatedAt:new Date().toISOString()
-  });
-
-  showMessage(newStatus==="published"
-   ?"Artikel berhasil diterbitkan."
-   :"Artikel berhasil diubah menjadi draft.");
-
+  await updateDoc(doc(db,"roman_yosi_news",id),{status:newStatus,updatedAt:new Date().toISOString()});
+  showMessage(newStatus==="published"?"Artikel berhasil diterbitkan.":"Artikel berhasil diubah menjadi draft.");
   await loadArticles();
-
- }catch(error){
-  showMessage("Gagal mengubah status: "+error.message,true);
- }
+ }catch(error){showMessage("Gagal mengubah status: "+error.message,true);}
 }
-
-/* HAPUS BERITA */
 async function deleteArticle(id){
  const article=articlesCache.find(item=>item.id===id);
-
  if(!confirm(`Yakin ingin menghapus berita "${article?.title||"ini"}"?`))return;
-
  try{
   requireAdmin();
   await deleteDoc(doc(db,"roman_yosi_news",id));
-
   showMessage("Berita berhasil dihapus.");
   await loadArticles();
-
- }catch(error){
-  showMessage("Gagal menghapus berita: "+error.message,true);
- }
+ }catch(error){showMessage("Gagal menghapus berita: "+error.message,true);}
 }
-
 function resetForm(){
  $("articleForm").reset();
-
- editingId=null;
- oldImageUrl="";
-
+ editingId=null;oldImageUrl="";
  $("preview").removeAttribute("src");
  $("preview").style.display="none";
-
  $("articleHeading").textContent="Tulis Berita";
- $("cancelBtn").style.display="none";
-
  updateStatusHint();
 }
-
-$("cancelBtn").addEventListener("click",resetForm);
+$("cancelBtn").addEventListener("click",()=>{
+ resetForm();
+ $("articleEditorCard").style.display="none";
+});
 
 /* REKENING PEMBAYARAN */
 async function loadBankSettings(){
  try{
   requireAdmin();
-
-  const ref=doc(db,"ad_settings","payment");
-  const snap=await getDoc(ref);
-
+  const snap=await getDoc(doc(db,"ad_settings","payment"));
   if(snap.exists()){
    const data=snap.data();
-
    $("bankName").value=data.bankName||"";
    $("bankHolder").value=data.bankHolder||"";
    $("bankNumber").value=data.bankNumber||"";
    $("bankInstructions").value=data.instructions||"";
   }
- }catch(error){
-  console.error("Pengaturan rekening:",error);
- }
+ }catch(error){console.error("Pengaturan rekening:",error);}
 }
-
 $("bankForm").addEventListener("submit",async event=>{
  event.preventDefault();
-
  try{
   requireAdmin();
   $("saveBankBtn").disabled=true;
-
   await setDoc(doc(db,"ad_settings","payment"),{
    bankName:$("bankName").value.trim(),
    bankHolder:$("bankHolder").value.trim(),
@@ -1064,82 +806,42 @@ $("bankForm").addEventListener("submit",async event=>{
    instructions:$("bankInstructions").value.trim(),
    updatedAt:serverTimestamp()
   });
-
   showMessage("Pengaturan rekening berhasil disimpan.");
-
- }catch(error){
-  showMessage("Gagal menyimpan rekening: "+error.message,true);
- }finally{
-  $("saveBankBtn").disabled=false;
- }
+ }catch(error){showMessage("Gagal menyimpan rekening: "+error.message,true);}
+ finally{$("saveBankBtn").disabled=false;}
 });
 
 /* MANAJEMEN IKLAN */
 async function loadOrders(){
  $("orderList").textContent="Memuat pesanan iklan...";
-
  try{
   requireAdmin();
-
   const snapshot=await getDocs(ordersRef);
-
-  orders=snapshot.docs.map(item=>({
-   ...item.data(),
-   id:item.id
-  }));
-
-  orders.sort((a,b)=>{
-   return dateToMillis(b.createdAt)-dateToMillis(a.createdAt);
-  });
-
+  orders=snapshot.docs.map(item=>({...item.data(),id:item.id}));
+  orders.sort((a,b)=>dateToMillis(b.createdAt)-dateToMillis(a.createdAt));
   updateOrderStats();
-
-  if(!orders.length){
-   $("orderList").innerHTML="<div class='empty'>Belum ada pesanan iklan.</div>";
-   return;
-  }
-
+  if(!orders.length){$("orderList").innerHTML="<div class='empty'>Belum ada pesanan iklan.</div>";return;}
   $("orderList").innerHTML=orders.map(order=>renderOrder(order)).join("");
-
-  $("orderList").querySelectorAll("[data-save-order]").forEach(button=>{
-   button.addEventListener("click",()=>saveOrder(button.dataset.saveOrder));
-  });
-
-  $("orderList").querySelectorAll("[data-paid-order]").forEach(button=>{
-   button.addEventListener("click",()=>confirmPaid(button.dataset.paidOrder));
-  });
-
-  $("orderList").querySelectorAll("[data-reject-order]").forEach(button=>{
-   button.addEventListener("click",()=>rejectOrder(button.dataset.rejectOrder));
-  });
-
- }catch(error){
-  $("orderList").textContent="Gagal memuat pesanan: "+error.message;
- }
+  $("orderList").querySelectorAll("[data-save-order]").forEach(button=>button.addEventListener("click",()=>saveOrder(button.dataset.saveOrder)));
+  $("orderList").querySelectorAll("[data-paid-order]").forEach(button=>button.addEventListener("click",()=>confirmPaid(button.dataset.paidOrder)));
+  $("orderList").querySelectorAll("[data-reject-order]").forEach(button=>button.addEventListener("click",()=>rejectOrder(button.dataset.rejectOrder)));
+ }catch(error){$("orderList").textContent="Gagal memuat pesanan: "+error.message;}
 }
-
 function updateOrderStats(){
  const total=orders.length;
  const unpaid=orders.filter(o=>o.paymentStatus!=="paid"&&o.status!=="rejected").length;
  const paid=orders.filter(o=>o.paymentStatus==="paid").length;
  const rejected=orders.filter(o=>o.status==="rejected").length;
-
  $("totalOrders").textContent=total;
  $("unpaidOrders").textContent=unpaid;
  $("paidOrders").textContent=paid;
  $("rejectedOrders").textContent=rejected;
-
  $("dashboardOrders").textContent=total;
  $("dashboardPaid").textContent=paid;
 }
-
 function renderOrder(order){
- const price=order.price||"";
- const paymentInfo=order.paymentInfo||"";
- const created=formatDate(order.createdAt);
-
- return `
- <div class="order">
+ const id=escapeHTML(order.id);
+ return `<div class="order">
   <h3>${escapeHTML(order.campaignTitle||"Pesanan iklan")}</h3>
   <p><b>Pengiklan:</b> ${escapeHTML(order.advertiserName||"-")}</p>
   <p><b>Usaha:</b> ${escapeHTML(order.businessName||"-")}</p>
@@ -1148,115 +850,68 @@ function renderOrder(order){
   <p><b>Posisi:</b> ${escapeHTML(order.placement||"-")}</p>
   <p><b>Durasi:</b> ${escapeHTML(order.durationDays||"-")} hari</p>
   <p><b>Status:</b> ${escapeHTML(order.status||"pending")} · ${escapeHTML(order.paymentStatus||"unpaid")}</p>
-  <p><b>Tanggal pesanan:</b> ${escapeHTML(created)}</p>
-
+  <p><b>Tanggal pesanan:</b> ${escapeHTML(formatDate(order.createdAt))}</p>
   ${order.imageUrl?`<p><a href="${escapeHTML(order.imageUrl)}" target="_blank" rel="noopener">Lihat gambar iklan</a></p>`:""}
   ${order.targetUrl?`<p><a href="${escapeHTML(order.targetUrl)}" target="_blank" rel="noopener">Buka tujuan iklan</a></p>`:""}
-
   <hr>
-  <label for="price-${escapeHTML(order.id)}">Harga iklan (Rupiah)</label>
-  <input type="number" min="1" step="1000" id="price-${escapeHTML(order.id)}" value="${escapeHTML(price)}" placeholder="Contoh: 500000">
-
-  <label for="payment-${escapeHTML(order.id)}">Instruksi pembayaran untuk pengiklan</label>
-  <textarea id="payment-${escapeHTML(order.id)}" style="min-height:90px">${escapeHTML(paymentInfo)}</textarea>
-
+  <label for="price-${id}">Harga iklan (Rupiah)</label>
+  <input type="number" min="1" step="1000" id="price-${id}" value="${escapeHTML(order.price||"")}" placeholder="Contoh: 500000">
+  <label for="payment-${id}">Instruksi pembayaran untuk pengiklan</label>
+  <textarea id="payment-${id}" style="min-height:90px">${escapeHTML(order.paymentInfo||"")}</textarea>
   <div class="order-actions">
-   <button type="button" class="primary" data-save-order="${escapeHTML(order.id)}">Simpan Harga dan Instruksi</button>
-   <button type="button" class="success" data-paid-order="${escapeHTML(order.id)}" ${order.paymentStatus==="paid"||order.status==="rejected"?"disabled":""}>Konfirmasi Lunas dan Setujui</button>
-   <button type="button" class="danger" data-reject-order="${escapeHTML(order.id)}" ${order.paymentStatus==="paid"||order.status==="rejected"?"disabled":""}>Tolak Pesanan</button>
+   <button type="button" class="primary" data-save-order="${id}">Simpan Harga dan Instruksi</button>
+   <button type="button" class="success" data-paid-order="${id}" ${order.paymentStatus==="paid"||order.status==="rejected"?"disabled":""}>Konfirmasi Lunas dan Setujui</button>
+   <button type="button" class="danger" data-reject-order="${id}" ${order.paymentStatus==="paid"||order.status==="rejected"?"disabled":""}>Tolak Pesanan</button>
   </div>
  </div>`;
 }
-
 async function saveOrder(id){
  try{
   requireAdmin();
-
   const order=orders.find(item=>item.id===id);
   if(!order)throw new Error("Pesanan tidak ditemukan.");
   if(order.status==="rejected")throw new Error("Pesanan ini sudah ditolak.");
-
   const price=Number($("price-"+id).value);
   const paymentInfo=$("payment-"+id).value.trim();
-
   if(!Number.isFinite(price)||price<=0)throw new Error("Masukkan harga iklan yang valid.");
   if(!paymentInfo)throw new Error("Isi instruksi pembayaran.");
-
-  await updateDoc(doc(db,"ad_orders",id),{
-   price,
-   paymentInfo,
-   status:order.paymentStatus==="paid"?"approved":"awaiting_payment",
-   updatedAt:serverTimestamp()
-  });
-
+  await updateDoc(doc(db,"ad_orders",id),{price,paymentInfo,status:order.paymentStatus==="paid"?"approved":"awaiting_payment",updatedAt:serverTimestamp()});
   showMessage("Harga dan instruksi pembayaran berhasil disimpan.");
   await loadOrders();
-
- }catch(error){
-  showMessage("Gagal menyimpan pesanan: "+error.message,true);
- }
+ }catch(error){showMessage("Gagal menyimpan pesanan: "+error.message,true);}
 }
-
 async function confirmPaid(id){
  const order=orders.find(item=>item.id===id);
  if(!order)return;
-
  if(!confirm("Pastikan uang benar-benar sudah masuk ke rekening. Konfirmasi pembayaran lunas dan setujui iklan ini?"))return;
-
  try{
   requireAdmin();
-
   const price=Number($("price-"+id).value||order.price||0);
   if(price<=0)throw new Error("Isi harga iklan sebelum menyetujui.");
-
   await updateDoc(doc(db,"ad_orders",id),{
-   price,
-   paymentInfo:$("payment-"+id).value.trim(),
-   paymentStatus:"paid",
-   status:"approved",
-   paidAt:serverTimestamp(),
-   updatedAt:serverTimestamp()
+   price,paymentInfo:$("payment-"+id).value.trim(),
+   paymentStatus:"paid",status:"approved",
+   paidAt:serverTimestamp(),updatedAt:serverTimestamp()
   });
-
   showMessage("Pembayaran ditandai lunas dan pesanan disetujui.");
   await loadOrders();
-
- }catch(error){
-  showMessage("Gagal mengonfirmasi pembayaran: "+error.message,true);
- }
+ }catch(error){showMessage("Gagal mengonfirmasi pembayaran: "+error.message,true);}
 }
-
 async function rejectOrder(id){
  const order=orders.find(item=>item.id===id);
  if(!order)return;
-
- if(order.paymentStatus==="paid"){
-  showMessage("Pesanan yang sudah lunas tidak dapat ditolak dari tombol ini.",true);
-  return;
- }
-
+ if(order.paymentStatus==="paid"){showMessage("Pesanan yang sudah lunas tidak dapat ditolak dari tombol ini.",true);return;}
  if(!confirm("Yakin ingin menolak pesanan iklan ini?"))return;
-
  try{
   requireAdmin();
-
-  await updateDoc(doc(db,"ad_orders",id),{
-   status:"rejected",
-   rejectedAt:serverTimestamp(),
-   updatedAt:serverTimestamp()
-  });
-
+  await updateDoc(doc(db,"ad_orders",id),{status:"rejected",rejectedAt:serverTimestamp(),updatedAt:serverTimestamp()});
   showMessage("Pesanan iklan telah ditolak.");
   await loadOrders();
-
- }catch(error){
-  showMessage("Gagal menolak pesanan: "+error.message,true);
- }
+ }catch(error){showMessage("Gagal menolak pesanan: "+error.message,true);}
 }
 
 /* MUAT ULANG */
 $("refreshOrders").addEventListener("click",loadOrders);
-
 $("refreshDashboard").addEventListener("click",async()=>{
  await loadArticles();
  await loadOrders();
@@ -1264,9 +919,7 @@ $("refreshDashboard").addEventListener("click",async()=>{
  showMessage("Data dashboard berhasil dimuat ulang.");
 });
 
-/* KONDISI AWAL FORM */
 updateStatusHint();
 </script>
-
 </body>
 </html>
