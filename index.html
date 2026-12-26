@@ -101,7 +101,7 @@ input:focus-visible{
  outline-offset:3px;
 }
 
-button{font-family:inherit}
+button{font-family:inherit;cursor:pointer}
 
 header{
  background:#101820;
@@ -152,9 +152,7 @@ nav a{
 }
 
 nav a:hover,
-nav a.profile-nav{
- color:#e8c36b;
-}
+nav a.profile-nav{color:#e8c36b}
 
 nav a.admin-link{
  color:#e8c36b;
@@ -213,7 +211,6 @@ nav a.admin-link:hover{
  border-radius:7px;
  padding:12px 18px;
  font-weight:bold;
- cursor:pointer;
 }
 
 .install-button:hover{background:#f0d58e}
@@ -225,7 +222,6 @@ nav a.admin-link:hover{
  border-radius:7px;
  padding:11px 15px;
  font-weight:bold;
- cursor:pointer;
 }
 
 .connection{
@@ -251,7 +247,6 @@ nav a.admin-link:hover{
  border:0;
  border-radius:6px;
  padding:9px 14px;
- cursor:pointer;
 }
 
 /* PROFIL ROMAN YOSI */
@@ -341,7 +336,6 @@ nav a.admin-link:hover{
  color:white;
  border:0;
  border-radius:7px;
- cursor:pointer;
  font-weight:bold;
 }
 
@@ -388,7 +382,6 @@ nav a.admin-link:hover{
  background:white;
  padding:10px 15px;
  border-radius:20px;
- cursor:pointer;
  font-size:13px;
 }
 
@@ -455,7 +448,6 @@ nav a.admin-link:hover{
  padding:0;
  font-weight:bold;
  font-size:13px;
- cursor:pointer;
 }
 
 .article button:hover{text-decoration:underline}
@@ -478,7 +470,6 @@ nav a.admin-link:hover{
  color:white;
  border:0;
  border-radius:7px;
- cursor:pointer;
  font-weight:bold;
 }
 
@@ -522,7 +513,6 @@ nav a.admin-link:hover{
  padding:10px 16px;
  border:0;
  border-radius:7px;
- cursor:pointer;
 }
 
 .date{
@@ -531,7 +521,7 @@ nav a.admin-link:hover{
  margin-bottom:10px;
 }
 
-/* TOMBOL BERBAGI ARTIKEL */
+/* BERBAGI ARTIKEL */
 
 .share-section{
  margin-top:25px;
@@ -562,28 +552,12 @@ nav a.admin-link:hover{
  text-decoration:none;
  font-size:13px;
  font-weight:bold;
- cursor:pointer;
 }
 
-.share-whatsapp{
- background:#168b50;
- color:white;
-}
-
-.share-facebook{
- background:#1877f2;
- color:white;
-}
-
-.share-copy{
- background:#101820;
- color:#e8c36b;
-}
-
-.share-native{
- background:#f0f0f0;
- color:#20242b;
-}
+.share-whatsapp{background:#168b50;color:white}
+.share-facebook{background:#1877f2;color:white}
+.share-copy{background:#101820;color:#e8c36b}
+.share-native{background:#f0f0f0;color:#20242b}
 
 .share-button:hover{
  opacity:.88;
@@ -795,9 +769,7 @@ footer a{
   grid-template-columns:1fr;
  }
 
- .share-button{
-  width:100%;
- }
+ .share-button{width:100%}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -1003,9 +975,7 @@ footer a{
    silakan kunjungi halaman kontak.
   </p>
 
-  <p>
-   <a href="kontak.html">Hubungi Roman Yosi News →</a>
-  </p>
+  <p><a href="kontak.html">Hubungi Roman Yosi News →</a></p>
 
   <p>
    Website:
@@ -1153,7 +1123,10 @@ footer a{
 
 <script type="module">
 
-/* FIREBASE - KONFIGURASI LAMA DIPERTAHANKAN */
+/* =========================================
+   FIREBASE
+   KOLEKSI LAMA TETAP DIPERTAHANKAN
+========================================= */
 
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
@@ -1162,13 +1135,20 @@ import {
  getFirestore,
  collection,
  getDocs,
+ getDoc,
+ doc,
  query,
  where
 } from
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
+/*
+  Pastikan apiKey sesuai dengan Firebase Console.
+  Project ID dan koleksi tidak diubah.
+*/
+
 const firebaseConfig = {
- apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0Z0Mel_CfJcDh8vFQ",
+ apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
  authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
  projectId: "project-64e53280-0320-4925-817",
  storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
@@ -1180,7 +1160,9 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-/* ELEMEN WEBSITE */
+/* =========================================
+   ELEMEN WEBSITE
+========================================= */
 
 const grid = document.getElementById("articleGrid");
 const emptyMessage = document.getElementById("emptyMessage");
@@ -1202,7 +1184,9 @@ const defaultCanonical =
 document.getElementById("year").textContent =
  new Date().getFullYear();
 
-/* SERVICE WORKER */
+/* =========================================
+   SERVICE WORKER
+========================================= */
 
 if ("serviceWorker" in navigator) {
  window.addEventListener("load", async () => {
@@ -1224,7 +1208,9 @@ if ("serviceWorker" in navigator) {
  });
 }
 
-/* PWA INSTALLATION */
+/* =========================================
+   PWA INSTALLATION
+========================================= */
 
 let deferredInstallPrompt = null;
 
@@ -1267,8 +1253,7 @@ installButton.addEventListener("click", async () => {
  if (!deferredInstallPrompt) {
   installGuide.style.display = "block";
   installGuideText.textContent =
-   "Browser belum menyediakan pemasangan otomatis. " +
-   "Periksa manifest, ikon aplikasi, Service Worker, dan dukungan browser.";
+   "Browser belum menyediakan pemasangan otomatis. Periksa manifest, ikon aplikasi, Service Worker, dan dukungan browser.";
   return;
  }
 
@@ -1306,8 +1291,7 @@ helpInstallButton.addEventListener("click", () => {
 
  if (/android/i.test(navigator.userAgent)) {
   installGuideText.textContent =
-   "Buka menu titik tiga Chrome (⋮). Jika tersedia, pilih Instal aplikasi " +
-   "atau Tambahkan ke layar utama.";
+   "Buka menu titik tiga Chrome (⋮). Jika tersedia, pilih Instal aplikasi atau Tambahkan ke layar utama.";
  } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
   installGuideText.textContent =
    "Buka menu Bagikan pada Safari, lalu pilih Tambahkan ke Layar Utama.";
@@ -1321,7 +1305,9 @@ closeInstallGuide.addEventListener("click", () => {
  installGuide.style.display = "none";
 });
 
-/* STATUS KONEKSI */
+/* =========================================
+   STATUS KONEKSI
+========================================= */
 
 function updateConnectionStatus() {
  const status = document.getElementById("connectionStatus");
@@ -1335,13 +1321,18 @@ window.addEventListener("online", updateConnectionStatus);
 window.addEventListener("offline", updateConnectionStatus);
 updateConnectionStatus();
 
-/* DATA ARTIKEL */
+/* =========================================
+   DATA ARTIKEL
+========================================= */
 
 let allArticles = [];
 let selectedCategory = "Semua";
 let isLoading = false;
+let currentArticleId = null;
 
-/* AMANKAN TEKS HTML */
+/* =========================================
+   AMANKAN TEKS HTML
+========================================= */
 
 function escapeHTML(value = "") {
  return String(value).replace(/[&<>"']/g, char => ({
@@ -1353,7 +1344,9 @@ function escapeHTML(value = "") {
  })[char]);
 }
 
-/* VALIDASI GAMBAR HTTPS */
+/* =========================================
+   VALIDASI GAMBAR HTTPS
+========================================= */
 
 function safeImageURL(value) {
  if (typeof value !== "string" || !value.trim()) return "";
@@ -1371,7 +1364,9 @@ function safeImageURL(value) {
  return "";
 }
 
-/* PEMBACAAN TANGGAL */
+/* =========================================
+   PEMBACAAN TANGGAL
+========================================= */
 
 function getDateValue(value) {
  if (!value) return null;
@@ -1403,8 +1398,6 @@ function getDateValue(value) {
   : null;
 }
 
-/* FORMAT TANGGAL */
-
 function formatDate(value) {
  const date = getDateValue(value);
 
@@ -1422,7 +1415,9 @@ function getSortDate(value) {
  return date ? date.getTime() : 0;
 }
 
-/* RINGKASAN ARTIKEL */
+/* =========================================
+   RINGKASAN ARTIKEL
+========================================= */
 
 function makeExcerpt(value, limit = 150) {
  const text = String(value || "").replace(/\s+/g," ").trim();
@@ -1432,7 +1427,9 @@ function makeExcerpt(value, limit = 150) {
   : text;
 }
 
-/* BUAT TAUTAN LANGSUNG ARTIKEL */
+/* =========================================
+   TAUTAN LANGSUNG ARTIKEL
+========================================= */
 
 function getArticleURL(articleId) {
  const url = new URL(defaultCanonical);
@@ -1442,16 +1439,18 @@ function getArticleURL(articleId) {
  return url.href;
 }
 
-/* PERBARUI JUMLAH BERITA */
+/* =========================================
+   JUMLAH BERITA
+========================================= */
 
 function updateNewsCount() {
- if (!totalNewsElement) return;
-
  totalNewsElement.textContent =
   new Intl.NumberFormat("id-ID").format(allArticles.length);
 }
 
-/* FILTER DAN TAMPILKAN ARTIKEL */
+/* =========================================
+   FILTER DAN TAMPILKAN ARTIKEL
+========================================= */
 
 function renderArticles() {
  updateNewsCount();
@@ -1524,145 +1523,100 @@ function renderArticles() {
  }).join("");
 }
 
-/* PERBARUI METADATA HALAMAN */
+/* =========================================
+   METADATA ARTIKEL
+========================================= */
 
-function updateArticleMetadata(article) {
- const title = article.title || "Berita Roman Yosi News";
- const description = makeExcerpt(
-  article.content || title,
-  155
- );
+function setMeta(selector, attribute, value) {
+ const element = document.querySelector(selector);
 
- document.title = title + " | Roman Yosi News";
-
- const descriptionMeta =
-  document.querySelector('meta[name="description"]');
-
- if (descriptionMeta) {
-  descriptionMeta.setAttribute("content", description);
- }
-
- const canonical =
-  document.querySelector('link[rel="canonical"]');
-
- if (canonical) {
-  canonical.href = getArticleURL(article.id);
- }
-
- const ogTitle =
-  document.querySelector('meta[property="og:title"]');
-
- const ogDescription =
-  document.querySelector('meta[property="og:description"]');
-
- const ogURL =
-  document.querySelector('meta[property="og:url"]');
-
- const ogImage =
-  document.querySelector('meta[property="og:image"]');
-
- const twitterTitle =
-  document.querySelector('meta[name="twitter:title"]');
-
- const twitterDescription =
-  document.querySelector('meta[name="twitter:description"]');
-
- const twitterImage =
-  document.querySelector('meta[name="twitter:image"]');
-
- const imageURL = safeImageURL(article.imageUrl || "");
-
- if (ogTitle) ogTitle.content = title;
- if (ogDescription) ogDescription.content = description;
- if (ogURL) ogURL.content = getArticleURL(article.id);
-
- if (ogImage && imageURL) {
-  ogImage.content = imageURL;
- }
-
- if (twitterTitle) twitterTitle.content = title;
- if (twitterDescription) twitterDescription.content = description;
-
- if (twitterImage && imageURL) {
-  twitterImage.content = imageURL;
+ if (element) {
+  element.setAttribute(attribute, value);
  }
 }
 
-/* KEMBALIKAN METADATA HALAMAN UTAMA */
+function updateArticleMetadata(article) {
+ const title = article.title || "Berita Roman Yosi News";
+ const description = makeExcerpt(article.content || title, 155);
+ const imageURL = safeImageURL(article.imageUrl || "");
+ const articleURL = getArticleURL(article.id);
+
+ document.title = title + " | Roman Yosi News";
+
+ setMeta('meta[name="description"]', "content", description);
+ setMeta('meta[property="og:title"]', "content", title);
+ setMeta('meta[property="og:description"]', "content", description);
+ setMeta('meta[property="og:url"]', "content", articleURL);
+ setMeta('meta[name="twitter:title"]', "content", title);
+ setMeta('meta[name="twitter:description"]', "content", description);
+
+ if (imageURL) {
+  setMeta('meta[property="og:image"]', "content", imageURL);
+  setMeta('meta[name="twitter:image"]', "content", imageURL);
+ }
+
+ setMeta('link[rel="canonical"]', "href", articleURL);
+}
+
+/* =========================================
+   KEMBALIKAN METADATA HALAMAN UTAMA
+========================================= */
 
 function restoreDefaultMetadata() {
  document.title = defaultPageTitle;
 
- const descriptionMeta =
-  document.querySelector('meta[name="description"]');
+ setMeta('meta[name="description"]', "content", defaultDescription);
 
- if (descriptionMeta) {
-  descriptionMeta.setAttribute("content", defaultDescription);
- }
+ setMeta(
+  'meta[property="og:title"]',
+  "content",
+  "Roman Yosi News | Berita Musik dan Hiburan"
+ );
 
- const canonical =
-  document.querySelector('link[rel="canonical"]');
+ setMeta(
+  'meta[property="og:description"]',
+  "content",
+  "Berita musik, hiburan, tokoh, karya, budaya, dan informasi Indonesia."
+ );
 
- if (canonical) {
-  canonical.href = defaultCanonical;
- }
+ setMeta('meta[property="og:url"]', "content", defaultCanonical);
 
- const ogTitle =
-  document.querySelector('meta[property="og:title"]');
+ setMeta(
+  'meta[property="og:image"]',
+  "content",
+  "https://raw.githubusercontent.com/Roman-Yosi/Poto-roman-yosi/main/final-image%20(4).jpg"
+ );
 
- const ogDescription =
-  document.querySelector('meta[property="og:description"]');
+ setMeta('meta[name="twitter:title"]', "content", "Roman Yosi News");
 
- const ogURL =
-  document.querySelector('meta[property="og:url"]');
+ setMeta(
+  'meta[name="twitter:description"]',
+  "content",
+  "Berita musik, hiburan, tokoh, dan informasi Indonesia."
+ );
 
- const ogImage =
-  document.querySelector('meta[property="og:image"]');
+ setMeta(
+  'meta[name="twitter:image"]',
+  "content",
+  "https://raw.githubusercontent.com/Roman-Yosi/Poto-roman-yosi/main/final-image%20(4).jpg"
+ );
 
- const twitterTitle =
-  document.querySelector('meta[name="twitter:title"]');
-
- const twitterDescription =
-  document.querySelector('meta[name="twitter:description"]');
-
- const twitterImage =
-  document.querySelector('meta[name="twitter:image"]');
-
- if (ogTitle) {
-  ogTitle.content = "Roman Yosi News | Berita Musik dan Hiburan";
- }
-
- if (ogDescription) {
-  ogDescription.content =
-   "Berita musik, hiburan, tokoh, karya, budaya, dan informasi Indonesia.";
- }
-
- if (ogURL) ogURL.content = defaultCanonical;
-
- if (ogImage) {
-  ogImage.content =
-   "https://raw.githubusercontent.com/Roman-Yosi/Poto-roman-yosi/main/final-image%20(4).jpg";
- }
-
- if (twitterTitle) twitterTitle.content = "Roman Yosi News";
-
- if (twitterDescription) {
-  twitterDescription.content =
-   "Berita musik, hiburan, tokoh, dan informasi Indonesia.";
- }
-
- if (twitterImage) {
-  twitterImage.content =
-   "https://raw.githubusercontent.com/Roman-Yosi/Poto-roman-yosi/main/final-image%20(4).jpg";
- }
+ setMeta('link[rel="canonical"]', "href", defaultCanonical);
 }
 
-/* DETAIL ARTIKEL DAN TAUTAN LANGSUNG */
+/* =========================================
+   TAMPILKAN DETAIL ARTIKEL
+========================================= */
 
 function openArticle(id, updateURL = true, shouldScroll = true) {
  const article = allArticles.find(item => item.id === id);
 
- if (!article) return;
+ if (!article) {
+  console.warn("Artikel tidak ditemukan di daftar:", id);
+  return false;
+ }
+
+ currentArticleId = article.id;
 
  const imageURL = safeImageURL(article.imageUrl || "");
 
@@ -1677,9 +1631,7 @@ function openArticle(id, updateURL = true, shouldScroll = true) {
 
  const whatsappURL =
   "https://wa.me/?text=" +
-  encodeURIComponent(
-   shareTitle + "\n\nBaca selengkapnya:\n" + articleURL
-  );
+  encodeURIComponent(shareTitle + "\n\nBaca selengkapnya:\n" + articleURL);
 
  const facebookURL =
   "https://www.facebook.com/sharer/sharer.php?u=" +
@@ -1702,9 +1654,7 @@ function openArticle(id, updateURL = true, shouldScroll = true) {
 
   ${image}
 
-  <div id="detailContent">
-   ${escapeHTML(article.content || "")}
-  </div>
+  <div id="detailContent">${escapeHTML(article.content || "")}</div>
 
   <div class="share-section">
    <h3>Bagikan Berita Ini</h3>
@@ -1747,17 +1697,11 @@ function openArticle(id, updateURL = true, shouldScroll = true) {
 
    </div>
 
-   <span
-    class="share-status"
-    id="shareStatus"
-    aria-live="polite"
-   ></span>
+   <span class="share-status" id="shareStatus" aria-live="polite"></span>
   </div>
  `;
 
  detailSection.style.display = "block";
-
- /* PERBARUI ALAMAT ARTIKEL */
 
  if (updateURL) {
   const currentId =
@@ -1782,28 +1726,90 @@ function openArticle(id, updateURL = true, shouldScroll = true) {
    block:"start"
   });
  }
+
+ return true;
 }
 
-/* SALIN TAUTAN DAN BAGIKAN MELALUI MENU PERANGKAT */
+/* =========================================
+   AMBIL ARTIKEL BERDASARKAN ID
+   FALLBACK UNTUK TAUTAN LANGSUNG
+========================================= */
+
+async function fetchArticleById(articleId) {
+ if (!articleId) return null;
+
+ const existing = allArticles.find(item => item.id === articleId);
+
+ if (existing) return existing;
+
+ try {
+  const articleRef = doc(db, "roman_yosi_news", articleId);
+  const articleSnapshot = await getDoc(articleRef);
+
+  if (!articleSnapshot.exists()) {
+   console.warn("Dokumen Firestore tidak ditemukan:", articleId);
+   return null;
+  }
+
+  const data = articleSnapshot.data();
+
+  /*
+    Artikel yang belum diterbitkan tidak boleh ditampilkan
+    kepada pengunjung umum.
+  */
+
+  if (data.status !== "published") {
+   console.warn("Artikel belum berstatus published:", articleId);
+   return null;
+  }
+
+  /*
+    ID dokumen Firestore selalu menjadi ID utama.
+    Data id dari field dokumen tidak boleh menimpanya.
+  */
+
+  const article = {
+   ...data,
+   id:articleSnapshot.id
+  };
+
+  allArticles = [
+   article,
+   ...allArticles.filter(item => item.id !== article.id)
+  ];
+
+  allArticles.sort((a,b) =>
+   getSortDate(b.createdAt) - getSortDate(a.createdAt)
+  );
+
+  renderArticles();
+
+  return article;
+
+ } catch(error) {
+  console.error("Gagal mengambil artikel berdasarkan ID:", error);
+  return null;
+ }
+}
+
+/* =========================================
+   SALIN TAUTAN DAN BAGIKAN
+========================================= */
 
 detailArticle.addEventListener("click", async event => {
-
  const copyButton = event.target.closest("#copyArticleLink");
  const nativeButton = event.target.closest("#nativeShareArticle");
 
  if (!copyButton && !nativeButton) return;
 
- const articleId =
-  new URL(window.location.href).searchParams.get("berita");
-
- const article = allArticles.find(item => item.id === articleId);
+ const article = allArticles.find(
+  item => item.id === currentArticleId
+ );
 
  const status = document.getElementById("shareStatus");
 
  if (!article) {
-  if (status) {
-   status.textContent = "Tautan artikel tidak ditemukan.";
-  }
+  if (status) status.textContent = "Tautan artikel tidak ditemukan.";
   return;
  }
 
@@ -1819,21 +1825,16 @@ detailArticle.addEventListener("click", async event => {
      url:shareURL
     });
 
-    if (status) {
-     status.textContent = "Menu berbagi telah dibuka.";
-    }
+    if (status) status.textContent = "Menu berbagi telah dibuka.";
+
    } catch(error) {
-    if (error.name !== "AbortError") {
-     if (status) {
-      status.textContent = "Berbagi tidak dapat dilakukan.";
-     }
+    if (error.name !== "AbortError" && status) {
+     status.textContent = "Berbagi tidak dapat dilakukan.";
     }
    }
-  } else {
-   if (status) {
-    status.textContent =
-     "Browser tidak mendukung menu berbagi. Gunakan tombol WhatsApp atau Facebook.";
-   }
+  } else if (status) {
+   status.textContent =
+    "Browser tidak mendukung menu berbagi. Gunakan tombol WhatsApp atau Facebook.";
   }
 
   return;
@@ -1843,9 +1844,8 @@ detailArticle.addEventListener("click", async event => {
   try {
    await navigator.clipboard.writeText(shareURL);
 
-   if (status) {
-    status.textContent = "Tautan berita berhasil disalin.";
-   }
+   if (status) status.textContent = "Tautan berita berhasil disalin.";
+
   } catch(error) {
    try {
     const temporaryInput = document.createElement("textarea");
@@ -1866,6 +1866,7 @@ detailArticle.addEventListener("click", async event => {
       ? "Tautan berita berhasil disalin."
       : "Salin alamat berita dari bilah alamat browser.";
     }
+
    } catch(copyError) {
     if (status) {
      status.textContent =
@@ -1876,7 +1877,9 @@ detailArticle.addEventListener("click", async event => {
  }
 });
 
-/* KLIK BACA SELENGKAPNYA */
+/* =========================================
+   KLIK BACA SELENGKAPNYA
+========================================= */
 
 grid.addEventListener("click", event => {
  const button = event.target.closest("[data-open]");
@@ -1886,11 +1889,14 @@ grid.addEventListener("click", event => {
  openArticle(button.dataset.open);
 });
 
-/* TUTUP DETAIL ARTIKEL */
+/* =========================================
+   TUTUP DETAIL ARTIKEL
+========================================= */
 
 function closeArticleDetail(removeURL = true, shouldScroll = true) {
  detailSection.style.display = "none";
  detailArticle.innerHTML = "";
+ currentArticleId = null;
 
  if (removeURL) {
   const currentURL = new URL(window.location.href);
@@ -1910,41 +1916,46 @@ function closeArticleDetail(removeURL = true, shouldScroll = true) {
 
  if (shouldScroll) {
   document.getElementById("berita").scrollIntoView({
-   behavior:window.matchMedia("(prefers-reduced-motion, reduce)").matches
+   behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ? "auto"
     : "smooth"
   });
  }
 }
 
-/* TOMBOL KEMBALI */
-
 document.getElementById("closeDetail").addEventListener("click", () => {
  closeArticleDetail(true, true);
 });
 
-/* DUKUNGAN TOMBOL BACK BROWSER */
+/* =========================================
+   TOMBOL BACK BROWSER
+========================================= */
 
-window.addEventListener("popstate", () => {
+window.addEventListener("popstate", async () => {
  const params = new URLSearchParams(window.location.search);
  const articleId = params.get("berita");
 
  if (articleId) {
-  const articleExists = allArticles.some(
-   article => article.id === articleId
-  );
+  let article = allArticles.find(item => item.id === articleId);
 
-  if (articleExists) {
+  if (!article) {
+   article = await fetchArticleById(articleId);
+  }
+
+  if (article) {
    openArticle(articleId, false, false);
   } else {
    closeArticleDetail(false, false);
   }
+
  } else {
   closeArticleDetail(false, false);
  }
 });
 
-/* FILTER KATEGORI */
+/* =========================================
+   FILTER KATEGORI
+========================================= */
 
 categoriesContainer.addEventListener("click", event => {
  const button = event.target.closest("button[data-category]");
@@ -1963,7 +1974,9 @@ categoriesContainer.addEventListener("click", event => {
  renderArticles();
 });
 
-/* PENCARIAN */
+/* =========================================
+   PENCARIAN
+========================================= */
 
 document.getElementById("searchForm").addEventListener("submit", event => {
  event.preventDefault();
@@ -1972,28 +1985,85 @@ document.getElementById("searchForm").addEventListener("submit", event => {
 
 searchInput.addEventListener("input", renderArticles);
 
-/* AMBIL ARTIKEL FIRESTORE */
-/* Koleksi dan filter status lama tetap dipertahankan */
+/* =========================================
+   PESAN ARTIKEL TIDAK DITEMUKAN
+========================================= */
+
+function showArticleNotFound(articleId) {
+ detailSection.style.display = "none";
+ detailArticle.innerHTML = "";
+ currentArticleId = null;
+
+ grid.innerHTML = `
+  <div class="loading">
+   <strong>Artikel tidak ditemukan atau belum tersedia.</strong>
+   <p>
+    Artikel dengan ID
+    <strong>${escapeHTML(articleId)}</strong>
+    tidak ditemukan, belum diterbitkan, atau tidak dapat diakses.
+   </p>
+   <p>
+    Silakan kembali ke halaman berita untuk membaca artikel lainnya.
+   </p>
+   <button id="backToNews" class="retry-button" type="button">
+    Kembali ke Daftar Berita
+   </button>
+  </div>
+ `;
+
+ emptyMessage.style.display = "none";
+
+ const backButton = document.getElementById("backToNews");
+
+ if (backButton) {
+  backButton.addEventListener("click", () => {
+   closeArticleDetail(true, false);
+   renderArticles();
+   document.getElementById("berita").scrollIntoView({
+    behavior:"smooth"
+   });
+  });
+ }
+}
+
+/* =========================================
+   MEMUAT ARTIKEL FIRESTORE
+   KOLEKSI DAN FILTER STATUS DIPERTAHANKAN
+========================================= */
 
 async function loadArticles() {
  if (isLoading) return;
 
  isLoading = true;
 
- grid.innerHTML = '<div class="loading">Sedang memuat berita...</div>';
+ grid.innerHTML =
+  '<div class="loading">Sedang memuat berita...</div>';
+
  emptyMessage.style.display = "none";
 
  try {
+  /*
+    Query utama: hanya artikel published.
+    Nama koleksi tetap roman_yosi_news.
+  */
+
   const articlesQuery = query(
-   collection(db,"roman_yosi_news"),
-   where("status","==","published")
+   collection(db, "roman_yosi_news"),
+   where("status", "==", "published")
   );
 
   const snapshot = await getDocs(articlesQuery);
 
+  /*
+    PENTING:
+    Data dokumen ditulis lebih dahulu.
+    ID Firestore ditulis terakhir agar tidak tertimpa
+    oleh field id yang mungkin ada di dalam dokumen.
+  */
+
   allArticles = snapshot.docs.map(item => ({
-   id:item.id,
-   ...item.data()
+   ...item.data(),
+   id:item.id
   }));
 
   allArticles.sort((a,b) =>
@@ -2002,39 +2072,64 @@ async function loadArticles() {
 
   renderArticles();
 
-  /* BUKA ARTIKEL DARI TAUTAN LANGSUNG */
+  /*
+    Buka artikel jika halaman diakses melalui:
+    ?berita=ID_DOKUMEN
+  */
 
   const params = new URLSearchParams(window.location.search);
   const articleId = params.get("berita");
 
   if (articleId) {
-   const articleExists = allArticles.some(
-    article => article.id === articleId
+   let article = allArticles.find(
+    item => item.id === articleId
    );
 
-   if (articleExists) {
-    openArticle(articleId, false, true);
-   } else {
-    detailSection.style.display = "none";
+   /*
+     Jika tidak ditemukan dalam hasil query,
+     coba ambil langsung berdasarkan ID dokumen.
+   */
 
-    grid.innerHTML = `
-     <div class="loading">
-      Artikel tidak ditemukan atau belum tersedia.
-      <p>
-       Silakan kembali ke daftar berita untuk membaca artikel lainnya.
-      </p>
-     </div>
-    `;
+   if (!article) {
+    article = await fetchArticleById(articleId);
+   }
+
+   if (article) {
+    openArticle(article.id, false, true);
+   } else {
+    showArticleNotFound(articleId);
    }
   }
 
+  console.log(
+   "Roman Yosi News: jumlah artikel published:",
+   allArticles.length
+  );
+
  } catch(error) {
-  console.error("Kesalahan memuat berita:",error);
+  console.error("Kesalahan memuat berita:", error);
+
+  let errorMessage =
+   "Periksa koneksi internet, konfigurasi Firebase, dan aturan Firestore.";
+
+  if (error.code === "permission-denied") {
+   errorMessage =
+    "Akses Firestore ditolak. Periksa Firestore Security Rules agar pengunjung dapat membaca artikel published.";
+  } else if (error.code === "unavailable") {
+   errorMessage =
+    "Layanan Firestore sedang tidak tersedia. Periksa koneksi internet dan coba kembali.";
+  } else if (error.code === "failed-precondition") {
+   errorMessage =
+    "Permintaan Firestore memerlukan pemeriksaan konfigurasi atau indeks.";
+  } else if (error.code === "unauthenticated") {
+   errorMessage =
+    "Permintaan tidak dapat diakses. Periksa konfigurasi Firebase.";
+  }
 
   grid.innerHTML = `
    <div class="loading">
     <strong>Berita belum dapat dimuat.</strong>
-    <p>Periksa koneksi internet, konfigurasi Firebase, dan aturan Firestore.</p>
+    <p>${escapeHTML(errorMessage)}</p>
     <button id="retryLoad" class="retry-button" type="button">
      Coba Muat Kembali
     </button>
@@ -2043,17 +2138,20 @@ async function loadArticles() {
 
   emptyMessage.style.display = "none";
 
-  document.getElementById("retryLoad").addEventListener(
-   "click",
-   loadArticles
-  );
+  const retryButton = document.getElementById("retryLoad");
+
+  if (retryButton) {
+   retryButton.addEventListener("click", loadArticles);
+  }
 
  } finally {
   isLoading = false;
  }
 }
 
-/* MULAI */
+/* =========================================
+   MULAI WEBSITE
+========================================= */
 
 loadArticles();
 
