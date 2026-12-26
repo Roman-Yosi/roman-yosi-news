@@ -1,0 +1,15 @@
+/* TEAM */
+Website: Roman Yosi News
+Pengelola: Roman Yosi
+Website: https://roman-yosi.github.io/roman-yosi-news/
+
+/* SITE */
+Nama: ROMAN YOSI NEWS
+Bahasa: Indonesia
+Kategori: Musik, Hiburan, Tokoh, Informasi
+Platform: GitHub Pages
+Database: Firebase
+Image Hosting: Cloudinary
+
+/* COPYRIGHT */
+© 2026 Roman Yosi News
