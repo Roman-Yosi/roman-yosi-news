@@ -11,18 +11,27 @@
 <meta name="apple-mobile-web-app-title" content="Roman Yosi News">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<title>Roman Yosi News | Berita Musik dan Hiburan Indonesia</title>
+<title>Roman Yosi News | Berita Musik, Hiburan dan Informasi Indonesia</title>
 
 <meta name="description" content="Roman Yosi News menyajikan berita musik, hiburan, tokoh, karya, budaya, dan informasi Indonesia. Temukan artikel terbaru serta profil Roman Yosi.">
 <meta name="keywords" content="Roman Yosi News, berita musik, berita hiburan, Roman Yosi, berita Indonesia, musik Indonesia">
 <meta name="author" content="Roman Yosi News">
+<meta name="publisher" content="Roman Yosi News">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="googlebot" content="index,follow,max-image-preview:large">
 
 <link rel="canonical" href="https://roman-yosi.github.io/roman-yosi-news/">
-<link rel="manifest" href="/roman-yosi-news/manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="/roman-yosi-news/icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/roman-yosi-news/icon-512.png">
-<link rel="apple-touch-icon" href="/roman-yosi-news/icon-192.png">
+<link rel="manifest" href="/roman-yosi-news/manifes.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/roman-yosi-news/ikon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/roman-yosi-news/ikon-512.png">
+<link rel="apple-touch-icon" href="/roman-yosi-news/ikon-192.png">
+<link rel="author" href="redaksi.html">
+
+<link rel="alternate" type="application/rss+xml"
+      title="Roman Yosi News RSS"
+      href="https://roman-yosi.github.io/roman-yosi-news/rss.xml">
+
+<meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Roman Yosi News | Berita Musik dan Hiburan">
@@ -46,17 +55,23 @@
   "url": "https://roman-yosi.github.io/roman-yosi-news/",
   "logo": {
     "@type": "ImageObject",
-    "url": "https://roman-yosi.github.io/roman-yosi-news/icon-512.png"
+    "url": "https://roman-yosi.github.io/roman-yosi-news/ikon-512.png",
+    "width": 512,
+    "height": 512
   },
   "image": "https://raw.githubusercontent.com/Roman-Yosi/Poto-roman-yosi/main/final-image%20(4).jpg",
   "description": "Portal informasi musik, hiburan, tokoh, karya, budaya, dan informasi Indonesia.",
   "inLanguage": "id-ID",
+  "publishingPrinciples": "https://roman-yosi.github.io/roman-yosi-news/pedoman-media.html",
+  "correctionsPolicy": "https://roman-yosi.github.io/roman-yosi-news/koreksi-berita.html",
+  "ethicsPolicy": "https://roman-yosi.github.io/roman-yosi-news/sumber-berita.html",
   "sameAs": [
     "https://www.youtube.com/@romanyosi",
     "https://www.tiktok.com/@romanyosi",
     "https://www.instagram.com/roman.yosi",
     "https://x.com/roman_yosi",
-    "https://www.facebook.com/romanyosiofficial"
+    "https://www.facebook.com/romanyosiofficial",
+    "https://id.linkedin.com/in/roman-yosi-2b71b0191"
   ]
 }
 </script>
@@ -125,7 +140,7 @@ nav{
  margin:auto;
  display:flex;
  align-items:center;
- gap:19px;
+ gap:17px;
  flex-wrap:wrap;
 }
 
@@ -654,15 +669,6 @@ footer a{
  font-size:13px;
 }
 
-.footer-social{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:15px;
- margin-top:12px;
- font-size:13px;
-}
-
 /* RESPONSIVE */
 
 @media(max-width:850px){
@@ -723,7 +729,10 @@ footer a{
   <a href="berita.html">Berita</a>
   <a href="kategori.html">Kategori</a>
   <a href="pencarian.html">Pencarian</a>
+  <a href="arsip.html">Arsip</a>
+  <a href="tag.html">Tag</a>
   <a href="penulis.html">Penulis</a>
+  <a href="redaksi.html">Redaksi</a>
   <a href="tentang-kami.html">Tentang Kami</a>
   <a href="kontak.html">Kontak</a>
   <a href="verifikasi-roman-yosi.html" class="profile-nav">Profil Roman Yosi</a>
@@ -743,7 +752,6 @@ footer a{
  </p>
 
  <div class="install-area">
-
   <button id="installButton" class="install-button" type="button">
    Pasang Aplikasi
   </button>
@@ -777,7 +785,6 @@ footer a{
 
  <div class="profile-content">
   <div class="profile-label">Profil Tokoh</div>
-
   <h2>Roman Yosi</h2>
 
   <p>
@@ -916,12 +923,37 @@ footer a{
   <a href="berita.html">Semua Berita →</a>
   <a href="kategori.html">Kategori Berita →</a>
   <a href="pencarian.html">Cari Artikel →</a>
+  <a href="arsip.html">Arsip Berita →</a>
+  <a href="tag.html">Tag Berita →</a>
   <a href="penulis.html">Daftar Penulis →</a>
+  <a href="redaksi.html">Redaksi →</a>
   <a href="tentang-kami.html">Tentang Kami →</a>
   <a href="kontak.html">Kontak Redaksi →</a>
   <a href="verifikasi-roman-yosi.html">Profil Roman Yosi →</a>
   <a href="pedoman-media.html">Pedoman Media →</a>
   <a href="kebijakan-privasi.html">Kebijakan Privasi →</a>
+  <a href="sumber-berita.html">Sumber Berita →</a>
+  <a href="koreksi-berita.html">Koreksi Berita →</a>
+  <a href="penyangkalan.html">Penyangkalan →</a>
+  <a href="syarat-ketentuan.html">Syarat dan Ketentuan →</a>
+ </div>
+</section>
+
+<section class="info-section">
+ <h2 class="section-title">Informasi Publikasi</h2>
+
+ <div class="info-box">
+  <p>
+   Roman Yosi News menyediakan informasi mengenai kebijakan
+   redaksi, sumber berita, koreksi artikel, dan informasi penerbitan.
+  </p>
+
+  <p><a href="redaksi.html">Informasi Redaksi →</a></p>
+  <p><a href="sumber-berita.html">Kebijakan Sumber Berita →</a></p>
+  <p><a href="koreksi-berita.html">Kebijakan Koreksi Berita →</a></p>
+  <p><a href="sitemap.xml">Sitemap Website →</a></p>
+  <p><a href="rss.xml">RSS Feed Roman Yosi News →</a></p>
+  <p><a href="news-sitemap.xml">Google News Sitemap →</a></p>
  </div>
 </section>
 
@@ -943,60 +975,42 @@ footer a{
       href="https://youtube.com/@romanyosi"
       target="_blank" rel="noopener noreferrer">
     <span class="social-icon">▶</span>
-    <span>
-     <strong>YouTube</strong>
-     <small>@romanyosi</small>
-    </span>
+    <span><strong>YouTube</strong><small>@romanyosi</small></span>
    </a>
 
    <a class="social-item"
       href="https://www.tiktok.com/@romanyosi"
       target="_blank" rel="noopener noreferrer">
     <span class="social-icon">♪</span>
-    <span>
-     <strong>TikTok</strong>
-     <small>@romanyosi</small>
-    </span>
+    <span><strong>TikTok</strong><small>@romanyosi</small></span>
    </a>
 
    <a class="social-item"
       href="https://facebook.com/romanyosiofficial"
       target="_blank" rel="noopener noreferrer">
     <span class="social-icon">f</span>
-    <span>
-     <strong>Facebook</strong>
-     <small>Roman Yosi Official</small>
-    </span>
+    <span><strong>Facebook</strong><small>Roman Yosi Official</small></span>
    </a>
 
    <a class="social-item"
       href="https://www.instagram.com/roman.yosi"
       target="_blank" rel="noopener noreferrer">
     <span class="social-icon">◎</span>
-    <span>
-     <strong>Instagram</strong>
-     <small>@roman.yosi</small>
-    </span>
+    <span><strong>Instagram</strong><small>@roman.yosi</small></span>
    </a>
 
    <a class="social-item"
       href="https://id.linkedin.com/in/roman-yosi-2b71b0191"
       target="_blank" rel="noopener noreferrer">
     <span class="social-icon">in</span>
-    <span>
-     <strong>LinkedIn</strong>
-     <small>Roman Yosi</small>
-    </span>
+    <span><strong>LinkedIn</strong><small>Roman Yosi</small></span>
    </a>
 
    <a class="social-item"
       href="https://x.com/roman_yosi"
       target="_blank" rel="noopener noreferrer">
     <span class="social-icon">𝕏</span>
-    <span>
-     <strong>X</strong>
-     <small>@roman_yosi</small>
-    </span>
+    <span><strong>X</strong><small>@roman_yosi</small></span>
    </a>
 
   </div>
@@ -1013,11 +1027,20 @@ footer a{
   <div class="footer-links">
    <a href="./">Beranda</a>
    <a href="berita.html">Berita</a>
+   <a href="kategori.html">Kategori</a>
+   <a href="arsip.html">Arsip</a>
+   <a href="redaksi.html">Redaksi</a>
+   <a href="tag.html">Tag</a>
    <a href="tentang-kami.html">Tentang Kami</a>
    <a href="kontak.html">Kontak</a>
    <a href="verifikasi-roman-yosi.html">Profil Roman Yosi</a>
    <a href="pedoman-media.html">Pedoman Media</a>
+   <a href="sumber-berita.html">Sumber Berita</a>
+   <a href="koreksi-berita.html">Koreksi Berita</a>
+   <a href="penyangkalan.html">Penyangkalan</a>
    <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+   <a href="syarat-ketentuan.html">Syarat dan Ketentuan</a>
+   <a href="rss.xml">RSS</a>
   </div>
 
   <p>
@@ -1029,7 +1052,7 @@ footer a{
 
 <script type="module">
 
-/* FIREBASE */
+/* FIREBASE - KONFIGURASI LAMA DIPERTAHANKAN */
 
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
@@ -1334,6 +1357,7 @@ function renderArticles() {
   const excerpt = escapeHTML(makeExcerpt(article.content));
   const imageURL = safeImageURL(article.imageUrl || "");
   const date = formatDate(article.createdAt);
+
   const author = article.author
    ? `<div class="date">Penulis: ${escapeHTML(article.author)}</div>`
    : "";
@@ -1449,6 +1473,7 @@ document.getElementById("searchForm").addEventListener("submit", event => {
 searchInput.addEventListener("input", renderArticles);
 
 /* AMBIL ARTIKEL FIRESTORE */
+/* Koleksi dan filter status lama tetap dipertahankan */
 
 async function loadArticles() {
  if (isLoading) return;
