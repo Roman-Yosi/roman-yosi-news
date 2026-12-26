@@ -17,19 +17,19 @@
   ],
   "icons": [
     {
-      "src": "/roman-yosi-news/icon-192.png",
+      "src": "/roman-yosi-news/ikon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/roman-yosi-news/icon-512.png",
+      "src": "/roman-yosi-news/ikon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/roman-yosi-news/icon-maskable-512.png",
+      "src": "/roman-yosi-news/ikon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
