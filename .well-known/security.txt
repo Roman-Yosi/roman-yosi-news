@@ -1,0 +1,4 @@
+Contact: https://roman-yosi.github.io/roman-yosi-news/kontak.html
+Preferred-Languages: id, en
+Canonical: https://roman-yosi.github.io/roman-yosi-news/.well-known/security.txt
+Policy: https://roman-yosi.github.io/roman-yosi-news/kebijakan-privasi.html
