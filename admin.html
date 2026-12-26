@@ -15,7 +15,8 @@
 body{margin:0;background:#101820;color:#202832;font-family:'Plus Jakarta Sans',Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{border:0;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight:800;margin:4px 3px 4px 0}
-button:disabled{opacity:.55;cursor:wait}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d6b45b;outline-offset:2px}
 
 /* LOGIN */
 #loginScreen{
@@ -42,9 +43,7 @@ button:disabled{opacity:.55;cursor:wait}
  position:absolute;right:5px;top:50%;transform:translateY(-50%);
  background:transparent;color:#d7b45a;font-size:12px
 }
-.login-submit{
- width:100%;padding:14px;margin-top:22px;background:#d7b45a;color:#111
-}
+.login-submit{width:100%;padding:14px;margin-top:22px;background:#d7b45a;color:#111}
 #loginMessage{margin-top:15px;text-align:center;color:#ff9b9b;font-size:14px;line-height:1.5}
 .security{margin-top:24px;padding-top:17px;border-top:1px solid #383838;text-align:center;color:#888;font-size:12px;line-height:1.6}
 
@@ -74,7 +73,7 @@ h3{margin:0 0 15px}
 label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
 input,textarea,select{
  width:100%;padding:12px;border:1px solid #ccd1d6;
- border-radius:8px;font-size:14px
+ border-radius:8px;font-size:14px;background:#fff;color:#202832
 }
 textarea{min-height:140px;resize:vertical}
 .primary{background:#d6b45b;color:#101820}
@@ -84,9 +83,52 @@ textarea{min-height:140px;resize:vertical}
 .muted{background:#e7ebef;color:#263541}
 .small{font-size:12px;color:#68727b;line-height:1.6}
 #message{padding:12px;border-radius:8px;margin:12px 0;display:none;line-height:1.5}
-.article,.order{border:1px solid #e0e4e8;padding:16px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+
+/* DAFTAR BERITA */
+.article,.order{
+ border:1px solid #e0e4e8;padding:16px;border-radius:10px;
+ margin:12px 0;overflow-wrap:anywhere;background:#fff
+}
 .article img{width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-top:10px}
-.status{font-size:12px;font-weight:800;color:#8a681e}
+.article h3{line-height:1.5;margin-bottom:8px}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
+.article-category{
+ display:inline-block;background:#e8eef5;color:#263541;
+ padding:6px 11px;border-radius:20px;font-size:12px;font-weight:800
+}
+.status{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:6px;padding:8px 14px;border-radius:30px;
+ font-size:12px;font-weight:900;letter-spacing:.3px;
+ white-space:nowrap
+}
+.status.draft{background:#ffc943;color:#382700;border:1px solid #e9ae21}
+.status.published{background:#16a34a;color:#fff;border:1px solid #12833d}
+.status-legend{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;margin:14px 0 18px;padding:15px;
+ background:#f5f7fa;border:1px solid #dce2ea;border-radius:12px
+}
+.legend-item{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.legend-item p{margin:5px 0 0;color:#475569;font-size:12px;line-height:1.6}
+.article-filter{
+ display:flex;flex-wrap:wrap;gap:8px;margin:14px 0
+}
+.filter-btn{
+ background:#edf0f3;color:#263541;border:1px solid #d5dce3;
+ padding:9px 13px;font-size:12px
+}
+.filter-btn.active{background:#17232e;color:#fff;border-color:#17232e}
+.article-count{
+ font-size:12px;color:#68727b;margin:8px 0 12px
+}
+.article-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.article-actions button{margin:0}
+.article-actions .edit-btn{background:#1769d2;color:#fff}
+.article-actions .delete-btn{background:#b83232;color:#fff}
+.article-actions .view-btn{background:#e7ebef;color:#263541}
+.article-actions .publish-btn{background:#187744;color:#fff}
+.article-actions .draft-btn{background:#ffc943;color:#382700}
 #preview{max-width:100%;max-height:200px;display:none;margin-top:10px;border-radius:8px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .stat{background:#f2f4f6;border-radius:10px;padding:15px}
@@ -100,10 +142,7 @@ textarea{min-height:140px;resize:vertical}
 hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
 .notice{background:#fff7df;color:#74520b;padding:12px;border-radius:8px;font-size:13px;line-height:1.6}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.preview-ad{
- border:1px solid #ddd;border-radius:10px;padding:15px;
- background:#fafafa;margin:12px 0
-}
+.preview-ad{border:1px solid #ddd;border-radius:10px;padding:15px;background:#fafafa;margin:12px 0}
 .preview-ad img{width:100%;max-height:180px;object-fit:cover;border-radius:8px}
 .ad-label{font-size:10px;color:#777;letter-spacing:1px;margin-bottom:8px}
 .ad-banner{background:#17232e;color:#fff;padding:20px;border-radius:10px;text-align:center}
@@ -117,6 +156,10 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
  .tab{flex:1 1 45%}
  .order-actions button{flex:1 1 100%}
  .logo{font-size:23px}
+ .status-legend{grid-template-columns:1fr}
+ .article-actions button{flex:1 1 100%}
+ .price-table{font-size:11px}
+ .price-table th,.price-table td{padding:7px}
 }
 </style>
 </head>
@@ -174,12 +217,12 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
 
 <!-- NAVIGASI -->
 <nav class="tabs">
- <button class="tab active" data-tab="dashboardPanel">Dashboard</button>
- <button class="tab" data-tab="beritaPanel">Berita</button>
- <button class="tab" data-tab="iklanPanel">Manajemen Iklan</button>
- <button class="tab" data-tab="mediaKitPanel">Media Kit</button>
- <button class="tab" data-tab="demoPanel">Demo Iklan</button>
- <button class="tab" data-tab="pembayaranPanel">Pembayaran</button>
+ <button type="button" class="tab active" data-tab="dashboardPanel">Dashboard</button>
+ <button type="button" class="tab" data-tab="beritaPanel">Berita</button>
+ <button type="button" class="tab" data-tab="iklanPanel">Manajemen Iklan</button>
+ <button type="button" class="tab" data-tab="mediaKitPanel">Media Kit</button>
+ <button type="button" class="tab" data-tab="demoPanel">Demo Iklan</button>
+ <button type="button" class="tab" data-tab="pembayaranPanel">Pembayaran</button>
 </nav>
 
 <div id="message" role="status" aria-live="polite"></div>
@@ -193,17 +236,26 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
   <div class="stats">
    <div class="stat"><strong id="dashboardArticles">0</strong><span>Total berita</span></div>
    <div class="stat"><strong id="dashboardPublished">0</strong><span>Berita terbit</span></div>
+   <div class="stat"><strong id="dashboardDraft">0</strong><span>Berita draft</span></div>
    <div class="stat"><strong id="dashboardOrders">0</strong><span>Pesanan iklan</span></div>
+  </div>
+
+  <div class="stats">
    <div class="stat"><strong id="dashboardPaid">0</strong><span>Pesanan lunas</span></div>
   </div>
 
-  <button class="primary" id="refreshDashboard">Muat Ulang Data</button>
+  <button type="button" class="primary" id="refreshDashboard">Muat Ulang Data</button>
  </div>
 
  <div class="card">
   <h3>Selamat Datang</h3>
   <p>Anda berada di panel administrator Roman Yosi News.</p>
   <p class="small">Gunakan menu di atas untuk mengelola berita, pesanan iklan, Media Kit, contoh iklan, dan pembayaran.</p>
+  <div class="notice">
+   <b>Petunjuk status berita:</b><br>
+   Draft berwarna kuning berarti artikel belum ditampilkan di website.
+   Published berwarna hijau berarti artikel sudah diterbitkan.
+  </div>
  </div>
 </section>
 
@@ -213,10 +265,10 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
   <h3 id="articleHeading">Tulis Berita</h3>
 
   <form id="articleForm">
-   <label>Judul Berita</label>
+   <label for="title">Judul Berita</label>
    <input id="title" type="text" placeholder="Masukkan judul berita" required>
 
-   <label>Kategori</label>
+   <label for="category">Kategori</label>
    <select id="category" required>
     <option value="">Pilih kategori</option>
     <option>Musik</option>
@@ -227,21 +279,25 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
     <option>Umum</option>
    </select>
 
-   <label>Isi Berita</label>
+   <label for="content">Isi Berita</label>
    <textarea id="content" placeholder="Tulis isi berita di sini..." required></textarea>
 
-   <label>Foto Berita</label>
+   <label for="photo">Foto Berita</label>
    <input id="photo" type="file" accept="image/*">
    <img id="preview" alt="Pratinjau foto">
 
-   <label>Status Berita</label>
+   <label for="status">Status Berita</label>
    <select id="status">
-    <option value="draft">Simpan sebagai Draft</option>
-    <option value="published">Terbitkan Berita</option>
+    <option value="draft">Draft — belum tampil di website</option>
+    <option value="published">Published — terbit di website</option>
    </select>
 
-   <br><br>
-   <button class="primary" type="submit" id="saveBtn">Simpan Berita</button>
+   <div id="formStatusHint" class="notice" style="margin-top:12px">
+    Status Draft: artikel disimpan dan belum ditampilkan di website.
+   </div>
+
+   <br>
+   <button class="primary" type="submit" id="saveBtn">Simpan sebagai Draft</button>
    <button class="muted" type="button" id="cancelBtn" style="display:none">Batal Edit</button>
   </form>
 
@@ -250,6 +306,29 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
 
  <div class="card">
   <h3>Daftar Berita</h3>
+
+  <div class="status-legend">
+   <div class="legend-item">
+    <div>
+     <span class="status draft">◷ DRAFT</span>
+     <p>Artikel masih berupa draf dan belum ditampilkan di website.</p>
+    </div>
+   </div>
+   <div class="legend-item">
+    <div>
+     <span class="status published">✓ PUBLISHED</span>
+     <p>Artikel sudah diterbitkan dan dapat ditampilkan di website.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="article-filter">
+   <button type="button" class="filter-btn active" data-filter="all">Semua Berita</button>
+   <button type="button" class="filter-btn" data-filter="published">✓ Published</button>
+   <button type="button" class="filter-btn" data-filter="draft">◷ Draft</button>
+  </div>
+
+  <p id="articleCount" class="article-count">Memuat daftar berita...</p>
   <div id="articleList">Memuat berita...</div>
  </div>
 </section>
@@ -264,7 +343,7 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
    <div class="stat"><strong id="paidOrders">0</strong><span>Sudah lunas</span></div>
    <div class="stat"><strong id="rejectedOrders">0</strong><span>Ditolak</span></div>
   </div>
-  <button class="primary" id="refreshOrders">Muat Ulang Pesanan</button>
+  <button type="button" class="primary" id="refreshOrders">Muat Ulang Pesanan</button>
  </div>
 
  <div class="card">
@@ -362,20 +441,20 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
   <h3>Pengaturan Rekening Pembayaran</h3>
 
   <div class="notice">
-   Informasi rekening disimpan di Firestore dan hanya dimuat di panel administrator. Jangan masukkan PIN, OTP, atau kata sandi perbankan.
+   Informasi rekening disimpan di Firestore. Pastikan Firestore Rules membatasi pembacaan data rekening hanya untuk administrator. Jangan masukkan PIN, OTP, atau kata sandi perbankan.
   </div>
 
   <form id="bankForm">
-   <label>Nama Bank</label>
+   <label for="bankName">Nama Bank</label>
    <input id="bankName" placeholder="Contoh: BCA" required>
 
-   <label>Nama Pemilik Rekening</label>
+   <label for="bankHolder">Nama Pemilik Rekening</label>
    <input id="bankHolder" placeholder="Nama pemilik rekening" required>
 
-   <label>Nomor Rekening</label>
+   <label for="bankNumber">Nomor Rekening</label>
    <input id="bankNumber" type="text" inputmode="numeric" placeholder="Masukkan nomor rekening" required>
 
-   <label>Instruksi Pembayaran</label>
+   <label for="bankInstructions">Instruksi Pembayaran</label>
    <textarea id="bankInstructions" required></textarea>
 
    <button class="primary" type="submit" id="saveBankBtn">Simpan Pengaturan Rekening</button>
@@ -426,20 +505,8 @@ const $=id=>document.getElementById(id);
 let editingId=null;
 let oldImageUrl="";
 let orders=[];
-let authReady=false;
-
-const AD_PRICES={
- "Beranda":{7:500000,30:1500000},
- "Sidebar":{7:700000,30:250000},
- "Halaman berita":{7:800000,30:2000000},
- "Beberapa halaman":{30:500000}
-};
-
-function rupiah(value){
- return new Intl.NumberFormat("id-ID",{
-  style:"currency",currency:"IDR",maximumFractionDigits:0
- }).format(Number(value)||0);
-}
+let articlesCache=[];
+let articleFilter="all";
 
 function escapeHTML(value=""){
  return String(value).replace(/[&<>"']/g,char=>({
@@ -474,6 +541,22 @@ function openAdmin(){
 function openLogin(){
  $("adminApp").style.display="none";
  $("loginScreen").style.display="flex";
+}
+
+function formatDate(value){
+ if(!value)return "-";
+
+ let date;
+ if(value?.toDate)date=value.toDate();
+ else if(typeof value==="string"||typeof value==="number")date=new Date(value);
+ else return "-";
+
+ if(Number.isNaN(date.getTime()))return String(value);
+
+ return date.toLocaleString("id-ID",{
+  day:"2-digit",month:"short",year:"numeric",
+  hour:"2-digit",minute:"2-digit"
+ });
 }
 
 /* LOGIN */
@@ -521,8 +604,6 @@ $("loginForm").addEventListener("submit",async event=>{
 
 /* PEMERIKSAAN SESI */
 onAuthStateChanged(auth,async user=>{
- authReady=true;
-
  if(!user){
   openLogin();
   return;
@@ -536,9 +617,11 @@ onAuthStateChanged(auth,async user=>{
  }
 
  openAdmin();
- loadArticles();
- loadOrders();
- loadBankSettings();
+ await Promise.all([
+  loadArticles(),
+  loadOrders(),
+  loadBankSettings()
+ ]);
 });
 
 $("logoutBtn").addEventListener("click",async()=>{
@@ -559,12 +642,44 @@ document.querySelectorAll(".tab").forEach(button=>{
  });
 });
 
+/* PETUNJUK STATUS PADA FORM */
+function updateStatusHint(){
+ const status=$("status").value;
+
+ if(status==="published"){
+  $("formStatusHint").textContent="✓ PUBLISHED: artikel akan diterbitkan dan dapat ditampilkan di website.";
+  $("formStatusHint").style.background="#e4f5e8";
+  $("formStatusHint").style.color="#176b32";
+  $("saveBtn").textContent=editingId?"Perbarui dan Terbitkan":"Terbitkan Berita";
+ }else{
+  $("formStatusHint").textContent="◷ DRAFT: artikel disimpan sebagai draf dan belum ditampilkan di website.";
+  $("formStatusHint").style.background="#fff7df";
+  $("formStatusHint").style.color="#74520b";
+  $("saveBtn").textContent=editingId?"Simpan Perubahan Draft":"Simpan sebagai Draft";
+ }
+}
+
+$("status").addEventListener("change",updateStatusHint);
+
+/* FILTER BERITA */
+document.querySelectorAll("[data-filter]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  articleFilter=button.dataset.filter;
+
+  document.querySelectorAll("[data-filter]").forEach(item=>{
+   item.classList.toggle("active",item===button);
+  });
+
+  renderArticles();
+ });
+});
+
 /* FOTO BERITA */
 $("photo").addEventListener("change",()=>{
  const file=$("photo").files[0];
 
  if(!file){
-  $("preview").style.display="none";
+  if(!oldImageUrl)$("preview").style.display="none";
   return;
  }
 
@@ -607,6 +722,8 @@ async function uploadPhoto(file){
 $("articleForm").addEventListener("submit",async event=>{
  event.preventDefault();
 
+ const saveButton=$("saveBtn");
+
  try{
   requireAdmin();
 
@@ -620,8 +737,12 @@ $("articleForm").addEventListener("submit",async event=>{
    throw new Error("Lengkapi judul, kategori, dan isi berita.");
   }
 
-  $("saveBtn").disabled=true;
-  $("saveBtn").textContent="Menyimpan...";
+  if(!["draft","published"].includes(status)){
+   throw new Error("Status berita tidak valid.");
+  }
+
+  saveButton.disabled=true;
+  saveButton.textContent="Menyimpan...";
 
   let imageUrl=oldImageUrl;
 
@@ -631,15 +752,22 @@ $("articleForm").addEventListener("submit",async event=>{
   }
 
   const now=new Date().toISOString();
-  const articleData={title,category,content,status,imageUrl,updatedAt:now};
+  const articleData={
+   title,category,content,status,imageUrl,
+   updatedAt:now
+  };
 
   if(editingId){
    await updateDoc(doc(db,"roman_yosi_news",editingId),articleData);
-   showMessage("Berita berhasil diperbarui.");
+   showMessage(status==="published"
+    ?"Berita berhasil diperbarui dan diterbitkan."
+    :"Perubahan berita berhasil disimpan sebagai draft.");
   }else{
    articleData.createdAt=now;
    await addDoc(articlesRef,articleData);
-   showMessage("Berita berhasil disimpan.");
+   showMessage(status==="published"
+    ?"Berita berhasil diterbitkan."
+    :"Berita berhasil disimpan sebagai draft.");
   }
 
   resetForm();
@@ -648,8 +776,8 @@ $("articleForm").addEventListener("submit",async event=>{
  }catch(error){
   showMessage("Gagal menyimpan berita: "+error.message,true);
  }finally{
-  $("saveBtn").disabled=false;
-  $("saveBtn").textContent=editingId?"Perbarui Berita":"Simpan Berita";
+  saveButton.disabled=false;
+  updateStatusHint();
  }
 });
 
@@ -658,46 +786,118 @@ async function loadArticles(){
  try{
   requireAdmin();
 
+  $("articleList").textContent="Memuat berita...";
+
   const snapshot=await getDocs(articlesRef);
-  const articles=snapshot.docs.map(item=>({id:item.id,...item.data()}));
 
-  articles.sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
+  /* ID dokumen diletakkan terakhir agar tidak tertimpa field data */
+  articlesCache=snapshot.docs.map(item=>({
+   ...item.data(),
+   id:item.id
+  }));
 
-  $("dashboardArticles").textContent=articles.length;
-  $("dashboardPublished").textContent=articles.filter(a=>a.status==="published").length;
-
-  if(!articles.length){
-   $("articleList").innerHTML="<p>Belum ada berita.</p>";
-   return;
-  }
-
-  $("articleList").innerHTML=articles.map(article=>`
-   <div class="article">
-    <h3>${escapeHTML(article.title||"Tanpa judul")}</h3>
-    <p class="status">${escapeHTML(article.category||"Umum")} · ${escapeHTML(article.status||"draft")}</p>
-    ${article.imageUrl?`<img src="${escapeHTML(article.imageUrl)}" alt="Foto berita">`:""}
-    <p>${escapeHTML((article.content||"").slice(0,180))}${(article.content||"").length>180?"...":""}</p>
-    <p class="small">${escapeHTML(article.createdAt||"")}</p>
-    <button class="primary" data-edit="${article.id}">Edit</button>
-    <button class="danger" data-delete="${article.id}">Hapus</button>
-   </div>
-  `).join("");
-
-  $("articleList").querySelectorAll("[data-edit]").forEach(button=>{
-   button.addEventListener("click",()=>editArticle(button.dataset.edit,articles));
+  articlesCache.sort((a,b)=>{
+   const da=new Date(a.createdAt||a.updatedAt||0).getTime();
+   const dbb=new Date(b.createdAt||b.updatedAt||0).getTime();
+   return dbb-da;
   });
 
-  $("articleList").querySelectorAll("[data-delete]").forEach(button=>{
-   button.addEventListener("click",()=>deleteArticle(button.dataset.delete));
-  });
+  const published=articlesCache.filter(a=>a.status==="published").length;
+  const drafts=articlesCache.filter(a=>a.status!=="published").length;
+
+  $("dashboardArticles").textContent=articlesCache.length;
+  $("dashboardPublished").textContent=published;
+  $("dashboardDraft").textContent=drafts;
+
+  renderArticles();
 
  }catch(error){
   $("articleList").textContent="Gagal memuat berita: "+error.message;
+  $("articleCount").textContent="Data berita tidak dapat dimuat.";
  }
 }
 
-function editArticle(id,articles){
- const article=articles.find(item=>item.id===id);
+function renderArticles(){
+ const filtered=articlesCache.filter(article=>{
+  if(articleFilter==="published")return article.status==="published";
+  if(articleFilter==="draft")return article.status!=="published";
+  return true;
+ });
+
+ $("articleCount").textContent=
+  `Menampilkan ${filtered.length} dari ${articlesCache.length} berita`;
+
+ if(!filtered.length){
+  $("articleList").innerHTML=`
+   <div class="empty">
+    ${articlesCache.length
+     ?"Tidak ada berita pada filter ini."
+     :"Belum ada berita. Silakan buat berita baru."}
+   </div>`;
+  return;
+ }
+
+ $("articleList").innerHTML=filtered.map(article=>{
+  const isPublished=article.status==="published";
+  const statusClass=isPublished?"published":"draft";
+  const statusLabel=isPublished?"✓ PUBLISHED":"◷ DRAFT";
+  const statusDescription=isPublished
+   ?"Artikel sudah terbit dan dapat ditampilkan di website."
+   :"Artikel masih draft dan belum ditampilkan di website.";
+
+  return `
+   <div class="article">
+    <h3>${escapeHTML(article.title||"Tanpa judul")}</h3>
+
+    <div class="article-meta">
+     <span class="article-category">${escapeHTML(article.category||"Umum")}</span>
+     <span class="status ${statusClass}">${statusLabel}</span>
+    </div>
+
+    <p class="small">${statusDescription}</p>
+
+    ${article.imageUrl
+     ?`<img src="${escapeHTML(article.imageUrl)}" alt="Foto berita" loading="lazy">`
+     :""}
+
+    <p>${escapeHTML((article.content||"").slice(0,180))}${(article.content||"").length>180?"...":""}</p>
+
+    <p class="small">Tanggal: ${escapeHTML(formatDate(article.createdAt||article.updatedAt))}</p>
+
+    <div class="article-actions">
+     <button type="button" class="edit-btn" data-edit="${escapeHTML(article.id)}">Edit</button>
+
+     ${isPublished
+      ?`<button type="button" class="draft-btn" data-change-status="${escapeHTML(article.id)}" data-status="draft">Jadikan Draft</button>`
+      :`<button type="button" class="publish-btn" data-change-status="${escapeHTML(article.id)}" data-status="published">✓ Terbitkan</button>`}
+
+     <button type="button" class="delete-btn" data-delete="${escapeHTML(article.id)}">Hapus</button>
+    </div>
+   </div>`;
+ }).join("");
+
+ $("articleList").querySelectorAll("[data-edit]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   editArticle(button.dataset.edit);
+  });
+ });
+
+ $("articleList").querySelectorAll("[data-delete]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   deleteArticle(button.dataset.delete);
+  });
+ });
+
+ $("articleList").querySelectorAll("[data-change-status]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   changeArticleStatus(button.dataset.changeStatus,button.dataset.status);
+  });
+ });
+}
+
+/* EDIT BERITA */
+function editArticle(id){
+ const article=articlesCache.find(item=>item.id===id);
  if(!article)return;
 
  editingId=id;
@@ -706,26 +906,59 @@ function editArticle(id,articles){
  $("title").value=article.title||"";
  $("category").value=article.category||"";
  $("content").value=article.content||"";
- $("status").value=article.status||"draft";
+ $("status").value=article.status==="published"?"published":"draft";
  $("photo").value="";
 
  if(oldImageUrl){
   $("preview").src=oldImageUrl;
   $("preview").style.display="block";
  }else{
+  $("preview").removeAttribute("src");
   $("preview").style.display="none";
  }
 
  $("articleHeading").textContent="Edit Berita";
- $("saveBtn").textContent="Perbarui Berita";
  $("cancelBtn").style.display="inline-block";
+ updateStatusHint();
 
  document.querySelector('[data-tab="beritaPanel"]').click();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* UBAH STATUS LANGSUNG DARI DAFTAR */
+async function changeArticleStatus(id,newStatus){
+ if(!["draft","published"].includes(newStatus))return;
+
+ const article=articlesCache.find(item=>item.id===id);
+ if(!article)return;
+
+ const action=newStatus==="published"?"menerbitkan":"mengubah menjadi draft";
+
+ if(!confirm(`Yakin ingin ${action} artikel "${article.title||"Tanpa judul"}"?`))return;
+
+ try{
+  requireAdmin();
+
+  await updateDoc(doc(db,"roman_yosi_news",id),{
+   status:newStatus,
+   updatedAt:new Date().toISOString()
+  });
+
+  showMessage(newStatus==="published"
+   ?"Artikel berhasil diterbitkan."
+   :"Artikel berhasil diubah menjadi draft.");
+
+  await loadArticles();
+
+ }catch(error){
+  showMessage("Gagal mengubah status: "+error.message,true);
+ }
+}
+
+/* HAPUS BERITA */
 async function deleteArticle(id){
- if(!confirm("Yakin ingin menghapus berita ini?"))return;
+ const article=articlesCache.find(item=>item.id===id);
+ if(!confirm(`Yakin ingin menghapus berita "${article?.title||"ini"}"?`))return;
 
  try{
   requireAdmin();
@@ -741,11 +974,11 @@ function resetForm(){
  $("articleForm").reset();
  editingId=null;
  oldImageUrl="";
- $("preview").src="";
+ $("preview").removeAttribute("src");
  $("preview").style.display="none";
  $("articleHeading").textContent="Tulis Berita";
- $("saveBtn").textContent="Simpan Berita";
  $("cancelBtn").style.display="none";
+ updateStatusHint();
 }
 
 $("cancelBtn").addEventListener("click",resetForm);
@@ -802,7 +1035,10 @@ async function loadOrders(){
   requireAdmin();
 
   const snapshot=await getDocs(ordersRef);
-  orders=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+  orders=snapshot.docs.map(item=>({
+   ...item.data(),
+   id:item.id
+  }));
 
   orders.sort((a,b)=>{
    const da=a.createdAt?.toDate?a.createdAt.toDate():new Date(a.createdAt||0);
@@ -813,7 +1049,7 @@ async function loadOrders(){
   updateOrderStats();
 
   if(!orders.length){
-   $("orderList").innerHTML="<p>Belum ada pesanan iklan.</p>";
+   $("orderList").innerHTML="<div class='empty'>Belum ada pesanan iklan.</div>";
    return;
   }
 
@@ -854,7 +1090,6 @@ function updateOrderStats(){
 function renderOrder(order){
  const price=order.price||"";
  const paymentInfo=order.paymentInfo||"";
-
  const created=order.createdAt?.toDate
   ?order.createdAt.toDate().toLocaleString("id-ID")
   :String(order.createdAt||"");
@@ -875,16 +1110,16 @@ function renderOrder(order){
   ${order.targetUrl?`<p><a href="${escapeHTML(order.targetUrl)}" target="_blank" rel="noopener">Buka tujuan iklan</a></p>`:""}
 
   <hr>
-  <label>Harga iklan (Rupiah)</label>
-  <input type="number" min="1" step="1000" id="price-${order.id}" value="${escapeHTML(price)}" placeholder="Contoh: 500000">
+  <label for="price-${escapeHTML(order.id)}">Harga iklan (Rupiah)</label>
+  <input type="number" min="1" step="1000" id="price-${escapeHTML(order.id)}" value="${escapeHTML(price)}" placeholder="Contoh: 500000">
 
-  <label>Instruksi pembayaran untuk pengiklan</label>
-  <textarea id="payment-${order.id}" style="min-height:90px">${escapeHTML(paymentInfo)}</textarea>
+  <label for="payment-${escapeHTML(order.id)}">Instruksi pembayaran untuk pengiklan</label>
+  <textarea id="payment-${escapeHTML(order.id)}" style="min-height:90px">${escapeHTML(paymentInfo)}</textarea>
 
   <div class="order-actions">
-   <button class="primary" data-save-order="${order.id}">Simpan Harga dan Instruksi</button>
-   <button class="success" data-paid-order="${order.id}" ${order.paymentStatus==="paid"||order.status==="rejected"?"disabled":""}>Konfirmasi Lunas dan Setujui</button>
-   <button class="danger" data-reject-order="${order.id}" ${order.paymentStatus==="paid"||order.status==="rejected"?"disabled":""}>Tolak Pesanan</button>
+   <button type="button" class="primary" data-save-order="${escapeHTML(order.id)}">Simpan Harga dan Instruksi</button>
+   <button type="button" class="success" data-paid-order="${escapeHTML(order.id)}" ${order.paymentStatus==="paid"||order.status==="rejected"?"disabled":""}>Konfirmasi Lunas dan Setujui</button>
+   <button type="button" class="danger" data-reject-order="${escapeHTML(order.id)}" ${order.paymentStatus==="paid"||order.status==="rejected"?"disabled":""}>Tolak Pesanan</button>
   </div>
  </div>`;
 }
@@ -984,6 +1219,9 @@ $("refreshDashboard").addEventListener("click",async()=>{
  await loadBankSettings();
  showMessage("Data dashboard berhasil dimuat ulang.");
 });
+
+/* KONDISI AWAL FORM */
+updateStatusHint();
 </script>
 
 </body>
