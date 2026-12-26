@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /dasbor.html
+Disallow: /iklan-admin.html
+Disallow: /tiktok-callback.html
+
+Sitemap: https://roman-yosi.github.io/roman-yosi-news/sitemap.xml
+Sitemap: https://roman-yosi.github.io/roman-yosi-news/news-sitemap.xml
