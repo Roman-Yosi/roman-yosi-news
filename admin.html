@@ -318,9 +318,24 @@ hr{border:0;border-top:1px solid #e5e8eb;margin:18px 0}
        <div id="formStatusHint" class="notice" style="margin-top:12px">Status Draft: artikel disimpan dan belum ditampilkan di website.</div>
       </div>
      </div>
+
+     <!-- TOMBOL DRAFT DAN TERBITKAN -->
      <div class="form-actions">
-      <button type="submit" id="saveBtn">Simpan sebagai Draft</button>
-      <button type="button" class="muted" id="cancelBtn">Batal</button>
+      <button type="button" id="saveDraftBtn" class="muted">
+       Simpan sebagai Draft
+      </button>
+
+      <button type="button" id="publishBtn" class="success">
+       Terbitkan Berita
+      </button>
+
+      <button type="button" class="muted" id="cancelBtn">
+       Batal
+      </button>
+
+      <button type="submit" id="saveBtn" style="display:none">
+       Simpan Berita
+      </button>
      </div>
     </form>
     <p class="small">Foto berita diunggah ke Cloudinary. Artikel disimpan di Firestore.</p>
@@ -597,6 +612,20 @@ function updateStatusHint(){
  }
 }
 $("status").addEventListener("change",updateStatusHint);
+
+// TOMBOL SIMPAN DRAFT
+$("saveDraftBtn").addEventListener("click",()=>{
+ $("status").value="draft";
+ updateStatusHint();
+ $("articleForm").requestSubmit();
+});
+
+// TOMBOL TERBITKAN BERITA
+$("publishBtn").addEventListener("click",()=>{
+ $("status").value="published";
+ updateStatusHint();
+ $("articleForm").requestSubmit();
+});
 
 document.querySelectorAll("[data-filter]").forEach(button=>{
  button.addEventListener("click",()=>{
