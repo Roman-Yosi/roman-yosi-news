@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misteri Lagu di Rangkasbitung</title>
+<style>
+  :root { --bg:#10261f; --kertas:#e8edd9; --teks:#14211b; --lampu:#f2b134; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--kertas); font:18px/1.6 Georgia,serif; }
+  main { max-width:36rem; margin:auto; padding:2rem 1.25rem; }
+  h1 { font-size:2rem; line-height:1.2; color:var(--lampu); }
+  #cerita { background:var(--kertas); color:var(--teks); padding:1.25rem; border-radius:4px; }
+  button { display:block; width:100%; margin-top:.75rem; padding:.8rem 1rem; text-align:left;
+    font:inherit; background:none; color:var(--kertas); border:2px solid var(--lampu); border-radius:4px; cursor:pointer; }
+  button:hover, button:focus-visible { background:var(--lampu); color:var(--teks); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Misteri Lagu di Rangkasbitung</h1>
+  <p id="cerita" aria-live="polite"></p>
+  <div id="pilihan"></div>
+  <p id="tas"></p>
+</main>
+<script>
+// Ubah cerita di sini. Setiap adegan punya teks dan pilihan [tulisan, tujuan].
+const adegan = {
+  awal: { teks:"Malam hari kamu mendengar potongan lagu yang belum pernah dirilis. Suaranya datang dari arah stasiun tua.",
+    pilihan:[["Pergi ke stasiun","stasiun"],["Tanya penjaga warung","warung"]] },
+  warung: { teks:"Penjaga warung memberimu senter. Katanya, lagu itu hanya terdengar saat hujan akan turun.", dapat:"Senter",
+    pilihan:[["Pergi ke stasiun","stasiun"]] },
+  stasiun: { teks:"Stasiun sepi. Di ujung peron ada lorong gelap, dan di bangku ada secarik kertas.",
+    pilihan:[["Baca kertasnya","kertas"],["Masuk ke lorong","lorong"]] },
+  kertas: { teks:"Di kertas tertulis bait yang belum selesai, dengan catatan: cari radio di lorong.", dapat:"Lirik",
+    pilihan:[["Masuk ke lorong","lorong"]] },
+  lorong: { teks:() => tas.has("Senter")
+      ? (tas.has("Lirik")
+        ? "Sentermu menemukan radio tua. Kamu menyanyikan bait itu, dan lagunya akhirnya lengkap. Misteri terpecahkan!"
+        : "Kamu menemukan radio tua, tetapi tidak tahu bait penutupnya. Lagunya berhenti.")
+      : "Terlalu gelap. Kamu butuh cahaya.",
+    pilihan:[["Main lagi","ulang"],["Kembali ke warung","warung"]] }
+};
+let tas = new Set();
+
+function tampil(nama) {
+  if (nama === "ulang") { tas = new Set(); nama = "awal"; }
+  const a = adegan[nama];
+  if (a.dapat) tas.add(a.dapat);
+  document.getElementById("cerita").textContent = typeof a.teks === "function" ? a.teks() : a.teks;
+  document.getElementById("tas").textContent = "Isi tas: " + ([...tas].join(", ") || "kosong");
+  const wadah = document.getElementById("pilihan");
+  wadah.innerHTML = "";
+  for (const [tulisan, tujuan] of a.pilihan) {
+    const b = document.createElement("button");
+    b.textContent = tulisan;
+    b.onclick = () => tampil(tujuan);
+    wadah.appendChild(b);
+  }
+}
+tampil("awal");
+</script>
+</body>
+</html>
